@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zrnko – cesta víry</title>
+<meta name="description" content="Zrnko: víra po malých dávkách. Krátké lekce, hry a oslík Kryštof.">
+<meta name="theme-color" content="#F2C46B">
+<style>
+@font-face{font-family:'Fraunces';src:url(../fonts/fraunces-latin-ext.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:'Fraunces';src:url(../fonts/fraunces-latin.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Figtree';src:url(../fonts/figtree-latin-ext.woff2);font-weight:300 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:'Figtree';src:url(../fonts/figtree-latin.woff2);font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{
+  /* Vitráž: noční kostel, olovo a barevné sklo. Každá hotová lekce rozsvítí jedno sklíčko a okno se postupně rozzáří. */
+  --night:#0B0D13; --bg:#12141C; --panel:#1B1E2A; --tile:#1E2130; --edge:#3A3F55; --hair:#262A3A; --lead:#07080B;
+  --ink:#ECE6D8; --cream:#F3E9D2; --muted:#A8A496; --dim:#9A9EB2; --faint:#8B8FA4;
+  --gold:#F2C46B; --light:#FFE6A8;
+  --amber:#E8A33A; --ruby:#C2334B; --sapphire:#2F5DB8; --emerald:#1F7F55; --amethyst:#7C4DB8; --rose:#D9779C; --pearl:#E9E1CC;
+  --unlit:#23263A; --locked:#1C1F2D; --cur:#2A2E45;
+  --ok:#6AD3A0; --bad:#F48A9B;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;font-weight:500}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--light);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0;line-height:1.15;color:var(--cream)}
+p{margin:0}
+
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;min-height:100%}
+@media (min-width:1060px){.wrap{grid-template-columns:minmax(0,1fr) 480px minmax(0,1fr);align-items:start}}
+aside.about{display:none}
+@media (min-width:1060px){aside.about{display:block;justify-self:end;position:sticky;top:0;max-width:340px;padding:48px 36px 36px 20px}}
+aside.about .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:800}
+aside.about h2{font-size:30px;margin:10px 0 12px}
+aside.about p{color:var(--muted);margin:0 0 12px;font-size:15px}
+aside.about ul{margin:0;padding-left:18px;font-size:14.5px;display:grid;gap:7px}
+.app{width:100%;max-width:480px;min-height:100%;background:var(--bg);border-left:1px solid var(--hair);border-right:1px solid var(--hair);position:relative;display:flex;flex-direction:column}
+@media (max-width:500px){.app{border:0}}
+
+/* ---------- glass buttons ---------- */
+.gb{--c:var(--amber);--gi:#1A1206;border:3px solid var(--lead);border-radius:12px;background:var(--c);color:var(--gi);font-family:var(--body);font-weight:800;font-size:16px;line-height:1.1;padding:12px 18px;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 4px 0 var(--lead);transition:transform .08s,box-shadow .2s}
+.gb:hover{box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 4px 0 var(--lead),0 0 20px rgba(232,163,58,.35)}
+.gb:active{transform:translateY(3px);box-shadow:inset 0 3px 0 rgba(255,255,255,.25),0 1px 0 var(--lead)}
+.gb[disabled]{--c:var(--unlit);--gi:var(--faint);box-shadow:0 4px 0 var(--lead);cursor:not-allowed;transform:none}
+.gb svg{width:20px;height:20px;flex:none}
+.gb.wide{width:100%}
+.gb.mini{min-height:40px;padding:7px 13px;font-size:14px;border-radius:11px}
+.gb.ghost{--c:transparent;--gi:var(--ink);border:2px solid var(--edge);box-shadow:none}
+.gb.ghost:hover{border-color:var(--gold);box-shadow:none}
+.gb.sapphire{--c:var(--sapphire);--gi:#fff}
+.gb.amethyst{--c:var(--amethyst);--gi:#fff}
+
+/* ---------- header ---------- */
+header.top{position:sticky;top:0;z-index:8;background:var(--bg);border-bottom:1px solid var(--hair);padding:12px 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wordmark{font-family:var(--display);font-weight:700;font-size:27px;color:var(--gold);line-height:1;letter-spacing:.01em}
+.stats{display:flex;align-items:center;gap:6px}
+.stat{display:flex;align-items:center;gap:4px;padding:5px 8px;border:1px solid var(--edge);border-radius:999px;font-weight:800;font-size:14.5px;font-variant-numeric:tabular-nums}
+.stat svg{width:18px;height:18px;flex:none}
+.stat.off{color:var(--faint)}
+.iconbtn{border:0;background:transparent;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--dim)}
+.iconbtn:hover{background:var(--panel);color:var(--ink)}
+.iconbtn svg{width:22px;height:22px}
+main{flex:1;padding:14px 16px 32px}
+.view{display:none}
+.view.on{display:block}
+
+/* ---------- home ---------- */
+.today{background:var(--panel);border:2px solid var(--edge);border-radius:16px;padding:12px;display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;align-items:center}
+.today .ko{width:74px;border:0;background:transparent;padding:0;display:block}
+.today .when{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.today .say{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.22;color:var(--cream);margin:4px 0 2px}
+.today .sub{font-size:13.5px;color:var(--muted);font-weight:600}
+.today .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 10px 4px 6px;border-radius:999px;border:1px solid var(--edge);color:var(--ink)}
+.pill .sw{width:14px;height:14px;border-radius:3px;border:2px solid var(--lead);box-shadow:inset 0 3px 4px rgba(255,255,255,.25)}
+.sunday{margin-top:12px;border:2px dashed rgba(232,163,58,.55);border-radius:14px;padding:10px 14px;font-size:14.5px;background:rgba(232,163,58,.07)}
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 0}
+.tracks button{border:2px solid var(--lead);background:var(--unlit);border-radius:10px;padding:8px 6px;font-size:13px;font-weight:800;color:var(--dim);line-height:1.15;min-height:46px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.tracks button[aria-pressed="true"]{background:var(--tc);color:var(--tci);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 10px 14px rgba(255,255,255,.12),0 0 16px var(--tg)}
+.whead{margin:18px 2px 8px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.whead h2{font-weight:600;font-size:19px}
+.whead .cnt{font-size:12.5px;font-weight:800;color:var(--gold);white-space:nowrap}
+.wdesc{margin:0 2px 14px;font-size:13.5px;color:var(--muted)}
+
+/* ---------- the window ---------- */
+.win{position:relative;width:min(320px,100%);margin:0 auto;background:var(--lead);border-radius:160px 160px 14px 14px;padding:14px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 0 46px rgba(232,163,58,var(--glow,.12))}
+.sill{width:min(342px,100%);height:10px;margin:0 auto;background:var(--edge);border-radius:3px}
+.rose{border:0;background:transparent;padding:0;display:grid;justify-items:center;gap:4px;color:var(--cream);font-size:11.5px;font-weight:800;letter-spacing:.02em}
+.rose svg{width:124px;height:124px;display:block}
+.rose .cap{max-width:260px;text-align:center;line-height:1.25}
+.rose.cur .cap{color:var(--light)}
+@media (prefers-reduced-motion:no-preference){.rose.cur .hub{animation:hub 2.4s ease-in-out infinite}@keyframes hub{50%{filter:drop-shadow(0 0 8px rgba(255,214,120,.95))}}}
+.panes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.pane{position:relative;height:86px;border-radius:6px;border:0;background:var(--unlit);color:var(--dim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-family:var(--body);font-size:11.5px;font-weight:800;line-height:1.15;padding:4px;text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:filter .15s,transform .08s}
+.pane svg{width:24px;height:24px;flex:none}
+.pane:hover{filter:brightness(1.15)}
+.pane:active{transform:scale(.97)}
+.pane.lit{background:var(--g);color:var(--gi);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 14px 18px rgba(255,255,255,.12),0 0 14px var(--gg)}
+.pane.cur{background:var(--cur);color:var(--light);box-shadow:0 0 0 2.5px var(--light),0 0 22px rgba(255,214,120,.5)}
+.pane.ready{background:#2B2416;color:var(--gold);box-shadow:0 0 0 2px var(--amber),0 0 18px rgba(232,163,58,.45)}
+.pane.locked{background:var(--locked);color:var(--faint)}
+.pane.orn{background:#161925;box-shadow:none}
+.pane.orn:hover{filter:none}
+.pane .tag{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--amber);color:#1A1206;font-size:9.5px;font-weight:900;letter-spacing:.1em;padding:2px 6px;border-radius:4px;border:2px solid var(--lead);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.pane.cur,.pane.ready{animation:glowp 2.6s ease-in-out infinite}@keyframes glowp{50%{filter:brightness(1.2)}}}
+.pop{position:absolute;left:8px;right:8px;z-index:6;background:var(--panel);border:2px solid var(--edge);border-radius:14px;padding:14px;box-shadow:0 14px 34px rgba(0,0,0,.55);text-align:left}
+.pop::before{content:"";position:absolute;top:-9px;left:var(--ax,50%);width:14px;height:14px;background:var(--panel);border-left:2px solid var(--edge);border-top:2px solid var(--edge);transform:translateX(-50%) rotate(45deg)}
+.pop h3{font-size:19px;font-weight:600}
+.pop p{margin:4px 0 12px;font-size:14px;color:var(--muted)}
+.pop .gb{width:100%}
+.krow{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:end;margin:14px 0 0}
+.krow .kbtn{border:0;background:transparent;padding:0;width:92px}
+.krow .bubble{margin-bottom:26px}
+.bubble{position:relative;background:var(--tile);border:2px solid var(--edge);border-radius:16px;padding:10px 13px;font-size:15px;font-weight:600;line-height:1.38;color:var(--ink)}
+.bubble.left::before{content:"";position:absolute;left:-9px;bottom:20px;width:14px;height:14px;background:var(--tile);border-left:2px solid var(--edge);border-bottom:2px solid var(--edge);transform:rotate(45deg)}
+.quests{margin-top:18px;background:var(--panel);border:2px solid var(--edge);border-radius:16px;padding:12px 14px}
+.quests h3{font-size:19px;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.quests h3 svg{width:30px;height:28px}
+.q{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0}
+.q + .q{border-top:1px solid var(--hair)}
+.q .ic{width:26px;height:26px;color:var(--gold)}
+.q .ic svg{width:26px;height:26px}
+.q .tx{font-size:14.5px;font-weight:700}
+.q .num{font-size:12.5px;color:var(--muted);font-weight:800;font-variant-numeric:tabular-nums}
+.qbar{grid-column:2/4;height:12px;border-radius:4px;background:var(--lead);padding:2px}
+.qbar i{display:block;height:100%;border-radius:2px;background:var(--amber);box-shadow:inset 0 3px 4px rgba(255,255,255,.3);transition:width .5s}
+.quests .gb{margin-top:8px}
+.note{font-size:13px;color:var(--muted);text-align:center;margin:8px 0 0;font-weight:600}
+
+/* ---------- Kryštof ---------- */
+.kry{display:block;width:100%;height:auto;overflow:visible}
+@media (prefers-reduced-motion:no-preference){
+  .kry .eo{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.1)}}
+  .kry .tw{transform-box:fill-box;transform-origin:50% 100%}
+  .kry.idle .earR .tw{animation:twitch 7s infinite}
+  @keyframes twitch{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(14deg)}92%{transform:rotate(-4deg)}95%{transform:rotate(6deg)}}
+  .hop{animation:hop .55s cubic-bezier(.3,1.7,.5,1)}
+  @keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-14px) rotate(-3deg)}100%{transform:translateY(0)}}
+  .dance{animation:dance .9s ease-in-out infinite}
+  @keyframes dance{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(7deg) translateY(-10px)}}
+  .shake{animation:shake .38s}
+  @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  .popin{animation:popin .45s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes popin{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+}
+
+/* ---------- review / cards / about ---------- */
+.card{background:var(--panel);border:2px solid var(--edge);border-radius:16px;padding:16px}
+.rev{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:end;margin-bottom:14px}
+.rev .bubble{margin-bottom:24px}
+.card .txt{font-size:14px;color:var(--muted);margin:0 0 14px}
+.vh{font-size:27px}
+.vp{color:var(--muted);margin:6px 0 14px;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.saint{aspect-ratio:3/4.4;background:var(--lead);border-radius:90px 90px 10px 10px;padding:8px 8px 10px;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:3px;text-align:center;box-shadow:0 0 22px var(--sg,transparent)}
+.saint .sgl{border-radius:84px 84px 5px 5px;background:var(--sc);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 22px 28px rgba(255,255,255,.14);position:relative;overflow:hidden}
+.saint .sgl::after{content:"";position:absolute;left:18%;top:12%;width:30%;height:9%;border-radius:50%;background:#fff;opacity:.2;transform:rotate(-25deg)}
+.saint .ini{font-family:var(--display);font-weight:700;font-size:54px;line-height:1;color:var(--si)}
+.saint .nm{font-family:var(--display);font-weight:600;font-size:15px;line-height:1.15;color:var(--cream);margin-top:6px}
+.saint .meta{font-size:11.5px;color:var(--muted);line-height:1.3;font-weight:600}
+.saint.locked{box-shadow:none}
+.saint.locked .sgl{background:var(--unlit);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.saint.locked .nm{color:var(--faint)}
+.about-v h2{font-size:27px;margin:4px 0 10px}
+.about-v h3{font-size:19px;font-weight:600;margin:20px 0 6px}
+.about-v p,.about-v li{font-size:15px;max-width:62ch}
+.about-v ul{padding-left:18px;display:grid;gap:6px;margin:0}
+.about-v .muted{color:var(--muted)}
+
+/* ---------- bottom nav ---------- */
+nav.bottom{position:sticky;bottom:0;z-index:8;margin-top:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0E1016;border-top:1px solid var(--hair);padding:8px 8px calc(10px + env(safe-area-inset-bottom))}
+nav.bottom button{border:0;background:transparent;padding:6px 2px;border-radius:12px;font-size:11.5px;font-weight:700;color:var(--dim);display:grid;justify-items:center;gap:3px;position:relative}
+nav.bottom button svg{width:24px;height:24px}
+nav.bottom button[aria-current="page"]{color:var(--gold);font-weight:800}
+.badge{position:absolute;top:0;right:calc(50% - 24px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--ruby);color:#fff;font-size:11px;line-height:15px;font-weight:900;border:2px solid #0E1016}
+
+/* ---------- lesson overlay ---------- */
+.lesson{position:fixed;inset:0;z-index:20;display:none;justify-content:center;background:rgba(5,6,9,.7)}
+.lesson.on{display:flex}
+.sheet{width:100%;max-width:480px;height:100%;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.lhead{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px 8px}
+.prog{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--lead);padding:4px;border-radius:8px;min-height:30px}
+.prog span{height:22px;border-radius:3px;background:var(--unlit)}
+.prog span.lit{background:var(--g);box-shadow:inset 0 6px 8px rgba(255,255,255,.18)}
+.prog span.cur{background:var(--cur);box-shadow:0 0 0 2px var(--light),0 0 12px rgba(255,214,120,.6)}
+.prog.flow{display:block;position:relative;height:30px}
+.prog.flow b{position:absolute;inset:4px;border-radius:3px;background:var(--unlit);overflow:hidden}
+.prog.flow b i{display:block;height:100%;width:0;background:var(--amber);box-shadow:inset 0 6px 8px rgba(255,255,255,.22);transition:width .45s cubic-bezier(.3,1.4,.5,1)}
+.prog.time b i{transition:none;background:var(--amethyst)}
+.combo{display:flex;align-items:center;gap:3px;font-family:var(--display);font-weight:700;font-size:18px;color:var(--gold);min-width:40px;justify-content:flex-end}
+.combo svg{width:20px;height:20px}
+.lbody{flex:1;overflow:auto;padding:10px 18px 24px}
+.kind{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 2px 8px}
+.ask{display:grid;grid-template-columns:104px minmax(0,1fr);gap:6px;align-items:end;margin-bottom:14px}
+.ask .av{width:104px}
+.ask .bubble{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.24;color:var(--cream);margin-bottom:26px;padding:12px 14px}
+.hint{display:inline-flex;align-items:center;gap:6px;margin:0 0 14px 110px;border:2px solid rgba(232,163,58,.55);background:rgba(232,163,58,.1);color:var(--gold);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:800}
+.hint svg{width:18px;height:18px}
+.hint:disabled{opacity:.4;cursor:default}
+.hintbox{margin:0 0 16px;border:2px dashed rgba(232,163,58,.55);background:rgba(232,163,58,.07);border-radius:12px;padding:10px 12px;font-size:14.5px;font-weight:600}
+.hintbox b{color:var(--gold)}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:var(--tile);border:3px solid var(--lead);border-radius:12px;padding:11px 12px;font-size:16px;font-weight:600;line-height:1.3;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 3px 0 var(--lead);transition:transform .06s,background .15s,box-shadow .2s,opacity .2s}
+.opt:active{transform:translateY(2px)}
+.opt .k{width:34px;height:34px;border-radius:6px;background:var(--kc,var(--sapphire));color:var(--ki,#fff);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:17px;border:2px solid var(--lead);box-shadow:inset 0 5px 6px rgba(255,255,255,.2)}
+.opt[aria-pressed="true"]{background:#262A3E;box-shadow:0 0 0 2px var(--light),0 0 18px rgba(255,230,168,.22)}
+.opt.right{background:var(--emerald);color:#fff;font-weight:800;box-shadow:0 0 0 2px var(--light),0 0 26px rgba(255,230,168,.45),inset 0 14px 18px rgba(255,255,255,.12)}
+.opt.right .k{--kc:var(--light);--ki:#1A1206}
+.opt.wrong{background:#3A1822;color:#F6CBD3;box-shadow:inset 0 0 0 2px rgba(194,51,75,.85)}
+.opt.wrong .k{--kc:var(--ruby);--ki:#fff}
+.opt:disabled{cursor:default}
+.opts.done .opt:not(.right):not(.wrong){opacity:.5}
+.tf{grid-template-columns:1fr 1fr}
+.tf .opt{grid-template-columns:1fr;text-align:center;font-family:var(--display);font-weight:700;font-size:19px;padding:20px 10px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .col{display:grid;gap:10px;align-content:start}
+.match .opt{grid-template-columns:1fr;font-size:15px;padding:10px;min-height:60px;text-align:center}
+.match .opt.sel{background:#262A3E;box-shadow:0 0 0 2px var(--light),0 0 18px rgba(255,230,168,.22)}
+.match .opt.paired{background:var(--emerald);color:#fff;opacity:.55;box-shadow:inset 0 10px 14px rgba(255,255,255,.1)}
+.slots{min-height:66px;border-bottom:2px solid var(--edge);padding:6px 0 12px;display:grid;gap:8px;margin-bottom:16px;counter-reset:o}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.tok{background:var(--tile);border:3px solid var(--lead);border-radius:10px;padding:9px 13px;font-size:15.5px;font-weight:600;line-height:1.3;text-align:left;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.tok.used{visibility:hidden}
+.slots .tok{width:100%;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;counter-increment:o}
+.slots .tok::before{content:counter(o) ".";font-family:var(--display);font-weight:700;color:var(--gold)}
+.slots .tok.ok{background:#173A2B;box-shadow:inset 0 0 0 2px var(--emerald)}
+.slots .tok.no{background:#3A1822;box-shadow:inset 0 0 0 2px var(--ruby)}
+.sentence{font-family:var(--display);font-weight:600;font-size:22px;line-height:2.2;color:var(--cream)}
+.blank{display:inline-block;min-width:92px;border:0;border-bottom:3px solid var(--gold);background:transparent;padding:0 6px;margin:0 2px;font-family:var(--body);font-size:18px;font-weight:800;color:var(--light);text-align:center;line-height:1.4}
+.blank.empty{color:transparent}
+.blank.cur{background:rgba(255,230,168,.1);border-radius:6px 6px 0 0}
+.lfoot{border-top:1px solid var(--hair);padding:14px 16px calc(16px + env(safe-area-inset-bottom));background:var(--bg);position:relative}
+.lfoot.ok{background:var(--panel);border-top:3px solid var(--amber)}
+.lfoot.bad{background:var(--panel);border-top:3px solid var(--ruby)}
+.fb{display:none;margin-bottom:12px;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start}
+.lfoot.ok .fb,.lfoot.bad .fb{display:grid}
+.fb .fi{width:56px;height:56px;border-radius:50%;background:var(--tile);border:2px solid var(--edge);display:grid;place-items:center;overflow:hidden}
+.fb .fi .kry{width:50px;margin-top:4px}
+.fb h3{font-size:22px;margin:2px 0 4px}
+.lfoot.ok .fb h3{color:var(--gold)}
+.lfoot.bad .fb h3{color:var(--bad)}
+.fb p{margin:0 0 8px;font-size:14.5px;line-height:1.45}
+.fb .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fb .src{font-size:12px;font-weight:800;letter-spacing:.03em;padding:3px 8px;border-radius:6px;background:#2A2E3E;color:var(--cream)}
+.fb .gain{font-size:12.5px;font-weight:700;color:var(--muted)}
+.float{position:absolute;z-index:30;font-family:var(--display);font-weight:700;font-size:22px;color:var(--gold);pointer-events:none;text-shadow:0 0 12px rgba(232,163,58,.7)}
+@media (prefers-reduced-motion:no-preference){.float{animation:floatup 1s ease-out forwards}@keyframes floatup{0%{transform:translateY(0) scale(.7);opacity:0}20%{opacity:1;transform:translateY(-8px) scale(1.1)}100%{transform:translateY(-46px) scale(1);opacity:0}}}
+@media (prefers-reduced-motion:reduce){.float{display:none}}
+.combotoast{position:absolute;left:0;right:0;margin:0 auto;top:64px;z-index:12;background:var(--panel);color:var(--gold);border:2px solid var(--amber);border-radius:12px;padding:6px 14px;font-family:var(--display);font-weight:700;font-size:18px;white-space:normal;width:max-content;max-width:calc(100% - 40px);text-align:center;line-height:1.25;box-shadow:0 0 22px rgba(232,163,58,.45)}
+.combotoast svg{width:20px;height:20px;vertical-align:-4px}
+
+/* story */
+.story{display:grid;gap:14px}
+.sbanner{border-radius:14px;overflow:hidden;border:3px solid var(--lead);background:var(--lead)}
+.sbanner .cap{padding:10px 14px;background:var(--panel)}
+.sbanner .cap h2{font-size:22px}
+.sbanner .cap span{font-size:13px;color:var(--muted);font-weight:700}
+.ln{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:start}
+.ln .av{width:46px;height:46px;border-radius:50%;transition:opacity 1.4s,box-shadow .6s}
+.ln .av svg{display:block;width:46px;height:46px}
+.ln .av.halo{box-shadow:0 0 0 3px var(--light),0 0 24px rgba(255,230,168,.75)}
+.ln .av.gone{opacity:.25;box-shadow:none}
+.ln .who{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 3px 4px}
+.ln .bubble{font-size:16px;font-weight:500}
+.nar{font-family:var(--display);font-style:italic;font-weight:600;font-size:16.5px;line-height:1.4;color:#D8D0BC;text-align:center;padding:2px 10px}
+.nar::before{content:"";display:block;width:8px;height:8px;margin:0 auto 8px;background:var(--amber);transform:rotate(45deg);box-shadow:0 0 10px rgba(232,163,58,.7)}
+.sq{border:2px solid var(--sapphire);background:var(--panel);border-radius:16px;padding:12px;box-shadow:0 0 18px rgba(47,93,184,.35)}
+.sq .qq{font-family:var(--display);font-weight:600;font-size:19px;color:var(--cream);margin-bottom:10px}
+.sq.answered{border-color:var(--edge);box-shadow:none}
+
+/* end screens */
+.end{display:grid;gap:16px;justify-items:center;text-align:center;padding-top:6px}
+.end .bigk{width:150px}
+.end h2{font-size:32px;color:var(--gold)}
+.end .sub{font-size:16px;color:var(--muted);margin-top:-8px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.tile{border-radius:12px;border:3px solid var(--lead);overflow:hidden;background:var(--tc)}
+.tile .tl{font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--tci);padding:5px 4px}
+.tile .tv{background:var(--panel);padding:10px 4px;font-family:var(--display);font-weight:700;font-size:25px;color:var(--tcl);display:flex;align-items:center;justify-content:center;gap:5px;font-variant-numeric:tabular-nums}
+.tile .tv svg{width:22px;height:22px}
+.candle{width:130px;height:170px}
+@media (prefers-reduced-motion:no-preference){
+  .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite}
+  @keyframes flick{0%,100%{transform:scale(1,1) rotate(-2deg)}30%{transform:scale(.94,1.06) rotate(2deg)}60%{transform:scale(1.04,.95) rotate(-1deg)}}
+}
+.snum{font-family:var(--display);font-weight:700;font-size:72px;line-height:.9;color:var(--gold);text-shadow:0 0 24px rgba(232,163,58,.55)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;width:100%;max-width:340px}
+.wd{display:grid;justify-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--muted)}
+.wd i{width:34px;height:34px;border-radius:6px;background:var(--unlit);border:2px solid var(--lead);display:grid;place-items:center;color:#1A1206}
+.wd i svg{width:18px;height:18px}
+.wd.on i{background:var(--amber);box-shadow:inset 0 6px 8px rgba(255,255,255,.25),0 0 12px rgba(232,163,58,.45)}
+.wd.sun i{background:var(--locked);color:var(--gold);border:2px dashed rgba(232,163,58,.7)}
+.wd.now b{color:var(--cream)}
+.mercy{border:2px solid rgba(232,163,58,.5);background:rgba(232,163,58,.08);border-radius:12px;padding:10px 12px;font-size:14.5px;max-width:360px}
+.flip{width:200px;aspect-ratio:3/4.4;perspective:900px;cursor:pointer;border:0;background:transparent;padding:0}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fa,.flip .ba{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .ba{transform:rotateY(180deg)}
+.flip .ba .saint{height:100%}
+.flip .fa{border-radius:90px 90px 10px 10px;background:var(--lead);display:grid;place-items:center;box-shadow:0 0 30px rgba(232,163,58,.25)}
+.flip .fa svg{width:150px;height:150px}
+.verse{background:var(--panel);border:2px solid var(--edge);border-top:3px solid var(--amber);border-radius:16px;padding:18px;display:grid;gap:10px;justify-items:center;width:100%}
+.verse .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:900}
+.verse blockquote{margin:0;font-family:var(--display);font-weight:600;font-size:20px;line-height:1.35;max-width:32ch;color:var(--cream)}
+.verse cite{font-style:normal;font-size:13px;color:var(--muted);font-weight:800}
+.breath{width:66px;height:66px;border-radius:50%;border:3px solid rgba(255,230,168,.5);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--cream)}
+@media (prefers-reduced-motion:no-preference){.breath.go{animation:breathe 5s ease-in-out 2}@keyframes breathe{0%,100%{transform:scale(.8)}50%{transform:scale(1.2);background:rgba(255,230,168,.12)}}}
+.share{width:100%}
+.share img{width:100%;border-radius:12px;border:2px solid var(--edge);display:block}
+.share p{font-size:13.5px;color:var(--muted);margin:8px 0}
+canvas.confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
+.count{position:absolute;inset:0;z-index:16;display:grid;place-items:center;background:rgba(18,20,28,.94);font-family:var(--display);font-weight:700;font-size:110px;color:var(--gold);text-shadow:0 0 30px rgba(232,163,58,.6)}
+.speedgrid .opt{min-height:62px}
+.spscore{font-size:16px;color:var(--gold);font-weight:800;text-align:center;margin-top:12px}
+
+/* reward modal */
+.reward{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(5,6,9,.75);padding:16px}
+.reward.on{display:grid}
+.reward .box{width:min(360px,100%);background:var(--panel);border:2px solid var(--edge);border-radius:18px;padding:22px;text-align:center;display:grid;gap:12px;justify-items:center;position:relative;overflow:hidden;box-shadow:0 0 40px rgba(232,163,58,.2)}
+.reward .chestbig{width:150px;height:130px}
+.reward .chestbig svg{width:100%;height:100%}
+@media (prefers-reduced-motion:no-preference){.chestbig.shakeit{animation:wobble .5s ease-in-out 2}@keyframes wobble{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}}
+.reward h2{font-size:27px;color:var(--gold)}
+.reward .amt{font-family:var(--display);font-weight:700;font-size:44px;color:var(--gold);display:flex;align-items:center;gap:6px}
+.reward .amt svg{width:34px;height:34px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--cream);color:#1A1206;padding:10px 14px;border-radius:10px;font-size:14px;font-weight:800;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center;border:2px solid var(--lead)}
+.toast.on{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* =================== v0.5 · pro mladé 12–25 =================== */
+button.stat{background:transparent;color:var(--ink);cursor:pointer;font-family:var(--body);font-weight:800;font-size:14.5px}
+button.stat:hover{border-color:var(--gold)}
+@media (prefers-reduced-motion:no-preference){
+  .krow .kry.idle,.today .ko .kry{animation:bob 3.2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-3px)}}
+  .sheet.flashok{animation:flashok .55s ease-out}
+  @keyframes flashok{30%{box-shadow:inset 0 0 70px 8px rgba(255,214,120,.32)}}
+  .sheet.flashbad{animation:flashbad .55s ease-out}
+  @keyframes flashbad{30%{box-shadow:inset 0 0 70px 8px rgba(194,51,75,.32)}}
+  .grow{animation:grow 1.1s cubic-bezier(.3,1.5,.5,1)}
+  @keyframes grow{0%{transform:scale(.35) translateY(30px);opacity:0}100%{transform:none;opacity:1}}
+}
+.emo{background:var(--panel);border:3px solid var(--lead);border-radius:18px;padding:16px 8px;text-align:center;font-size:42px;line-height:1.3;letter-spacing:3px;margin:0 0 16px;box-shadow:inset 0 0 0 2px var(--edge),0 0 26px rgba(47,93,184,.3)}
+
+/* swipe: pravda, nebo mýtus */
+.swipezone{position:relative;height:290px;display:grid;place-items:center;margin:4px 0 14px}
+.swipe{position:absolute;width:min(300px,90%);min-height:236px;background:var(--pearl);color:#1A1206;border:4px solid var(--lead);border-radius:20px;padding:22px 18px 58px;display:grid;align-content:center;gap:10px;text-align:center;font-family:var(--display);font-weight:700;font-size:22px;line-height:1.25;box-shadow:0 10px 0 var(--lead),0 18px 40px rgba(0,0,0,.45);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;transition:transform .25s,box-shadow .25s}
+.swipe.drag{transition:none;cursor:grabbing}
+.swipe.back{transform:translateY(12px) scale(.94) rotate(-3deg);background:#B9B1A0;box-shadow:0 8px 0 var(--lead);pointer-events:none}
+.swipe .em{font-size:44px;line-height:1.1}
+.swipe .lab{position:absolute;top:14px;padding:3px 10px;border:3px solid;border-radius:8px;font-family:var(--body);font-weight:900;font-size:15px;letter-spacing:.08em;text-transform:uppercase;opacity:0;transition:opacity .15s;background:rgba(255,255,255,.75)}
+.swipe .lab.l{left:14px;color:var(--ruby);transform:rotate(-12deg)}
+.swipe .lab.r{right:14px;color:var(--emerald);transform:rotate(12deg)}
+.swipe.right{box-shadow:0 0 0 4px var(--ok),0 10px 0 var(--lead),0 0 30px rgba(106,211,160,.5)}
+.swipe.wrong{box-shadow:0 0 0 4px var(--bad),0 10px 0 var(--lead)}
+.swipe .stamp{position:absolute;bottom:14px;left:50%;transform:translateX(-50%) rotate(-5deg);padding:3px 14px;border:4px solid;border-radius:10px;font-family:var(--body);font-weight:900;font-size:19px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.92)}
+.swipe .stamp.t{color:var(--emerald)}
+.swipe .stamp.f{color:var(--ruby)}
+.swbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.swbtns .gb{min-height:56px;font-size:17px}
+
+/* hry */
+.games{display:grid;gap:14px}
+.game{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;text-align:left;border:3px solid var(--lead);border-radius:18px;background:var(--panel);padding:12px;box-shadow:0 5px 0 var(--lead),inset 0 0 0 2px var(--edge);color:var(--ink);width:100%;transition:transform .08s}
+.game:active{transform:translateY(3px);box-shadow:0 2px 0 var(--lead),inset 0 0 0 2px var(--edge)}
+.game[disabled]{opacity:.55;cursor:default;transform:none}
+.game .art{width:84px;height:84px;border-radius:14px;background:var(--gc);color:var(--gi);display:grid;place-items:center;border:3px solid var(--lead);box-shadow:inset 0 12px 16px rgba(255,255,255,.18)}
+.game .art .em{font-size:40px;line-height:1}
+.game .art svg{width:44px;height:44px}
+.game h3{font-size:19px;font-weight:700}
+.game p{font-size:13.5px;color:var(--muted);margin:2px 0 6px;font-weight:600}
+.game .best{font-size:12.5px;font-weight:800;color:var(--gold)}
+.sec{background:var(--panel);border:2px solid var(--edge);border-radius:18px;padding:14px;margin-bottom:14px}
+.sec h3{font-size:20px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.muted{font-size:13.5px;color:var(--muted);font-weight:600}
+.sec .gb{margin-top:10px}
+.shline{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:#C3A3EE;font-size:15px}
+.shline svg{width:20px;height:20px}
+
+/* liga a spolčo */
+.lbanner{border:2px solid var(--edge);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-weight:700;font-size:14.5px;background:var(--panel)}
+.lbanner.up{border-color:var(--ok);background:rgba(106,211,160,.1)}
+.lbanner.down{border-color:var(--bad);background:rgba(244,138,155,.08)}
+.lhero{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:center;background:var(--panel);border:2px solid var(--edge);border-radius:18px;padding:14px;margin-bottom:12px}
+.medal{width:86px;height:86px;border-radius:50%;border:4px solid var(--lead);background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.3),transparent 55%),var(--mc);display:grid;place-items:center;overflow:hidden;box-shadow:0 0 22px rgba(232,163,58,.3)}
+.medal svg{width:62px;height:75px;margin-top:6px}
+.lhero h2{font-size:24px}
+.lhero p{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.tiers{display:flex;gap:5px;margin-top:8px}
+.tiers i{width:24px;height:8px;border-radius:3px;background:var(--unlit)}
+.tiers i.on{background:var(--amber);box-shadow:0 0 8px rgba(232,163,58,.5)}
+.ltable{background:var(--panel);border:2px solid var(--edge);border-radius:18px;overflow:hidden}
+.lrow{display:grid;grid-template-columns:30px 40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid var(--hair);font-weight:700;font-size:15px}
+.lrow:first-child{border-top:0}
+.lrow .rk{font-family:var(--display);font-weight:700;font-size:17px;color:var(--muted);text-align:center}
+.av2{width:40px;height:40px;border-radius:50%;border:2px solid var(--lead);background:var(--ac);display:grid;place-items:center;font-size:20px;box-shadow:inset 0 6px 8px rgba(255,255,255,.18)}
+.lrow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .nm small{color:var(--gold);font-weight:800}
+.lrow .xp{font-variant-numeric:tabular-nums;color:var(--cream);font-weight:800;display:flex;align-items:center;gap:4px}
+.lrow .xp svg{width:16px;height:16px}
+.lrow.me{background:rgba(232,163,58,.13);box-shadow:inset 4px 0 0 var(--amber)}
+.lrow.down .rk{color:var(--bad)}
+.zone{padding:5px 12px;font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:var(--tile);border-top:1px solid var(--hair)}
+.zone.up{color:var(--ok)}
+.zone.down{color:var(--bad)}
+.team{margin-top:14px}
+.team h3{justify-content:flex-start}
+.team h3 svg{width:24px;height:24px;color:var(--gold)}
+.members{display:flex;gap:12px;margin:12px 0 4px}
+.members .av2{width:46px;height:46px;font-size:23px;position:relative}
+.members .av2 b{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);font-size:10.5px;background:var(--lead);color:var(--gold);padding:0 5px;border-radius:5px;white-space:nowrap;font-weight:900}
+.tbar{height:18px;border-radius:6px;background:var(--lead);padding:3px;margin:16px 0 6px}
+.tbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--emerald),var(--sapphire),var(--amethyst));box-shadow:inset 0 4px 5px rgba(255,255,255,.25);transition:width .6s}
+.tbar.g i{background:linear-gradient(90deg,#1F7F55,#6AD3A0)}
+
+/* profil, strom, šatna, odznaky */
+.mehead{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;margin-bottom:14px}
+.mehead h2{font-size:26px;overflow-wrap:anywhere}
+.mehead p{font-size:13.5px;color:var(--muted);font-weight:600}
+.stats4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.st4{border:2px solid var(--edge);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 10px;align-items:center;background:var(--panel)}
+.st4 svg{width:28px;height:28px;grid-row:span 2}
+.st4 b{font-family:var(--display);font-size:22px;line-height:1.1;color:var(--cream)}
+.st4 span{font-size:12px;color:var(--muted);font-weight:700}
+.treebox{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center}
+.treebox svg{width:130px;height:auto;display:block}
+.tstage{font-family:var(--display);font-weight:700;font-size:24px;color:var(--gold)}
+.tnext{font-size:13.5px;color:var(--muted);font-weight:600;margin:4px 0 0}
+.wardrobe{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center}
+.kprev{width:110px}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.item{border:3px solid var(--lead);background:var(--tile);border-radius:12px;padding:8px 4px;display:grid;justify-items:center;align-content:start;gap:3px;font-size:12px;font-weight:800;line-height:1.2;color:var(--ink);box-shadow:0 3px 0 var(--lead);min-height:96px;text-align:center}
+.item:active{transform:translateY(2px);box-shadow:0 1px 0 var(--lead)}
+.item .ie{font-size:28px;line-height:1.15}
+.item .pr{display:flex;align-items:center;gap:3px;color:var(--gold);margin-top:auto}
+.item .pr svg{width:14px;height:14px}
+.item.own{background:#1E2A2A}
+.item.on{box-shadow:0 0 0 3px var(--light),0 3px 0 var(--lead);background:#25382E}
+.item.on .pr{color:var(--ok)}
+.item.poor{opacity:.55}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+.bdg{display:grid;justify-items:center;gap:5px;text-align:center;font-size:12px;font-weight:800;color:var(--faint);line-height:1.2}
+.bdg i{width:56px;height:56px;border-radius:50%;border:3px solid var(--lead);background:var(--unlit);display:grid;place-items:center;font-style:normal;font-size:25px;filter:grayscale(1);opacity:.5}
+.bdg.on{color:var(--cream)}
+.bdg.on i{background:var(--bc);filter:none;opacity:1;box-shadow:inset 0 8px 10px rgba(255,255,255,.2),0 0 14px var(--bg2)}
+.links{display:grid;gap:10px}
+.bigtree{width:190px}
+.bigtree svg{width:100%;height:auto;display:block}
+
+/* úvod s Kryštofem */
+.onb{position:fixed;inset:0;z-index:60;display:none;justify-content:center;background:rgba(5,6,9,.85)}
+.onb.on{display:flex}
+.onbin{width:100%;max-width:480px;height:100%;background:var(--bg);display:flex;flex-direction:column;padding:16px 18px calc(18px + env(safe-area-inset-bottom));overflow:auto;position:relative}
+.onb .dots{display:flex;gap:6px;justify-content:center;margin:8px 0 6px}
+.onb .dots i{width:28px;height:8px;border-radius:4px;background:var(--unlit)}
+.onb .dots i.on{background:var(--amber)}
+.onb .skip{position:absolute;top:10px;right:10px;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:14px;padding:8px 10px;border-radius:10px;z-index:2}
+.onb .skip:hover{color:var(--ink);background:var(--panel)}
+.onb .stage{flex:1;display:grid;align-content:center;gap:16px;justify-items:center;text-align:center;padding:10px 0}
+.onb h2{font-size:28px}
+.onb .lead{color:var(--muted);font-size:16px;max-width:34ch;font-weight:600}
+.onb .bigk{width:170px;border:0;background:transparent;padding:0}
+.onb .bigk.sm{width:96px}
+.onb input{width:100%;max-width:320px;font:inherit;font-size:21px;font-weight:800;text-align:center;padding:13px;border-radius:14px;border:3px solid var(--lead);background:var(--tile);color:var(--cream);box-shadow:inset 0 0 0 2px var(--edge)}
+.onb input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--gold),0 0 18px rgba(232,163,58,.35)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:380px}
+.chip{border:3px solid var(--lead);background:var(--tile);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:800;font-size:14.5px;box-shadow:0 3px 0 var(--lead)}
+.chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--lead)}
+.chip[aria-pressed="true"]{background:var(--amber);color:#1A1206}
+.avas{display:grid;grid-template-columns:repeat(4,62px);gap:12px;justify-content:center}
+.ava{width:62px;height:62px;border-radius:50%;border:3px solid var(--lead);background:var(--ac,var(--sapphire));display:grid;place-items:center;font-size:30px;box-shadow:inset 0 8px 10px rgba(255,255,255,.18),0 3px 0 var(--lead);padding:0}
+.ava[aria-pressed="true"]{box-shadow:0 0 0 3px var(--light),0 0 20px rgba(255,230,168,.6)}
+.ava.big{width:84px;height:84px;font-size:44px}
+.goals{display:grid;gap:10px;width:100%;max-width:360px}
+.goal{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:3px solid var(--lead);background:var(--tile);color:var(--ink);border-radius:14px;padding:10px 14px;box-shadow:0 3px 0 var(--lead)}
+.goal b{font-size:16.5px}
+.goal span span{font-size:13px;color:var(--muted);font-weight:700}
+.goal .gi{font-size:28px}
+.goal .pr{display:flex;align-items:center;gap:4px;font-weight:900;color:var(--gold)}
+.goal .pr svg{width:18px;height:18px}
+.goal[aria-pressed="true"]{box-shadow:0 0 0 3px var(--light),0 3px 0 var(--lead);background:#262A3E}
+.onb .foot{display:grid;gap:10px;margin-top:10px}
+.tip{font-size:13.5px;color:var(--muted);max-width:36ch;border:2px dashed var(--edge);border-radius:12px;padding:8px 12px;font-weight:600}
+/* stálé upozornění nahoře */
+.revize{position:fixed;top:0;left:0;right:0;z-index:70;height:36px;display:flex;align-items:center;justify-content:center;padding:0 10px;background:var(--gold);color:#1A1206;font-size:14px;font-weight:700;line-height:1.1;text-align:center}
+body{padding-top:36px}header.top{top:36px}.lesson,.onb,.reward{top:36px}
+</style>
+</head>
+<body>
+<div class="revize" role="note">Ukázka. Obsah zatím neprošel teologickou revizí.</div>
+<div class="wrap">
+  <aside class="about" aria-label="O ukázce">
+    <div class="eyebrow">Hratelná ukázka · verze 0.5 · pro mladé 12–25</div>
+    <h2>Víra, která se hraje</h2>
+    <p>Prototyp aplikace pro projekt Via Renata. Zapni si zvuk, projdi úvod s Kryštofem a zkus hry.</p>
+    <ul>
+      <li>Hry na minutu: Emoji Bible, Pravda, nebo mýtus? a Rychlovka.</li>
+      <li>Kryštofova šatna: za střípky si oblékne brýle, kšiltovku nebo kytaru.</li>
+      <li>Tvůj strom roste s každou lekcí, jako hořčičné zrno.</li>
+      <li>Týdenní liga a spolčo. V ukázce jsou soupeři vymyšlení.</li>
+      <li>Nové okno Mladí svatí: Carlo, Pier Giorgio, Terezie a Anežka Římská.</li>
+      <li>Liturgický kalendář a biblická jména podle ČEP.</li>
+    </ul>
+  </aside>
+
+  <div class="app" id="app">
+    <header class="top">
+      <div class="wordmark">Zrnko</div>
+      <div class="stats">
+        <div class="stat" id="stStreak" title="Svíčka věrnosti: kolik dní v řadě se učíš"></div>
+        <div class="stat" id="stXp" title="Hořčičná zrnka"></div>
+        <button class="stat" id="stSh" title="Střípky na Kryštofovu šatnu" aria-label="Střípky, otevřít šatnu"></button>
+        <button class="iconbtn" id="soundBtn" aria-label="Zvuk"></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="view on" id="v-path" aria-label="Okno">
+        <div class="today" id="today"></div>
+        <div class="sunday" id="sunday" hidden>Dnes je neděle, den Páně. Lekce počkají, nejdůležitější je dnes mše svatá. Svíčka věrnosti v neděli hoří sama.</div>
+        <div class="tracks" role="group" aria-label="Vyber okno" id="tracks"></div>
+        <div id="whead"></div>
+        <div class="win" id="win"></div>
+        <div class="sill" aria-hidden="true"></div>
+        <div class="krow" id="krow"></div>
+        <div class="quests" id="quests"></div>
+      </section>
+
+      <section class="view" id="v-games" aria-label="Hry">
+        <h2 class="vh">Hry</h2>
+        <p class="vp">Hry na minutu. Každá dá zrnka i střípky a počítá se do denních úkolů.</p>
+        <div class="games" id="games"></div>
+      </section>
+
+      <section class="view" id="v-league" aria-label="Liga">
+        <div id="league"></div>
+      </section>
+
+      <section class="view" id="v-me" aria-label="Můj profil">
+        <div id="me"></div>
+      </section>
+
+      <section class="view" id="v-cards" aria-label="Svaté obrázky">
+        <h2 class="vh">Svaté obrázky</h2>
+        <p class="vp">Svatí, které jsi na cestě potkal(a). Barva skla odpovídá liturgické barvě jejich svátku: zlatá místo bílé, rubínová pro mučedníky.</p>
+        <div class="cards" id="cards"></div>
+      </section>
+
+      <section class="view about-v" id="v-about" aria-label="O projektu">
+        <button class="gb mini ghost" id="aboutBack" style="margin-bottom:12px">← Zpět</button>
+        <h2>O projektu</h2>
+        <p>Zrnko je pracovní název aplikace, ve které se dá učit katolická víra podobně jako cizí jazyk: po malých dávkách, každý den a se zábavou. Název je podle podobenství o hořčičném zrnu (Mt 13,31–32): z nejmenšího semínka vyroste strom. Stejně roste i víra, krok za krokem.</p>
+        <h3>Vitráž</h3>
+        <p>Cesta je okno kostela. Každá hotová lekce rozsvítí jedno sklíčko, příběh rozzáří rozetu a okno se postupně rozsvítí celé.</p>
+        <h3>Kdo je Kryštof</h3>
+        <p>Oslík, průvodce aplikací. Jméno Kryštof znamená „ten, kdo nese Krista“, a oslík Krista opravdu nesl do Jeruzaléma. Radí oslími můstky, tedy pomůckami, jak si věci zapamatovat.</p>
+        <h3>Pojmy a zdroje</h3>
+        <ul>
+          <li>Biblická jména a zkratky knih podle Českého ekumenického překladu (ČEP), například L 24,13–35, J 14,6, 1K 11,26.</li>
+          <li>Verše jsou krátce převyprávěné („podle“). Doslovné citace ČEP jsou jen krátké a mají u sebe označení ČEP.</li>
+          <li>Věroučné a liturgické pojmy podle Katechismu katolické církve, Římského misálu a Kodexu kanonického práva.</li>
+          <li>Kalendář: slavnosti, svátky a památky českého liturgického kalendáře včetně základních pravidel přednosti.</li>
+        </ul>
+        <h3>Pro mladé 12–25</h3>
+        <p>Krátké hry, maskot se šatnou, týdenní liga, spolčo a strom, který roste s každou lekcí. Tón je kamarádský, obsah se drží Písma a Katechismu.</p>
+        <h3>Bezpečí</h3>
+        <ul>
+          <li>Stačí přezdívka. Aplikace se neptá na jméno, školu ani věk.</li>
+          <li>Liga a spolčo jsou v ukázce simulované. V plné verzi bez soukromých zpráv mezi uživateli.</li>
+          <li>Kdyby aplikace zpracovávala osobní údaje na základě souhlasu, u dětí mladších 15 let ho musí dát nebo schválit rodič (§ 7 zákona č. 110/2019 Sb.).</li>
+        </ul>
+        <h3>Co je zatím jen ukázka</h3>
+        <ul>
+          <li>Pokrok se ukládá jen v tomto prohlížeči.</li>
+          <li>Soupeři v lize a členové spolča jsou vymyšlení.</li>
+          <li>Obsah zatím neprošel teologickou revizí.</li>
+        </ul>
+        <p class="muted" style="margin:18px 0 12px">Projekt Via Renata</p>
+        <button class="gb ghost" id="resetBtn">Smazat můj pokrok</button>
+      </section>
+    </main>
+
+    <nav class="bottom" aria-label="Hlavní menu" id="nav"></nav>
+  </div>
+  <div></div>
+</div>
+
+<div class="lesson" id="lesson" role="dialog" aria-modal="true" aria-label="Lekce">
+  <div class="sheet" id="sheet">
+    <div class="lhead">
+      <button class="iconbtn" id="lClose" aria-label="Zavřít"></button>
+      <div class="prog" id="prog" aria-hidden="true"></div>
+      <div class="combo" id="combo"></div>
+    </div>
+    <div class="lbody" id="lBody"></div>
+    <div class="lfoot" id="lFoot">
+      <div class="fb" id="fb" aria-live="polite"><div class="fi" id="fbI"></div><div><h3 id="fbH"></h3><p id="fbP"></p><div class="meta"><span class="src" id="fbS"></span><span class="gain" id="fbG"></span></div></div></div>
+      <button class="gb wide" id="lMain" disabled>Zkontrolovat</button>
+    </div>
+  </div>
+</div>
+<div class="reward" id="reward" role="dialog" aria-modal="true" aria-label="Odměna"><div class="box" id="rewardBox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="onb" id="onb" role="dialog" aria-modal="true" aria-label="Vítej v Zrnku"><div class="onbin" id="onbIn"></div></div>
+
+<script>
+/* =================== ICONS =================== */
+const SV=(p,o='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${o}>${p}</svg>`;
+const IC={
+  star:SV('<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.8z"/>'),
+  chalice:SV('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M12 14v5M8 20h8"/>'),
+  wheel:SV('<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/>'),
+  church:SV('<path d="M4 20V11l8-6 8 6v9"/><path d="M10 20v-5h4v5"/><path d="M12 2v3"/>'),
+  book:SV('<path d="M3 6c3-1.3 6-1 9 1.2V20c-3-2.2-6-2.5-9-1.2zM21 6c-3-1.3-6-1-9 1.2V20c3-2.2 6-2.5 9-1.2z"/>'),
+  bolt:SV('<path d="M13.5 2.5L5 13.5h6l-1.5 8 8.5-11h-6z"/>'),
+  lock:SV('<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/>'),
+  flame:SV('<path d="M12 3c3 4 5.5 6.5 5.5 10.2a5.5 5.5 0 0 1-11 0c0-2.3 1.1-4 2.7-5.6.3 2 1.2 3.1 2.6 3.6-.7-2.8-.5-5.3.2-8.2z"/>'),
+  key:SV('<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M15 12v2"/>'),
+  globe:SV('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.6 5.4 3.6 8.5s-1.2 5.9-3.6 8.5c-2.4-2.6-3.6-5.4-3.6-8.5S9.6 6.1 12 3.5z"/>'),
+  shield:SV('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'),
+  chest:SV('<rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M4 10c0-3 3.5-5 8-5s8 2 8 5M4 13.5h16M12 12v4"/>'),
+  check:SV('<path d="M5 12.5l4.5 4.5L19 7.5"/>',' style="stroke-width:3"'),
+  churchS:SV('<path d="M12 2v4M10 4h4M5 21V12l7-5 7 5v9h-5v-5h-4v5z"/>'),
+  bulb:SV('<path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.6V17h6v-1.1c0-.6.3-1.2.8-1.6A6.5 6.5 0 0 0 12 2.5z"/><path d="M9.5 20h5M10.5 22.5h3"/>'),
+  target:SV('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>'),
+  flag:SV('<path d="M5 21V3.5"/><path d="M5 4h12l-3 4 3 4H5"/>'),
+  clock:SV('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>'),
+  pct:SV('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'),
+  close:SV('<path d="M6 6l12 12M18 6L6 18"/>',' style="stroke-width:2.4"'),
+  soundOn:SV('<path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>'),
+  soundOff:SV('<path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>'),
+  navWin:SV('<path d="M5 21V10a7 7 0 0 1 14 0v11z"/><path d="M12 3v18M5 13h14"/>'),
+  navRev:SV('<path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/>'),
+  navCards:SV('<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M12 7v6M9.5 9.5h5"/>'),
+  navMore:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/></svg>',
+  navGames:SV('<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.2" r="1.1" fill="currentColor"/><circle cx="17.8" cy="13.8" r="1.1" fill="currentColor"/>'),
+  navLeague:SV('<path d="M8 21h8M12 16v5M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>'),
+  navMe:SV('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'),
+  smile:SV('<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>'),
+  swap:SV('<path d="M7 4L3 8l4 4M3 8h13M17 12l4 4-4 4M21 16H8"/>'),
+  share:SV('<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'),
+  users:SV('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2c3.2-.4 5.5 1.7 5.5 5"/>'),
+  info:SV('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),
+  shard:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7 6.5-7 12.5L5 9z" fill="#7C4DB8" stroke="#07080B" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 2.5l7 6.5H5z" fill="#C3A3EE" stroke="#07080B" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.6 7.4l2-2" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  seed:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="14" r="4.2" fill="#E8A33A"/><circle cx="15.8" cy="8.6" r="3.3" fill="#F2C46B"/><circle cx="16.4" cy="16.6" r="2.6" fill="#E8A33A"/></svg>',
+  candle:(on=true)=>`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">${on?'<path d="M12 2.5c1.6 2.2 2.4 3.4 2.4 4.6a2.4 2.4 0 0 1-4.8 0c0-1.2.8-2.4 2.4-4.6z" fill="#F2A93B"/><path d="M12 4.8c.7 1 1 1.6 1 2.2a1 1 0 0 1-2 0c0-.6.3-1.2 1-2.2z" fill="#FFE6A8"/>':'<path d="M12 6v3" stroke="#8B8FA4" stroke-width="1.6" stroke-linecap="round"/>'}<rect x="8.5" y="11" width="7" height="10.5" rx="1.5" stroke="${on?'#ECE6D8':'#8B8FA4'}" stroke-width="1.8"/></svg>`
+};
+const ORN='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1 0 8 4 4 0 0 1-8 0 4 4 0 0 1 0-8 4 4 0 0 1 4-4z" fill="none" stroke="#2A2E45" stroke-width="2"/></svg>';
+const GLASS={
+  emerald:{c:'#1F7F55',i:'#FFFFFF',gl:'rgba(46,155,106,.45)',l:'#6AD3A0'},
+  sapphire:{c:'#2F5DB8',i:'#FFFFFF',gl:'rgba(47,93,184,.5)',l:'#8DB1F2'},
+  ruby:{c:'#C2334B',i:'#FFFFFF',gl:'rgba(194,51,75,.45)',l:'#F48A9B'},
+  amber:{c:'#E8A33A',i:'#1A1206',gl:'rgba(232,163,58,.5)',l:'#F2C46B'},
+  amethyst:{c:'#7C4DB8',i:'#FFFFFF',gl:'rgba(124,77,184,.5)',l:'#C3A3EE'},
+  rose:{c:'#D9779C',i:'#1A1206',gl:'rgba(217,119,156,.45)',l:'#F0A9C3'},
+  pearl:{c:'#E9E1CC',i:'#1A1206',gl:'rgba(255,230,168,.4)',l:'#F3E9D2'}
+};
+const GL=k=>GLASS[k]||GLASS.amber;
+const LITG={'zelená':'emerald','fialová':'amethyst','bílá':'pearl','červená':'ruby','růžová':'rose'};
+const KEYG=['sapphire','ruby','emerald','amethyst','sapphire','ruby','emerald','amethyst','sapphire'];
+const PROGG=['amber','emerald','sapphire','ruby','amethyst'];
+
+function roseSvg(lit,hub,cross=false){
+  const P=(r,deg)=>{const a=deg*Math.PI/180;return[(60+r*Math.cos(a)).toFixed(2),(60+r*Math.sin(a)).toFixed(2)]};
+  let s='';
+  for(let k=0;k<8;k++){const a0=-90+45*k,a1=a0+45;const[x1,y1]=P(20,a0),[x2,y2]=P(52,a0),[x3,y3]=P(52,a1),[x4,y4]=P(20,a1);
+    const fill=k<lit?(k%2?'#E8A33A':'#C2334B'):'#23263A';
+    s+=`<path d="M${x1} ${y1} L${x2} ${y2} A52 52 0 0 1 ${x3} ${y3} L${x4} ${y4} A20 20 0 0 0 ${x1} ${y1} Z" fill="${fill}" stroke="#07080B" stroke-width="3"/>`;}
+  const hf=hub==='lit'?'#2F5DB8':'#2A2E45',core=hub==='dark'?'#3A3F55':'#FFE6A8';
+  const hubG=`<g class="hub"><circle cx="60" cy="60" r="20" fill="${hf}" stroke="${hub==='cur'?'#FFE6A8':'#07080B'}" stroke-width="3"/>${cross?`<path d="M60 49v22M52 57h16" stroke="${core}" stroke-width="4" stroke-linecap="round"/>`:`<circle cx="60" cy="60" r="7" fill="${core}"/>`}</g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true">${s}<circle cx="60" cy="60" r="55" fill="none" stroke="#07080B" stroke-width="5"/>${hubG}<ellipse cx="38" cy="30" rx="10" ry="4" fill="#FFFFFF" opacity="${lit?'.22':'.08'}" transform="rotate(-35 38 30)"/></svg>`;
+}
+function chestSvg(open=false,grey=false){
+  const LD='#07080B',b=grey?'#2A2E45':'#9A5B2E',band=grey?'#3A3F55':'#E8A33A',plate=grey?'#23263A':'#2A2340';
+  const lid=open?`<path d="M9 30 L14 12 Q32 4 50 12 L55 30 Z" fill="${b}" stroke="${LD}" stroke-width="3" stroke-linejoin="round" transform="rotate(-24 9 30) translate(-2 -6)"/>`
+    :`<path d="M8 30 Q8 14 32 13 Q56 14 56 30 Z" fill="${b}" stroke="${LD}" stroke-width="3" stroke-linejoin="round"/><rect x="28" y="13.5" width="8" height="16.5" fill="${band}" stroke="${LD}" stroke-width="2"/>`;
+  const glow=open?'<ellipse cx="32" cy="31" rx="20" ry="6" fill="#FFE6A8"/><circle cx="24" cy="21" r="2" fill="#FFE6A8"/><circle cx="41" cy="17" r="2.5" fill="#FFE6A8"/><circle cx="33" cy="11" r="1.8" fill="#FFE6A8"/>':'';
+  return `<svg viewBox="0 0 64 60" aria-hidden="true">${glow}<rect x="8" y="30" width="48" height="24" rx="4" fill="${b}" stroke="${LD}" stroke-width="3"/><rect x="8" y="30" width="48" height="6" fill="${band}" stroke="${LD}" stroke-width="2"/><rect x="28" y="30" width="8" height="24" fill="${band}" stroke="${LD}" stroke-width="2"/><rect x="29" y="37" width="6" height="8" rx="1.5" fill="${plate}" stroke="${LD}" stroke-width="1.4"/>${lid}</svg>`;
+}
+
+/* =================== KRYŠTOF =================== */
+const SCARF={ruby:['#C2334B','#9E2338'],sapphire:['#2F5DB8','#1F4A99'],emerald:['#1F7F55','#16603F'],amber:['#E8A33A','#B97A2E'],amethyst:['#7C4DB8','#5E3891']};
+function kryAcc(k){
+  const LD='#07080B';
+  if(k==='glasses')return `<g><path d="M29 47 L37 45.5 M83 45.5 L91 47" stroke="${LD}" stroke-width="2.6" stroke-linecap="round"/><rect x="36" y="40.5" width="22" height="15.5" rx="6" fill="#0B0D13" stroke="${LD}" stroke-width="2.6"/><rect x="62" y="40.5" width="22" height="15.5" rx="6" fill="#0B0D13" stroke="${LD}" stroke-width="2.6"/><path d="M58 46 Q60 43.5 62 46" fill="none" stroke="${LD}" stroke-width="2.6"/><path d="M40.5 45.5 l6.5 -2 M66.5 45.5 l6.5 -2" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/></g>`;
+  if(k==='cap')return `<g><path d="M38 38 C38 14 82 14 82 38 Z" fill="#2F5DB8" stroke="${LD}" stroke-width="3" stroke-linejoin="round"/><path d="M60 37 C70 32 89 31 98 36 C91 42 72 42 60 39.5 Z" fill="#1F4A99" stroke="${LD}" stroke-width="2.6" stroke-linejoin="round"/><circle cx="60" cy="18.5" r="3" fill="#E8A33A" stroke="${LD}" stroke-width="2"/><path d="M47 26 Q51 21.5 56 20.5" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`;
+  if(k==='beanie')return `<g><path d="M37 37 C36 13 84 13 83 37 Z" fill="#C2334B" stroke="${LD}" stroke-width="3" stroke-linejoin="round"/><path d="M47 31v-9M54 29.5v-11M66 29.5v-11M73 31v-9" stroke="#9E2338" stroke-width="2"/><path d="M35 41 C48 34 72 34 85 41 L84 33 C72 27 48 27 36 33 Z" fill="#F3E6C4" stroke="${LD}" stroke-width="2.6" stroke-linejoin="round"/><circle cx="60" cy="12" r="6.5" fill="#F3E6C4" stroke="${LD}" stroke-width="2.6"/></g>`;
+  if(k==='phones')return `<g><path d="M29 54 C26 15 94 15 91 54" fill="none" stroke="${LD}" stroke-width="7.5" stroke-linecap="round"/><path d="M29 54 C26 15 94 15 91 54" fill="none" stroke="#7C4DB8" stroke-width="3.4" stroke-linecap="round"/><rect x="20" y="44" width="14" height="22" rx="6" fill="#7C4DB8" stroke="${LD}" stroke-width="2.6"/><rect x="86" y="44" width="14" height="22" rx="6" fill="#7C4DB8" stroke="${LD}" stroke-width="2.6"/><path d="M23.5 49v12M89.5 49v12" stroke="#C3A3EE" stroke-width="2" stroke-linecap="round"/></g>`;
+  if(k==='flower')return `<g>${[0,72,144,216,288].map(a=>{const r=a*Math.PI/180;return `<circle cx="${(80+5.2*Math.cos(r)).toFixed(1)}" cy="${(33+5.2*Math.sin(r)).toFixed(1)}" r="4.2" fill="#F0A9C3" stroke="${LD}" stroke-width="1.6"/>`}).join('')}<circle cx="80" cy="33" r="3.2" fill="#F2C46B" stroke="${LD}" stroke-width="1.6"/></g>`;
+  if(k==='shell')return `<g><path d="M42 101 Q48 86.5 54 101 Q48 104 42 101 Z" fill="#F3E6C4" stroke="${LD}" stroke-width="1.8" stroke-linejoin="round"/><path d="M48 101.5 V91 M45 100.8 L46 93.5 M51 100.8 L50 93.5" stroke="#E8A33A" stroke-width="1.4"/></g>`;
+  if(k==='guitar')return `<g><path d="M33 96 L13 52" stroke="${LD}" stroke-width="7.5" stroke-linecap="round"/><path d="M33 96 L13 52" stroke="#7A4A22" stroke-width="3.6" stroke-linecap="round"/><path d="M8 44 l9 -3 l3 8 l-9 3 z" fill="#7A4A22" stroke="${LD}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="31" cy="99" r="11" fill="#E8A33A" stroke="${LD}" stroke-width="3"/><circle cx="35" cy="111" r="13.5" fill="#E8A33A" stroke="${LD}" stroke-width="3"/><circle cx="32.5" cy="104" r="3.6" fill="#2A2340"/><path d="M28.5 117.5h12" stroke="${LD}" stroke-width="2.4"/></g>`;
+  return '';
+}
+let KUID=0;
+function kry(mood='neutral',o={}){
+  const id='kc'+(++KUID);
+  const F='#9AA6C2',Fd='#8793B0',IN='#E58FA6',D='#2A2340',CR='#F3E6C4',LD='#07080B';
+  const W=Object.assign({},o.wear!==undefined?(o.wear||{}):((S&&S.wear)||{}));if(o.cool)W.eyes='glasses';
+  const SC=SCARF[W.scarf]||SCARF.ruby;
+  const rot=mood==='sad'?38:mood==='happy'?-7:0;
+  const ear=(cx,dir)=>`<g class="${dir<0?'earL':'earR'}" transform="rotate(${dir*rot} ${dir<0?44:76} 38)"><g class="tw"><g transform="rotate(${dir*16} ${cx} 16)"><clipPath id="${id}${dir<0?'l':'r'}"><ellipse cx="${cx}" cy="16" rx="9.5" ry="23"/></clipPath><ellipse cx="${cx}" cy="16" rx="9.5" ry="23" fill="${F}"/><ellipse cx="${cx}" cy="19" rx="4.4" ry="14" fill="${IN}"/><rect x="${cx-10}" y="-8" width="20" height="9" fill="${D}" clip-path="url(#${id}${dir<0?'l':'r'})"/><ellipse cx="${cx}" cy="16" rx="9.5" ry="23" fill="none" stroke="${LD}" stroke-width="3.2"/></g></g></g>`;
+  const body=o.head?'':`
+    <path d="M86 104 q11 2 10 16" fill="none" stroke="${LD}" stroke-width="7" stroke-linecap="round"/><path d="M86 104 q11 2 10 16" fill="none" stroke="${F}" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="96" cy="121" rx="3.8" ry="5.2" fill="${D}" stroke="${LD}" stroke-width="1.6"/>
+    <rect x="43" y="112" width="12" height="24" rx="6" fill="${Fd}" stroke="${LD}" stroke-width="3"/><rect x="65" y="112" width="12" height="24" rx="6" fill="${Fd}" stroke="${LD}" stroke-width="3"/>
+    <path d="M44.5 130.5h9M66.5 130.5h9" stroke="${LD}" stroke-width="2"/>
+    <ellipse cx="60" cy="106" rx="27" ry="20" fill="${F}" stroke="${LD}" stroke-width="3.2"/>
+    <path d="M38 104 Q60 94 82 104" fill="none" stroke="${LD}" stroke-width="2.2"/>
+    <ellipse cx="60" cy="114" rx="13" ry="9" fill="${CR}" stroke="${LD}" stroke-width="2.2"/>
+    <path d="M41 90 L82 115" stroke="${LD}" stroke-width="5.5" stroke-linecap="round"/><path d="M41 90 L82 115" stroke="#B97A2E" stroke-width="2.4" stroke-linecap="round"/>
+    <rect x="75" y="107" width="18" height="15" rx="3.5" fill="#E8A33A" stroke="${LD}" stroke-width="2.6"/><path d="M75 111.5h18" stroke="${LD}" stroke-width="1.8"/>
+    <path d="M35 86 Q60 99 85 86 L85 94 Q60 107 35 94 Z" fill="${SC[0]}" stroke="${LD}" stroke-width="2.6" stroke-linejoin="round"/><path d="M64 98 l7 17 l-9 -4 z" fill="${SC[1]}" stroke="${LD}" stroke-width="2.2" stroke-linejoin="round"/>${W.badge?kryAcc(W.badge):''}`;
+  const eyes=mood==='happy'
+    ?`<path d="M41 52 Q47 43.5 53 52" stroke="${LD}" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M67 52 Q73 43.5 79 52" stroke="${LD}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`
+    :`<g class="eo"><ellipse cx="47" cy="50" rx="5.8" ry="7.2" fill="${LD}"/><ellipse cx="73" cy="50" rx="5.8" ry="7.2" fill="${LD}"/><circle cx="49.2" cy="47" r="2.2" fill="#FFFFFF"/><circle cx="75.2" cy="47" r="2.2" fill="#FFFFFF"/></g>`;
+  const brows=mood==='sad'?`<path d="M40 43.5 L52 39.5" stroke="${LD}" stroke-width="2.6" stroke-linecap="round"/><path d="M80 43.5 L68 39.5" stroke="${LD}" stroke-width="2.6" stroke-linecap="round"/>`
+    :mood==='think'?`<path d="M41 40 Q47 36 53 39" stroke="${LD}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M67 37 Q73 34 79 37" stroke="${LD}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`:'';
+  const mouth=mood==='happy'?`<path d="M49 75 Q60 92 71 75 Z" fill="#7A2B3B" stroke="${LD}" stroke-width="2" stroke-linejoin="round"/><path d="M54.5 82.5 Q60 88.5 65.5 82.5 Q60 80.5 54.5 82.5Z" fill="${IN}"/>`
+    :mood==='sad'?`<path d="M52 82 Q60 75.5 68 82" stroke="${LD}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+    :mood==='think'?`<ellipse cx="62" cy="79" rx="3.2" ry="2.6" fill="${LD}"/>`
+    :`<path d="M51 76 Q60 84 69 76" stroke="${LD}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  const vb=o.head?'12 -10 96 100':'0 -12 120 150';
+  return `<svg class="kry ${mood} ${o.cls||''}" xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" ${o.w?`width="${o.w}" height="${Math.round(o.w*(o.head?100/96:150/120))}"`:''} aria-hidden="true">${o.head?'':(W.back?kryAcc(W.back):'')}${body}
+    ${ear(37,-1)}${ear(83,1)}
+    <ellipse cx="60" cy="56" rx="31" ry="27" fill="${F}" stroke="${LD}" stroke-width="3.2"/>
+    <ellipse cx="46" cy="40" rx="8" ry="4" fill="#FFFFFF" opacity=".25" transform="rotate(-20 46 40)"/>
+    <path d="M49 33 C51 21 57 25 60 30 C63 24 69 21 71 33 C64 37.5 56 37.5 49 33Z" fill="${D}" stroke="${LD}" stroke-width="2.4" stroke-linejoin="round"/>
+    <ellipse cx="35" cy="63" rx="6" ry="3.8" fill="${IN}" opacity=".35"/><ellipse cx="85" cy="63" rx="6" ry="3.8" fill="${IN}" opacity=".35"/>
+    <ellipse cx="60" cy="71" rx="22" ry="15" fill="${CR}" stroke="${LD}" stroke-width="3.2"/>
+    <ellipse cx="53" cy="68" rx="2.5" ry="3.3" fill="${D}"/><ellipse cx="67" cy="68" rx="2.5" ry="3.3" fill="${D}"/>
+    ${eyes}${brows}${mouth}${W.head?kryAcc(W.head):''}${W.eyes?kryAcc(W.eyes):''}</svg>`;
+}
+function avatar(who,revealed=false){
+  const LD='#07080B';
+  if(who==='kry')return kry('happy',{head:true});
+  const bust=(bg,robe,skin,hair,beard='')=>`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="${bg}" stroke="${LD}" stroke-width="3"/><path d="M8 44 Q10 33 24 33 Q38 33 40 44" fill="${robe}" stroke="${LD}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="21" r="9" fill="${skin}" stroke="${LD}" stroke-width="2.2"/>${hair}${beard}</svg>`;
+  if(who==='k')return bust('#C2334B','#E8A33A','#E8C9A0','<path d="M15 19 Q16 11 24 11 Q32 11 33 19 Q29 15 24 15 Q19 15 15 19Z" fill="#4A3426" stroke="#07080B" stroke-width="1.6"/>','<path d="M16.5 23 Q18 31 24 31 Q30 31 31.5 23 Q28 27 24 27 Q20 27 16.5 23Z" fill="#4A3426" stroke="#07080B" stroke-width="1.6"/>');
+  if(who==='u')return bust('#2F5DB8','#1F7F55','#D8A880','<path d="M15 20 Q15 11 24 11 Q33 11 33 20 Q30 14.5 24 14.5 Q18 14.5 15 20Z" fill="#2A2340" stroke="#07080B" stroke-width="1.6"/>');
+  if(who==='c')return revealed
+    ?`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="#FFE6A8" stroke="${LD}" stroke-width="3"/><circle cx="24" cy="20" r="12.5" fill="none" stroke="#E8A33A" stroke-width="2.4"/><path d="M9 44 Q10 31 24 30 Q38 31 39 44" fill="#F3E9D2" stroke="${LD}" stroke-width="2.4"/><circle cx="24" cy="20" r="8" fill="#E8C9A0" stroke="${LD}" stroke-width="2.2"/></svg>`
+    :`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="#2A2E45" stroke="${LD}" stroke-width="3"/><path d="M9 44 Q9 18 24 10 Q39 18 39 44" fill="#9AA6C2" stroke="${LD}" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="24" cy="25" rx="7.5" ry="9" fill="#3A3F55" stroke="${LD}" stroke-width="2"/></svg>`;
+  return '';
+}
+const NAMES={kry:'Kryštof',k:'Kleofáš',u:'Druhý učedník',c:'Neznámý poutník'};
+
+/* =================== CONTENT =================== */
+/* Biblická jména a zkratky podle ČEP. Verše jsou krátce převyprávěné („podle“); doslovná citace ČEP je označená. */
+const TRACKS=[
+ {id:'zaklady',tab:'Základy víry',num:'I',title:'Základy víry',g:'emerald',desc:'Svátosti, mše, liturgický rok, Bible a první svatí.',
+  nodes:[
+   {type:'story',id:'emauzy',t:'Na cestě do Emaus',sh:'Na cestě do Emaus',s:'Příběh podle L 24 · 4 otázky'},
+   {type:'lesson',id:'z1',t:'Sedm svátostí',sh:'Sedm svátostí',s:'6 cvičení',ic:'star',g:'emerald'},
+   {type:'lesson',id:'z2',t:'Mše svatá krok za krokem',sh:'Mše svatá',s:'5 cvičení',ic:'chalice',g:'sapphire'},
+   {type:'chest',id:'c1',t:'Truhla',sh:'Truhla',ic:'chest'},
+   {type:'lesson',id:'z3',t:'Liturgický rok a barvy',sh:'Liturgický rok',s:'5 cvičení',ic:'wheel',g:'ruby'},
+   {type:'lesson',id:'z4',t:'Sv. Anežka Česká',sh:'Sv. Anežka',s:'5 cvičení · svatý obrázek',ic:'church',g:'amber'},
+   {type:'lesson',id:'z5',t:'Bible: jak se v ní vyznat',sh:'Bible',s:'5 cvičení',ic:'book',g:'sapphire'},
+   {type:'speed',id:'rych',t:'Rychlovka',sh:'Rychlovka',s:'Spoj co nejvíc dvojic za 60 vteřin',ic:'bolt',g:'amethyst'},
+   {type:'chest',id:'c2',t:'Truhla',sh:'Truhla',ic:'chest'},
+   {type:'locked',t:'Vyznání víry',sh:'Krédo',s:'Krédo článek po článku'},
+   {type:'locked',t:'Desatero a ctnosti',sh:'Desatero',s:'morálka v praxi'},
+   {type:'locked',t:'Modlitba',sh:'Modlitba',s:'Otčenáš, růženec, lectio divina'},
+   {type:'locked',t:'Zkouška stupně I',sh:'Zkouška I',s:'opakování celého okna'}
+  ]},
+ {id:'svatosti',tab:'Svátosti',num:'II',title:'Příprava na svátosti',g:'amber',desc:'Pomáhá každý den se vracet k tomu, co se učíš při přípravě ve farnosti. Přípravu nenahrazuje.',
+  nodes:[
+   {type:'locked',t:'Křest',sh:'Křest',s:'pro dospělé, rodiče a kmotry'},
+   {type:'locked',t:'První svaté přijímání',sh:'První přijímání',s:'rodina se učí spolu'},
+   {type:'lesson',id:'s1',t:'Biřmování: dary Ducha',sh:'Biřmování',s:'5 cvičení',ic:'flame',g:'ruby'},
+   {type:'lesson',id:'s2',t:'Smíření: dobrá zpověď',sh:'Smíření',s:'5 cvičení · svatý obrázek',ic:'key',g:'amethyst'},
+   {type:'chest',id:'c3',t:'Truhla',sh:'Truhla',ic:'chest'},
+   {type:'locked',t:'Manželství',sh:'Manželství',s:'snoubenci a teologie těla'},
+   {type:'locked',t:'Pomazání nemocných',sh:'Pomazání',s:'pro nemocné a jejich blízké'},
+   {type:'locked',t:'Kněžství a zasvěcený život',sh:'Kněžství',s:'rozlišování povolání'}
+  ]},
+ {id:'digi',tab:'Digitální misionář',num:'III',title:'Digitální misionář',g:'ruby',desc:'Jak svědčit o víře na sítích: dokumenty, etika, bezpečí, příběhy.',
+  nodes:[
+   {type:'lesson',id:'d1',t:'Proč být na sítích',sh:'Proč sítě',s:'5 cvičení · svatý obrázek',ic:'globe',g:'sapphire'},
+   {type:'lesson',id:'d2',t:'Etika a bezpečí',sh:'Etika a bezpečí',s:'5 cvičení',ic:'shield',g:'emerald'},
+   {type:'chest',id:'c4',t:'Truhla',sh:'Truhla',ic:'chest'},
+   {type:'locked',t:'Příběh místo kázání',sh:'Příběhy',s:'storytelling, reels, karusely'},
+   {type:'locked',t:'Umělá inteligence a víra',sh:'AI a víra',s:'Magnifica humanitas'},
+   {type:'locked',t:'Od lajku k farnosti',sh:'Od lajku',s:'jak přivést lidi do společenství'},
+   {type:'locked',t:'Modlitba misionáře',sh:'Modlitba',s:'bez modlitby to nejde'}
+  ]},
+ {id:'mladi',tab:'Mladí svatí',num:'IV',title:'Mladí svatí',g:'amethyst',desc:'Svatí, kterým bylo tolik co tobě. Hráli hry, lezli po horách a měli odvahu.',
+  nodes:[
+   {type:'lesson',id:'y1',t:'Svatí, kteří byli mladí',sh:'Mladí svatí',s:'6 cvičení · svatý obrázek',ic:'star',g:'amethyst'},
+   {type:'game',id:'emoji',t:'Emoji Bible',sh:'Emoji Bible',s:'Poznej biblický příběh podle emoji',ic:'smile',g:'sapphire'},
+   {type:'game',id:'myth',t:'Pravda, nebo mýtus?',sh:'Mýty',s:'Swipuj doprava, nebo doleva',ic:'swap',g:'ruby'},
+   {type:'chest',id:'c5',t:'Truhla',sh:'Truhla',ic:'chest'},
+   {type:'locked',t:'Carlo Acutis zblízka',sh:'Carlo',s:'počítače, eucharistie a radost'},
+   {type:'locked',t:'Svatí z Česka',sh:'Naši svatí',s:'Václav, Anežka, Zdislava a další'},
+   {type:'locked',t:'Najdi svého patrona',sh:'Patron',s:'kvíz: který svatý je jako ty?'},
+   {type:'locked',t:'Výzva týdne',sh:'Výzva',s:'jeden dobrý skutek naživo'}
+  ]}
+];
+
+const SAINTS={
+  kleofas:{nm:'sv. Kleofáš',ini:'K',meta:'učedník z Emaus (L 24,18) · 25. září',g:'amber'},
+  anezka:{nm:'sv. Anežka Česká',ini:'A',meta:'asi 1211–1282 · klariska, sloužila nemocným a chudým · 13. listopadu',g:'amber'},
+  carlo:{nm:'sv. Carlo Acutis',ini:'C',meta:'1991–2006 · „Boží influencer“ · svatořečen 2025',g:'amber'},
+  jan:{nm:'sv. Jan Nepomucký',ini:'J',meta:'asi 1345–1393 · kněz a mučedník, patron zpovědního tajemství · 16. května',g:'ruby'},
+  vaclav:{nm:'sv. Václav',ini:'V',meta:'mučedník, hlavní patron českého národa · 28. září',g:'ruby'},
+  ludmila:{nm:'sv. Ludmila',ini:'L',meta:'mučednice, babička sv. Václava · 16. září',g:'ruby'},
+  cm:{nm:'sv. Cyril a Metoděj',ini:'CM',meta:'slovanští věrozvěstové, spolupatroni Evropy · 5. července',g:'amber'},
+  zdislava:{nm:'sv. Zdislava',ini:'Z',meta:'manželka a matka, patronka rodin · 30. května',g:'amber'},
+  frassati:{nm:'sv. Pier Giorgio Frassati',ini:'PG',meta:'1901–1925 · horolezec a přítel chudých · 4. července',g:'amber'},
+  terezie:{nm:'sv. Terezie z Lisieux',ini:'T',meta:'1873–1897 · karmelitka, „malá cesta“ · 1. října',g:'amber'},
+  anezkaR:{nm:'sv. Anežka Římská',ini:'A',meta:'mučednice ve 12 nebo 13 letech · 21. ledna',g:'ruby'}
+};
+
+const STORIES={
+ emauzy:{title:'Na cestě do Emaus',card:'kleofas',
+  verse:{t:'Zůstaň s námi, vždyť je k večeru a den se již nachýlil.',r:'podle L 24,29'},
+  items:[
+   {who:'kry',t:'Tenhle příběh mám nejradši. Ježíš v něm jde s učedníky a cestou jim vykládá Písma.'},
+   {who:'n',t:'Je neděle, tentýž den, kdy ženy našly Ježíšův hrob prázdný. Dva z učedníků jdou z Jeruzaléma do vsi Emaus, asi tři hodiny cesty, a rozmlouvají o všem, co se stalo.'},
+   {who:'n',t:'Cestou se k nim připojí neznámý poutník.'},
+   {who:'c',t:'O čem to spolu cestou rozmlouváte?'},
+   {who:'n',t:'Zůstanou stát, plni zármutku.'},
+   {who:'k',t:'Ty jsi asi jediný z Jeruzaléma, kdo neví, co se tam v těchto dnech stalo!'},
+   {who:'k',t:'Jde o Ježíše Nazaretského. Byl to prorok, mocný v činech i ve slovech. Naši velekněží a předáci ho vydali na smrt a ukřižovali. A my jsme doufali, že on vykoupí Izrael.'},
+   {who:'u',t:'Některé naše ženy nás ráno vyděsily. Byly u hrobu a jeho tělo nenašly. Prý měly vidění andělů a ti říkají, že je živ.'},
+   {t:'choice',q:'Proč učedníci poutníka nepoznali?',o:['jejich očím něco bránilo, aby ho poznali','byla už tma','měl na hlavě kapuci','byl to opravdu někdo jiný'],a:0,
+    ex:'Poznat Vzkříšeného je dar, ne otázka dobrého zraku. Oči se jim otevřou až při lámání chleba.',s:'L 24,16'},
+   {who:'c',t:'Jak jste nechápaví! Proč tak váháte věřit prorokům? Což neměl Mesiáš to všechno vytrpět, a tak vejít do své slávy?'},
+   {who:'n',t:'Poutník jim vykládá Písma. Začne u Mojžíše, projde všechny proroky a ukazuje, co se v nich píše o něm.'},
+   {t:'choice',q:'Odkud začal poutník vykládat Písma?',o:['od Mojžíše','od Žalmů','od evangelií','od Zjevení Janova'],a:0,
+    ex:'Evangelia tehdy ještě nebyla napsaná. Ježíš ukazoval, že celý Starý zákon míří k němu.',s:'L 24,27'},
+   {who:'n',t:'Blíží se ke vsi, kam jdou. Poutník se tváří, že půjde dál.'},
+   {who:'u',t:'Zůstaň s námi, vždyť je k večeru a den se již nachýlil.'},
+   {who:'n',t:'Když je s nimi u stolu, vezme chléb, vzdá díky, láme ho a rozdává jim.'},
+   {who:'n',t:'Tu se jim otevřou oči a poznají ho. Je to Ježíš! Ale on zmizí jejich zrakům.',reveal:true},
+   {t:'choice',q:'Při čem učedníci Ježíše poznali?',o:['při lámání chleba','když jim řekl své jméno','když uviděli jeho rány','když začalo pršet'],a:0,
+    ex:'Lámání chleba je jedno z nejstarších jmen pro eucharistii. Ježíše dodnes poznáváme ve mši svaté.',s:'L 24,35; KKC 1329'},
+   {who:'k',t:'Což nám srdce nehořelo, když k nám cestou mluvil a otvíral nám Písma?'},
+   {who:'n',t:'V tu hodinu vstanou a vracejí se do Jeruzaléma. Najdou tam pohromadě Jedenáct a ty, kdo byli s nimi.'},
+   {who:'n',t:'Ti je vítají zprávou: Pán opravdu vstal z mrtvých a ukázal se Šimonovi! A oni vyprávějí, jak ho poznali při lámání chleba.'},
+   {t:'order',q:'Seřaď, jak šel příběh za sebou.',i:['připojí se k nim neznámý poutník','vykládá jim Písma','prosí ho: Zůstaň s námi','láme s nimi chléb','vracejí se do Jeruzaléma'],
+    ex:'Nejdřív slovo, potom chléb. Stejně jde i mše svatá: bohoslužba slova a po ní eucharistická bohoslužba.',s:'L 24,13–35; KKC 1347'},
+   {who:'kry',t:'A teď to víš: mše svatá má stejný tvar jako cesta do Emaus. Nejdřív slovo, potom chléb.'}
+  ]}
+};
+
+const L={
+ z1:{title:'Sedm svátostí',
+  verse:{t:'Jděte ke všem národům a získávejte mi učedníky.',r:'podle Mt 28,19'},
+  qs:[
+   {t:'choice',q:'Kolik svátostí slaví katolická církev?',o:['sedm','pět','deset','jednu, ale pořádnou'],a:0,h:'Tolik, kolik je dní v týdnu.',
+    ex:'Křest, biřmování, eucharistie, smíření, pomazání nemocných, kněžství a manželství. Všechny ustanovil Kristus.',s:'KKC 1113–1114'},
+   {t:'match',q:'Spoj svátost s jejím viditelným znamením.',p:[['křest','voda'],['biřmování','pomazání křižmem'],['eucharistie','chléb a víno'],['pomazání nemocných','olej nemocných']],
+    ex:'Svátosti jsou účinná znamení milosti, ustanovená Kristem a svěřená církvi. Viditelné znamení zprostředkuje neviditelný Boží dar.',s:'KKC 1131, 1239, 1300, 1333, 1513'},
+   {t:'multi',q:'Které svátosti se přijímají jen jednou za život? Vyber všechny.',o:['křest','biřmování','kněžství','eucharistie','smíření'],a:[0,1,2],h:'Tyhle tři vtisknou duši pečeť, která se nedá smýt. Jako razítko navždy.',
+    ex:'Křest, biřmování a kněžství vtiskují nezrušitelné duchovní znamení, proto se neopakují. U kněžství to platí pro každý jeho stupeň: jáhen, kněz, biskup.',s:'KKC 1121, 1554'},
+   {t:'choice',q:'Které tři svátosti uvádějí do křesťanského života?',o:['křest, biřmování, eucharistie','křest, smíření, eucharistie','křest, biřmování, manželství','eucharistie, smíření, pomazání'],a:0,h:'Brána, posila a pokrm na cestu.',
+    ex:'Tyto tři svátosti kladou základy celého křesťanského života. Dospělí je přijímají najednou, obvykle o Velikonoční vigilii.',s:'KKC 1212'},
+   {t:'tf',q:'Smíření a pomazání nemocných se nazývají svátosti uzdravení.',a:true,h:'Zpověď uzdravuje duši, pomazání duši i tělo.',
+    ex:'Kristus, lékař duší i těl, chtěl, aby církev pokračovala v jeho díle uzdravování.',s:'KKC 1421'},
+   {t:'tf',q:'Manželství a kněžství slouží hlavně osobnímu posvěcení toho, kdo je přijímá.',a:false,h:'Kněz i manželé žijí hlavně pro druhé.',
+    ex:'Tyto dvě svátosti jsou zaměřeny ke spáse druhých. Říká se jim svátosti ve službě společenství.',s:'KKC 1534'}
+  ]},
+ z2:{title:'Mše svatá krok za krokem',
+  verse:{t:'Kdykoli jíte tento chléb a pijete z kalicha, zvěstujete smrt Páně, dokud on nepřijde.',r:'podle 1K 11,26'},
+  qs:[
+   {t:'choice',q:'Ze kterých dvou hlavních částí se skládá mše svatá?',o:['bohoslužba slova a eucharistická bohoslužba','úvodní obřady a požehnání','kázání a sbírka','čtení a zpěv'],a:0,h:'Jako v Emaus: nejdřív Ježíš vykládal Písma, potom lámal chléb.',
+    ex:'Bohoslužba slova a eucharistická bohoslužba tvoří jediný úkon bohopocty. Katechismus tu přímo připomíná cestu do Emaus.',s:'KKC 1346–1347'},
+   {t:'order',q:'Seřaď tyto části mše tak, jak jdou za sebou.',i:['úkon kajícnosti','evangelium','homilie','přímluvy','eucharistická modlitba','svaté přijímání'],h:'Nejdřív prosíš o odpuštění, pak nasloucháš, prosíš za druhé, děkuješ a nakonec přijímáš. Eucharistie znamená díkůvzdání.',
+    ex:'Mezi homilií a přímluvami bývá ještě vyznání víry, mezi přímluvami a eucharistickou modlitbou příprava darů.',s:'Všeobecné pokyny k Římskému misálu'},
+   {t:'choice',q:'Odkud pochází slovo mše?',o:['z latinského missa, tedy vyslání','z řeckého slova pro oběť','z hebrejského slova pro shromáždění','od slova mešec, kvůli sbírce'],a:0,h:'Na konci mše zazní: Jděte ve jménu Páně.',
+    ex:'Mše končí vysláním (missio) věřících, aby plnili Boží vůli ve svém každodenním životě.',s:'KKC 1332'},
+   {t:'match',q:'Co je v kostele k čemu?',p:[['ambon','odtud se čte Boží slovo'],['svatostánek','uchovává se v něm eucharistie'],['věčné světlo','svítí u svatostánku'],['křtitelnice','voda ke křtu']],h:'Ambon zní jako francouzské jambon, šunka. Čte se z něj ale Boží slovo, ne jídelní lístek.',
+    ex:'Uspořádání kostela vyjadřuje, co se v něm slaví. Světlo u svatostánku ukazuje, že je v něm přítomen Kristus.',s:'KKC 1182–1185; CIC kán. 940'},
+   {t:'tf',q:'Katolík má povinnost účastnit se mše svaté v neděli a v zasvěcené svátky.',a:true,h:'Každá neděle je jako malé Velikonoce.',
+    ex:'Je to první z církevních přikázání. Neděle je den Kristova vzkříšení.',s:'KKC 2042, 2180'}
+  ]},
+ z3:{title:'Liturgický rok a barvy',
+  verse:{t:'Všechno má svou chvíli a každá věc pod nebem svůj čas.',r:'podle Kaz 3,1'},
+  qs:[
+   {t:'choice',q:'Čím začíná liturgický rok?',o:['první nedělí adventní','1. lednem','Popeleční středou','rozsvícením stromku na náměstí'],a:0,dyn:'advent',h:'Církev začíná rok čekáním. Advent znamená příchod.',
+    ex:'Liturgický rok začíná adventem. Advent připravuje na Vánoce a zároveň obrací pozornost ke Kristovu druhému příchodu.',s:'Všeobecné normy o liturgickém roku a kalendáři, č. 39–40'},
+   {t:'match',q:'Spoj liturgickou barvu s dobou, kdy se používá.',p:[['fialová','advent a doba postní'],['bílá','doba vánoční a velikonoční'],['zelená','liturgické mezidobí'],['červená','Letnice a mučedníci']],h:'Fialová = čekáme. Bílá = slavíme. Zelená = rosteme. Červená = oheň Ducha a krev mučedníků.',
+    ex:'Barvy pomáhají prožívat, co se slaví. Tahle aplikace mění barvu dne podle kalendáře.',s:'VPŘM 346'},
+   {t:'choice',q:'Jakou barvu smí kněz použít na 3. neděli adventní?',o:['růžovou','modrou','černou','leopardí vzor'],a:0,h:'Gaudete znamená Radujte se. A radost je trochu růžová.',
+    ex:'Růžová vyjadřuje radost z blížícího se svátku. Používá se ještě na 4. neděli postní, neděli Laetare.',s:'VPŘM 346'},
+   {t:'choice',q:'Co je vrcholem celého liturgického roku?',o:['Velikonoční triduum','Vánoce','Letnice','slavnost Všech svatých'],a:0,h:'Bez vzkříšení by nebylo nic dalšího.',
+    ex:'Velikonoční triduum utrpení a vzkříšení Páně je vrcholem liturgického roku. Velikonoce jsou svátek svátků.',s:'KKC 1168–1169; Normy o liturgickém roku, č. 18'},
+   {t:'tf',q:'Liturgické mezidobí má 33 nebo 34 týdnů.',a:true,dyn:'week',h:'Mezidobí je nejdelší, proto je zelené: čas růstu.',
+    ex:'Mezidobí má dvě části: od pondělí po svátku Křtu Páně do úterý před Popeleční středou a od pondělí po Letnicích do začátku adventu.',s:'Normy o liturgickém roku, č. 43–44'}
+  ]},
+ z4:{title:'Sv. Anežka Česká',card:'anezka',
+  verse:{t:'Cokoli jste učinili jednomu z těchto mých nejposlednějších bratří, mně jste učinili.',r:'podle Mt 25,40'},
+  qs:[
+   {t:'choice',q:'Čí dcerou byla Anežka?',o:['krále Přemysla Otakara I.','císaře Karla IV.','knížete Václava','krále Jana Lucemburského'],a:0,h:'Přemyslovna = z rodu Přemyslovců.',
+    ex:'Byla královská princezna, o jejíž ruku stáli panovníci. Zvolila chudobu a službu nemocným.',s:'životopis'},
+   {t:'choice',q:'Který mužský řád, jediný českého původu, vznikl z Anežčina díla?',o:['křižovníci s červenou hvězdou','benediktini','premonstráti','jezuité'],a:0,h:'Hledej řád, který má v názvu kříž i hvězdu.',
+    ex:'Řád vyrostl ze špitálního bratrstva, které pečovalo o nemocné v jejím špitále.',s:'životopis'},
+   {t:'choice',q:'S kterou světicí si Anežka dopisovala?',o:['sv. Klárou z Assisi','sv. Terezií z Lisieux','sv. Ludmilou','sv. Hedvikou Slezskou'],a:0,h:'Obě založily kláštery klarisek.',
+    ex:'Dochovaly se čtyři Klářiny dopisy Anežce. Terezie z Lisieux žila o šest století později.',s:'Listy sv. Kláry'},
+   {t:'choice',q:'Kdy byla Anežka svatořečena?',o:['12. listopadu 1989','roku 1874','roku 1282','roku 2000'],a:0,h:'Pár dní předtím, než na Václaváku zazvonily klíče.',
+    ex:'Blahořečena byla roku 1874. Svatořečil ji Jan Pavel II. v Římě, pět dní před 17. listopadem 1989.',s:'životopis'},
+   {t:'match',q:'Podle čeho poznáš svaté na obrazech?',p:[['sv. Anežka','model kostela a korunka'],['sv. Václav','kopí s praporcem'],['sv. Jan Nepomucký','svatozář z pěti hvězd'],['sv. Ludmila','závoj, šátek']],h:'Václav je rytíř, rytíř má kopí. Nad Nepomukem se podle legendy rozzářily hvězdy.',
+    ex:'Atributy připomínají život svatého. Ludmila byla podle legendy uškrcena svým závojem.',s:'křesťanská ikonografie'}
+  ]},
+ z5:{title:'Bible: jak se v ní vyznat',
+  verse:{t:'Což nám srdce nehořelo, když k nám cestou mluvil a otvíral nám Písma?',r:'podle L 24,32'},
+  qs:[
+   {t:'choice',q:'Kolik knih má katolická Bible?',o:['73','66','72','81'],a:0,h:'46 + 27. Starý zákon je starší, měl víc času.',
+    ex:'46 knih Starého a 27 Nového zákona. Protestantské Bible mívají 66 knih, deuterokanonické knihy do kánonu nezařazují. ČEP vychází v obou podobách.',s:'KKC 120'},
+   {t:'choice',q:'Co znamená odkaz L 24,13–35?',o:['Evangelium podle Lukáše, 24. kapitola, verše 13 až 35','kniha Leviticus, 24. kapitola, verše 13 až 35','Lukáš, strana 24, řádky 13 až 35','lekce 24 z 35'],a:0,h:'Před čárkou je kapitola, za ní verše. Lukáše zkracuje ČEP jako L, Leviticus jako Lv.',
+    ex:'Je to příběh o cestě do Emaus, kterým začíná první okno. Zkratky knih píšeme podle Českého ekumenického překladu.',s:'L 24,13–35'},
+   {t:'match',q:'Spoj evangelistu s jeho symbolem.',p:[['Matouš','člověk'],['Marek','lev'],['Lukáš','býk'],['Jan','orel']],h:'Matouš začíná rodokmenem člověka, Marek hlasem na poušti jako řev lva, Lukáš v chrámu u oběti, Jan vzlétá nejvýš jako orel.',
+    ex:'Symboly vycházejí ze čtyř bytostí u Ezechiela a ve Zjevení Janově a z výkladu církevních otců, například sv. Jeronýma.',s:'podle Ez 1,10 a Zj 4,7'},
+   {t:'fill',q:'Doplň Ježíšova slova.',parts:['„Já jsem ta ',0,', ',1,' i ',2,'.“'],w:['cesta','pravda','život'],x:['světlo','chléb'],h:'Cesta, po které jdeme. Pravda, kterou hledáme. Život, který dostáváme.',
+    ex:'Ježíš to říká Tomášovi při poslední večeři.',s:'J 14,6 (ČEP)'},
+   {t:'choice',q:'Co je Pentateuch?',o:['prvních pět knih Starého zákona','čtyři evangelia','Žalmy a Přísloví','nová kapela z Brna'],a:0,h:'Penta = pět, jako pentagon.',
+    ex:'Řecky „pět svazků“: Genesis, Exodus, Leviticus, Numeri, Deuteronomium. ČEP je nazývá také První až Pátá kniha Mojžíšova, Židé jim říkají Tóra.',s:'úvod do Písma'}
+  ]},
+ s1:{title:'Biřmování: dary Ducha',
+  verse:{t:'Ovoce Ducha je láska, radost, pokoj, trpělivost, laskavost, dobrota, věrnost, tichost a sebeovládání.',r:'podle Ga 5,22–23'},
+  qs:[
+   {t:'multi',q:'Které z těchto jsou dary Ducha svatého? Vyber všechny.',o:['moudrost','síla','bázeň Boží','rada','úspěch','dobrá wifi'],a:[0,1,2,3],h:'Moje Rodina Ráno Sní Pět Zralých Banánů: moudrost, rozum, rada, síla, poznání, zbožnost, bázeň Boží.',
+    ex:'Sedm darů Ducha svatého: moudrost, rozum, rada, síla, poznání, zbožnost a bázeň Boží.',s:'KKC 1831; Iz 11,1–2'},
+   {t:'choice',q:'Kdo je řádným udělovatelem biřmování?',o:['biskup','kmotr','kterýkoli pokřtěný','jáhen'],a:0,h:'Biřmování tě spojuje s celou církví a tu zastupuje biskup.',
+    ex:'Řádně biřmuje biskup, z vážných důvodů tím může pověřit kněze. Kněz biřmuje také dospělé, které sám křtí.',s:'KKC 1312–1314; CIC kán. 882–883'},
+   {t:'choice',q:'Čím biskup biřmovance maže?',o:['křižmem, olejem s vonným balzámem','svěcenou vodou','olejem katechumenů','olivovým olejem z kuchyně'],a:0,h:'Křižmo voní. Balzám se do něj přidává.',
+    ex:'Křižmo světí biskup obvykle na Zelený čtvrtek při mši se svěcením olejů.',s:'KKC 1297, 1300'},
+   {t:'tf',q:'Kmotrem u biřmování může být jen katolík, který je sám biřmovaný a už přijal eucharistii.',a:true,h:'Kmotr má být vzor. Nemůže dát, co sám nemá.',
+    ex:'Kmotr má mít aspoň 16 let, žít podle víry a provázet biřmovance i po obřadu.',s:'CIC kán. 874, 893'},
+   {t:'choice',q:'Jaká slova říká biskup při pomazání?',o:['Přijmi pečeť daru Ducha svatého.','Já tě křtím ve jménu Otce i Syna i Ducha svatého.','Tělo Kristovo.','Hle, Beránek Boží.'],a:0,h:'Pečeť = znamení, že patříš Kristu.',
+    ex:'Pečeť znamená, že biřmovaný patří Kristu a je vyslán být jeho svědkem. Po pomazání biskup říká: Pokoj s tebou.',s:'KKC 1300'}
+  ]},
+ s2:{title:'Smíření: dobrá zpověď',card:'jan',
+  verse:{t:'V nebi bude větší radost nad jedním hříšníkem, který činí pokání.',r:'podle L 15,7'},
+  qs:[
+   {t:'order',q:'Seřaď pět podmínek dobré svaté zpovědi.',i:['zpytovat svědomí','litovat hříchů','pevně si předsevzít, že se polepším','upřímně hříchy vyznat','vykonat uložené pokání'],h:'Zuzka Libuje Pečené Vánoční Perníčky: zpytovat, litovat, předsevzít, vyznat, pokání.',
+    ex:'Lítost, vyznání a zadostiučinění jsou úkony kajícníka. Po vyznání kněz uloží pokání a udělí rozhřešení, pokání pak kajícník vykoná.',s:'KKC 1450–1460'},
+   {t:'choice',q:'Co znamená zpovědní tajemství?',o:['kněz nesmí nikdy nikomu prozradit, co slyšel ve zpovědi','kněz o hříších informuje biskupa','tajemství platí deset let','kněz si to smí zapsat do deníčku'],a:0,h:'Pečeť je navždy. Podle tradice za ni zemřel Jan Nepomucký.',
+    ex:'Zpovědní pečeť je nedotknutelná a nemá výjimky.',s:'KKC 1467; CIC kán. 983'},
+   {t:'tf',q:'Lítost z lásky k Bohu se nazývá dokonalá lítost.',a:true,h:'Dokonalá = z lásky. Nedokonalá = ze strachu z trestu.',
+    ex:'I nedokonalá lítost je Božím darem a ke zpovědi stačí.',s:'KKC 1452–1453'},
+   {t:'choice',q:'Jak často má katolík přistoupit ke zpovědi nejméně?',o:['alespoň jednou za rok, má-li těžký hřích','každý týden','jen před svatbou','jednou za život'],a:0,h:'Minimum je jednou za rok. Maximum neexistuje.',
+    ex:'To je minimum podle církevních přikázání. Častá zpověď je doporučená i bez těžkého hříchu.',s:'KKC 2042; CIC kán. 989'},
+   {t:'choice',q:'Které podobenství nejlépe vystihuje svátost smíření?',o:['o marnotratném synovi','o hořčičném zrnu','o rozsévači','o deseti pannách'],a:0,h:'Otec, který běží synovi naproti.',
+    ex:'Otec vybíhá synovi naproti dřív, než stačí doříct svou omluvu.',s:'L 15,11–32; KKC 1439'}
+  ]},
+ d1:{title:'Proč být na sítích',card:'carlo',
+  verse:{t:'Jděte do celého světa a kažte evangelium všemu stvoření.',r:'podle Mk 16,15'},
+  qs:[
+   {t:'choice',q:'Kdo byl svatořečen 7. září 2025 a říká se mu Boží influencer?',o:['Carlo Acutis','Maxmilián Kolbe','František Saleský','Jan Pavel II.'],a:0,h:'Programoval weby a nosil tenisky.',
+    ex:'Carlo (1991–2006) vytvořil web o eucharistických zázracích. Svatořečil ho papež Lev XIV. spolu s Pierem Giorgiem Frassatim.',s:'svatořečení 7. 9. 2025'},
+   {t:'choice',q:'Jak se jmenuje dokument Dikasteria pro komunikaci z roku 2023 o životě křesťanů na sociálních sítích?',o:['Towards Full Presence (Směrem k plné přítomnosti)','Inter mirifica','Laudato si’','Instagram pro začátečníky'],a:0,h:'Plná přítomnost: být na sítích celý, ne napůl.',
+    ex:'Jako vzor nabízí milosrdného Samaritána na digitálních cestách. Inter mirifica je koncilní dekret z roku 1963.',s:'Dikasterium pro komunikaci, 2023'},
+   {t:'choice',q:'Kdy papež zveřejňuje poselství ke Světovému dni sdělovacích prostředků?',o:['24. ledna, v den památky sv. Františka Saleského','1. ledna','na Velký pátek','15. srpna'],a:0,h:'František Saleský psal letáky a strkal je lidem pod dveře. Takový první blogger.',
+    ex:'Samotný den se slaví v neděli před Letnicemi. František Saleský je patronem novinářů a spisovatelů.',s:'poselství ke Světovému dni sdělovacích prostředků'},
+   {t:'choice',q:'Co je podle papeže Františka cílem přítomnosti na sítích?',o:['vztahy a společenství, které vedou i k setkání naživo','co nejvíc sledujících','vyhrávat diskuse','nahradit farnost'],a:0,h:'Od lajku k amen.',
+    ex:'Poselství z roku 2019 říká, že sítě mají doplňovat setkání tváří v tvář, ne ho nahrazovat.',s:'Poselství k 53. Světovému dni sdělovacích prostředků (2019)'},
+   {t:'tf',q:'Papež Lev XIV. věnoval svou první encykliku Magnifica humanitas člověku v době umělé inteligence.',a:true,h:'Magnifica humanitas = velkolepé lidství.',
+    ex:'Podepsal ji 15. května 2026, v den 135. výročí encykliky Rerum novarum, a zveřejnil 25. května.',s:'Magnifica humanitas (2026)'}
+  ]},
+ d2:{title:'Etika a bezpečí',
+  verse:{t:'Buďte vždy připraveni vysvětlit, z čeho žije vaše naděje. Čiňte to však s tichostí a uctivostí.',r:'podle 1Pt 3,15–16'},
+  qs:[
+   {t:'choice',q:'Chceš sdílet fotky dětí z farního tábora. Co k tomu potřebuješ?',o:['souhlas rodičů','nic, když je to pro dobrou věc','stačí, že děti souhlasí','stačí legrační filtr'],a:0,h:'Bezpečí dětí má přednost před lajky.',
+    ex:'Platí to i pro jména dětí a místa, kde se pohybují.',s:'GDPR; ochrana nezletilých'},
+   {t:'choice',q:'Pod tvým příspěvkem se objeví útočný komentář o církvi. Jaký je dobrý první krok?',o:['zastavit se, odpovědět klidně a věcně, nebo nabídnout soukromý rozhovor','hned odpovědět ironií','smazat každého, kdo nesouhlasí','sdílet jeho profil, ať ho ostatní umravní'],a:0,h:'Nejdřív se nadechni, pak teprve piš.',
+    ex:'Dokument Towards Full Presence radí reagovat s rozvahou, ne impulzivně. Výhrůžky a nenávist ale mazat a nahlašovat můžeš.',s:'Towards Full Presence (2023)'},
+   {t:'choice',q:'Můžeš do příspěvku vložit dlouhý text z knižního Katechismu nebo moderního překladu Bible?',o:['jen krátkou citaci se zdrojem, delší text potřebuje svolení','ano, náboženské texty nemají autorská práva','ano, pokud na tom nevyděláváš','ne, nikdy nic'],a:0,h:'Kralická Bible je volná, má přes 400 let.',
+    ex:'Katechismus vydává Karmelitánské nakladatelství, Český ekumenický překlad Česká biblická společnost. U delších textů se ptej vydavatele.',s:'autorský zákon'},
+   {t:'choice',q:'Někdo ti napíše do zpráv, že je v krizi a nechce žít. Co uděláš?',o:['zůstanu laskavě v kontaktu a nasměruju ho na odbornou pomoc','pošlu odkaz na modlitbu a dál to neřeším','napíšu, že to přejde','nebudu reagovat, nejsem odborník'],a:0,h:'Zůstaň a předej dál. Nejsi v tom sám.',
+    ex:'Misionář není terapeut, ale nesmí odejít. Linka první psychické pomoci 116 123, Linka bezpečí pro mladé do 26 let 116 111, v akutním ohrožení 155 nebo 112.',s:'krizové linky ČR'},
+   {t:'tf',q:'Když mluvím o učení církve, mám odkazovat na oficiální zdroje a nevydávat svůj názor za nauku.',a:true,h:'O svém životě svědčím, nauka patří církvi.',
+    ex:'Pokora je na sítích stejně důležitá jako odvaha.',s:'Towards Full Presence (2023)'}
+  ]},
+ y1:{title:'Svatí, kteří byli mladí',card:'frassati',
+  verse:{t:'Ať nikdo nepohrdá tebou pro tvé mládí. Buď věřícím příkladem.',r:'podle 1Tm 4,12'},
+  qs:[
+   {t:'choice',q:'Carlo Acutis miloval počítače. Co vytvořil?',o:['web o eucharistických zázracích','vlastní videohru','aplikaci na domácí úkoly','robota, který ministruje'],a:0,h:'Eucharistii říkal „moje dálnice do nebe“.',
+    ex:'Sestavil virtuální výstavu eucharistických zázraků z celého světa. Panely z ní pak putovaly i po farnostech.',s:'Aleteia 2021'},
+   {t:'fill',q:'Doplň slavný Carlův výrok.',parts:['„Eucharistie je moje ',0,' do nebe.“'],w:['dálnice'],x:['výtah','zkratka','vstupenka'],h:'Nejrychlejší silnice, jakou znáš.',
+    ex:'Carlo chodil na mši svatou každý den. Byl přesvědčený, že k Ježíši se nejrychleji dostaneme v eucharistii.',s:'OSV News 2025'},
+   {t:'match',q:'Spoj svatého s tím, čím je známý.',p:[['Carlo Acutis','počítače a web'],['Pier Giorgio Frassati','hory a pomoc chudým'],['Terezie z Lisieux','malá cesta'],['Anežka Římská','odvaha ve 12 letech']],h:'Pier Giorgio miloval hory. Terezie dělala malé věci s velkou láskou.',
+    ex:'Všichni byli mladí. Anežce Římské bylo asi 12 nebo 13 let, Carlovi 15, Pieru Giorgiovi i Terezii 24.',s:'životopisy svatých'},
+   {t:'choice',q:'Co napsal Pier Giorgio Frassati na fotku ze svého posledního výstupu na horu?',o:['Verso l’alto – Nahoru!','Carpe diem','Hakuna matata','Ora et labora'],a:0,h:'Je to italsky a míří to vzhůru.',
+    ex:'Myslel tím vrcholky hor i cestu k Bohu. Necelý měsíc nato zemřel, bylo mu 24 let.',s:'OSV News 2025'},
+   {t:'tf',q:'Pier Giorgio Frassati a Carlo Acutis byli svatořečeni ve stejný den.',a:true,h:'Oba byli mladí laici a oba milovali eucharistii.',
+    ex:'Papež Lev XIV. je svatořečil společně 7. září 2025 na Svatopetrském náměstí.',s:'svatořečení 7. 9. 2025'},
+   {t:'choice',q:'Terezie z Lisieux chtěla do kláštera už v 15 letech. Koho kvůli tomu poprosila?',o:['papeže Lva XIII.','francouzského prezidenta','svou učitelku','nikoho, prostě utekla'],a:0,h:'Odvážila se oslovit hlavu celé církve.',
+    ex:'Při audienci v Římě papeže oslovila, přestože se při ní nesmělo mluvit. Do karmelu vstoupila 9. dubna 1888.',s:'New Catholic Encyclopedia'}
+  ]}
+};
+
+const EXTRA_PAIRS=[
+ ['Betlém','narození Ježíše'],['Nazaret','Ježíšovo dětství'],['Jordán','Ježíšův křest'],['Golgota','ukřižování'],['Emaus','lámání chleba'],
+ ['Stará Boleslav','sv. Václav'],['Tetín','sv. Ludmila'],['Assisi','sv. František'],['Lisieux','sv. Terezie'],['Velehrad','sv. Metoděj'],
+ ['Kyrie','Pane, smiluj se'],['Gloria','Sláva na výsostech'],['Sanctus','Svatý, svatý, svatý'],['Agnus Dei','Beránku Boží'],['Credo','Věřím'],['Aleluja','chvalte Hospodina'],['Maranatha','Pane, přijď'],
+ ['sv. Florián','hasiči'],['sv. Cecílie','hudebníci'],['sv. Kryštof','řidiči a poutníci'],['sv. Lukáš','lékaři a malíři'],['sv. Antonín','ztracené věci'],['sv. Barbora','horníci'],['sv. Hubert','myslivci'],['sv. Juda Tadeáš','beznadějné případy']
+];
+
+/* =================== V0.5: HRY PRO MLADÉ =================== */
+/* Emoji Bible: odpověď je vždy první v poli, při hře se míchá. Odkazy podle ČEP. */
+const EMOJI_Q=[
+ ['🍞🍞🍞🍞🍞🐟🐟',['Nasycení pěti tisíců','Svatba v Káně','Poslední večeře','Zázračný rybolov'],'Pět chlebů a dvě ryby nasytily pět tisíc mužů. A ještě zbylo dvanáct plných košů!','Mk 6,30–44'],
+ ['💧➡️🍷',['Svatba v Káně','Poslední večeře','Nasycení pěti tisíců','Vjezd do Jeruzaléma'],'Ježíšovo první znamení. Maria poradila služebníkům: Udělejte, cokoli vám řekne.','J 2,1–11'],
+ ['🌊🚶‍♂️😱',['Ježíš jde po moři','Jonáš','Křest v Jordánu','Ježíš utišuje bouři'],'Učedníci si v noci mysleli, že vidí přízrak. Petr pak vystoupil z lodi a šel k Ježíšovi po vodě, dokud se nezalekl.','Mt 14,22–33'],
+ ['⛈️🚢🐟🧔',['Jonáš','Noemova archa','Ježíš utišuje bouři','Ztroskotání Pavla'],'Jonáš utíkal před úkolem, který mu dal Bůh. Tři dny a tři noci byl v břiše veliké ryby.','Jon 1–2'],
+ ['🚢🌧️🐘🦒🌈',['Noemova archa','Jonáš','Stvoření světa','Mojžíš v košíku'],'Po potopě dal Bůh do oblak duhu jako znamení smlouvy.','Gn 6–9'],
+ ['🐑🐑🐑🔦❓',['Ztracená ovce','Dobrý pastýř a vlk','Narození v Betlémě','Abrahám a beránek'],'Pastýř nechá devadesát devět ovcí a jde hledat tu jednu ztracenou. Tolik Bohu záleží na každém.','L 15,3–7'],
+ ['👦💸🐖🏠🤗',['Marnotratný syn','Zacheus','Josef a jeho bratři','Milosrdný Samaritán'],'Syn rozházel dědictví, skončil u prasat a vrátil se domů. Otec mu běžel naproti.','L 15,11–32'],
+ ['🔥🌳👟',['Mojžíš u hořícího keře','Eliáš na Karmelu','Seslání Ducha svatého','Babylonská věž'],'Keř hořel, a přece neshořel. Bůh řekl Mojžíšovi, ať se zuje, protože stojí na svaté půdě.','Ex 3,1–6'],
+ ['⭐🐪🐪🎁',['Mudrci z východu','Pastýři v Betlémě','Útěk do Egypta','Abrahám se stěhuje'],'Mudrci šli za hvězdou a přinesli Ježíšovi zlato, kadidlo a myrhu.','Mt 2,1–12'],
+ ['🫏🌿🌿👑',['Vjezd do Jeruzaléma','Útěk do Egypta','Narození v Betlémě','Milosrdný Samaritán'],'Lidé stlali na cestu pláště a ratolesti a volali Hosana! Kryštof dodává: To byl můj prapra…prastrejda.','Mk 11,1–11'],
+ ['🌳👀🧔💰',['Zacheus','Bohatý mladík','Marnotratný syn','Jidáš'],'Malý celník Zacheus vylezl na strom, aby Ježíše viděl. Ježíš se mu pak pozval domů.','L 19,1–10'],
+ ['🦁🦁🦁🙏',['Daniel v jámě lvové','David a Goliáš','Samson','Jonáš'],'Daniel se modlil k Bohu, i když to král zakázal. Bůh ho mezi lvy ochránil.','Da 6'],
+ ['👦🪨💪🛡️',['David a Goliáš','Samson','Daniel v jámě lvové','Jákob zápasí s andělem'],'Pastýř David porazil obra Goliáše prakem a kamenem. Brnění odmítl, spolehl se na Boha.','1S 17'],
+ ['🌱➡️🌳🐦🐦',['Hořčičné zrno','Rozsévač','Neplodný fíkovník','Kvas'],'Tohle je podobenství, podle kterého se jmenuje Zrnko! Z nejmenšího semínka vyroste strom a ptáci hnízdí v jeho větvích.','Mt 13,31–32'],
+ ['🧺👶🌊👸',['Mojžíš v košíku','Narození Ježíše','Samuel v chrámu','Jonáš'],'Maminka ukryla malého Mojžíše v košíku na řece. Našla ho faraonova dcera.','Ex 2,1–10'],
+ ['⛵🌊😴💨',['Ježíš utišuje bouři','Jonáš','Ježíš jde po moři','Noemova archa'],'Ježíš spal na zádi lodi. Pak pohrozil větru a nastalo veliké ticho.','Mk 4,35–41']
+];
+/* Pravda, nebo mýtus? [emoji, tvrzení, pravda?, vysvětlení, zdroj, dyn] */
+const MYTH_Q=[
+ ['🍎🐍','Podle Bible snědla Eva jablko.',false,'Bible mluví jen o plodu stromu. Jablko přidali až malíři. Možná i proto, že latinsky malum znamená zlo i jablko.','Gn 3,6'],
+ ['🐋','Jonáše spolkla velryba.',false,'Kniha Jonáš mluví o veliké rybě. Velryba se do vyprávění dostala až později.','Jon 2,1'],
+ ['👑👑👑','Mudrci z východu byli tři králové.',false,'Matouš píše o mudrcích a neříká, kolik jich bylo. Trojka se odvodila od tří darů: zlata, kadidla a myrhy.','Mt 2,1–11'],
+ ['📚','Katolická Bible má 73 knih.',true,'46 knih Starého zákona a 27 knih Nového zákona. Je to vlastně celá knihovna.','KKC 120'],
+ ['🎮','Svatý Carlo Acutis hrál videohry.',true,'Hrál rád, ale hlídal si to: obvykle jen hodinu týdně, aby se nestal otrokem her. Vyprávěla to jeho maminka.','Aleteia 2022'],
+ ['😇','Svatým se může stát jen kněz nebo řeholnice.',false,'Svatí jsou i studenti, rodiče nebo horolezci. Pier Giorgio Frassati byl student, sv. Zdislava manželka a matka.','KKC 828'],
+ ['🌹','Terezie z Lisieux vstoupila do kláštera v 15 letech.',true,'Aby mohla, odvážila se poprosit samotného papeže Lva XIII. Do karmelu vstoupila 9. dubna 1888.','New Catholic Encyclopedia'],
+ ['🙏','Modlit se dá jen v kostele.',false,'Ježíš radí modlit se i v soukromí, za zavřenými dveřmi svého pokoje.','Mt 6,6'],
+ ['🕊️','Biřmování se přijímá jen jednou za život.',true,'Biřmování vtiskuje nesmazatelné duchovní znamení, proto se neopakuje.','KKC 1304'],
+ ['🖼️','Evangelia popisují, jak Ježíš vypadal.',false,'Evangelia jeho vzhled vůbec nepopisují. Všechny obrazy Ježíše jsou představy malířů.','Mt, Mk, L, J'],
+ ['✅','Slovo amen znamená konec.',false,'Amen je hebrejsky a má stejný kořen jako slovo věřit. Znamená zhruba: Ano, tak to je, spoléhám na to.','KKC 1062–1064'],
+ ['🕯️🕯️🕯️🕯️','Advent má vždycky čtyři neděle.',true,'Advent začíná nedělí, která připadne na 30. listopadu nebo je mu nejblíž.','Normy o liturgickém roku, č. 39','advent']
+];
+const GAMES={
+ emoji:{title:'Emoji Bible',n:8,qs:EMOJI_Q.map(([em,o,ex,s])=>({t:'choice',em,q:'Který příběh z Bible to je?',o,a:0,ex,s}))},
+ myth:{title:'Pravda, nebo mýtus?',n:8,qs:MYTH_Q.map(([em,q,a,ex,s,dyn])=>({t:'swipe',em,q,a,ex,s,dyn}))}
+};
+
+/* Kryštofova šatna: platí se střípky */
+const SHOP=[
+ {id:'flower',slot:'head',nm:'Kytička',ic:'🌸',p:10},
+ {id:'glasses',slot:'eyes',nm:'Sluneční brýle',ic:'😎',p:15},
+ {id:'cap',slot:'head',nm:'Kšiltovka',ic:'🧢',p:20},
+ {id:'beanie',slot:'head',nm:'Zimní čepice',ic:'❄️',p:20},
+ {id:'phones',slot:'head',nm:'Sluchátka',ic:'🎧',p:25},
+ {id:'shell',slot:'badge',nm:'Poutnická mušle',ic:'🐚',p:30},
+ {id:'guitar',slot:'back',nm:'Kytara na spolčo',ic:'🎸',p:40},
+ {id:'sc-sapphire',slot:'scarf',v:'sapphire',nm:'Modrá šála',ic:'🟦',p:10},
+ {id:'sc-emerald',slot:'scarf',v:'emerald',nm:'Zelená šála',ic:'🟩',p:10},
+ {id:'sc-amber',slot:'scarf',v:'amber',nm:'Zlatá šála',ic:'🟨',p:10},
+ {id:'sc-amethyst',slot:'scarf',v:'amethyst',nm:'Fialová šála',ic:'🟪',p:10}
+];
+const BADGES=[
+ {e:'✨',nm:'První sklíčko',c:'amber',ok:()=>Object.keys(S.done).length>=1},
+ {e:'🔥',nm:'Kombo 5',c:'ruby',ok:()=>(S.bestCombo||0)>=5},
+ {e:'🕯️',nm:'Týden věrnosti',c:'amber',ok:()=>(S.maxStreak||0)>=7},
+ {e:'🔎',nm:'Emoji detektiv',c:'sapphire',ok:()=>(S.gb.emoji||0)>=GAMES.emoji.n},
+ {e:'🧠',nm:'Lovec mýtů',c:'emerald',ok:()=>(S.gb.myth||0)>=GAMES.myth.n},
+ {e:'🖼️',nm:'Sběratel',c:'amethyst',ok:()=>S.cards.length>=4}
+];
+const AVAS=[['🦊','amber'],['🐼','pearl'],['🐢','emerald'],['🐬','sapphire'],['🦁','amber'],['🐱','amethyst'],['🐝','amber'],['🐸','emerald'],['⚽','pearl'],['🎸','ruby'],['🎮','sapphire'],['📚','ruby']];
+const ava=i=>AVAS[i]||AVAS[0];
+const GOALS=[{v:30,t:'Pohodička',s:'asi 3 minuty denně',e:'🌱'},{v:60,t:'Normálka',s:'asi 5 minut denně',e:'🌿'},{v:100,t:'Makám',s:'asi 10 minut denně',e:'🌳'},{v:150,t:'Nadšenec',s:'15 minut a víc',e:'🔥'}];
+const INTERESTS=[['bible','📖 Příběhy z Bible'],['mladi','✨ Mladí svatí'],['mse','⛪ Co se děje při mši'],['birm','🕊️ Biřmování'],['digi','📱 Víra na sítích'],['hry','🎮 Hry a kvízy']];
+const NICKS=['Poutník','Rybář','Světýlko','Kamínek','Hvězdička','Horolezec','Sklíčko','Zrnko'];
+/* Liga: soupeři jsou v ukázce vymyšlení */
+const TIERS=['Liga Klíčků','Liga Stonků','Liga Keříků','Liga Stromků','Liga Stromů','Liga Cedrů'];
+const TIERC=['#1F7F55','#2F5DB8','#7C4DB8','#C2334B','#E8A33A','#9A5B2E'];
+const BOTS=[['Terka.kreslí','🎨','rose'],['Kuba.ministrant','⛪','sapphire'],['Anička','☀️','amber'],['Max.na.kole','🚲','emerald'],['Bára.zpívá','🎤','amethyst'],['Ela.s.kytarou','🎸','ruby'],['Matyáš','⚽','pearl'],['Klára.čte','📚','sapphire'],['Šimon.hraje','🎮','emerald'],['Majda.leze','🧗','amber'],['Prokop.B','🐢','emerald'],['Zuzi','🌸','rose'],['Vojta','🏀','ruby'],['Rozárka','🦋','amethyst']];
+const TEAM=[['Ondra','🦊','amber'],['Nela','🐬','sapphire'],['Tobiáš','🐢','emerald']];
+const STAGES=[{nm:'Zrnko',at:0},{nm:'Klíček',at:60},{nm:'Stonek',at:200},{nm:'Keřík',at:450},{nm:'Stromek',at:800},{nm:'Strom',at:1300},{nm:'Strom s hnízdy',at:2000}];
+
+/* Český liturgický kalendář (výběr). r: S slavnost, SP svátek Páně, F svátek, P památka, V vzpomínka, M připomínka v Římském martyrologiu. a = tvar do věty „Dnes slavíme …“. */
+const CAL={
+ '01-01':{n:'Slavnost Matky Boží, Panny Marie',a:'slavnost Matky Boží, Panny Marie',r:'S',c:'bílá'},
+ '01-06':{n:'Slavnost Zjevení Páně',a:'slavnost Zjevení Páně',r:'S',c:'bílá'},
+ '01-21':{n:'sv. Anežka Římská, panna a mučednice',a:'sv. Anežku Římskou',r:'P',c:'červená',l:'y1'},
+ '02-02':{n:'Svátek Uvedení Páně do chrámu',a:'svátek Uvedení Páně do chrámu',r:'SP',c:'bílá'},
+ '03-19':{n:'Slavnost sv. Josefa, Snoubence Panny Marie',a:'slavnost sv. Josefa, Snoubence Panny Marie',r:'S',c:'bílá'},
+ '03-25':{n:'Slavnost Zvěstování Páně',a:'slavnost Zvěstování Páně',r:'S',c:'bílá'},
+ '05-16':{n:'sv. Jan Nepomucký, kněz a mučedník',a:'sv. Jana Nepomuckého',r:'F',c:'červená'},
+ '05-30':{n:'sv. Zdislava',a:'sv. Zdislavu',r:'P',c:'bílá'},
+ '06-29':{n:'Slavnost sv. Petra a Pavla, apoštolů',a:'slavnost sv. Petra a Pavla',r:'S',c:'červená'},
+ '07-04':{n:'sv. Pier Giorgio Frassati',a:'sv. Piera Giorgia Frassatiho',r:'M',c:'bílá',l:'y1'},
+ '07-05':{n:'Slavnost sv. Cyrila a Metoděje, slovanských věrozvěstů',a:'slavnost sv. Cyrila a Metoděje',r:'S',c:'bílá'},
+ '08-15':{n:'Slavnost Nanebevzetí Panny Marie',a:'slavnost Nanebevzetí Panny Marie',r:'S',c:'bílá'},
+ '09-16':{n:'sv. Ludmila, mučednice',a:'sv. Ludmilu',r:'P',c:'červená'},
+ '09-25':{n:'sv. Kleofáš',a:'sv. Kleofáše, učedníka z Emaus',r:'M',c:'bílá',l:'emauzy'},
+ '09-28':{n:'Slavnost sv. Václava, mučedníka, hlavního patrona českého národa',a:'sv. Václava',r:'S',c:'červená'},
+ '10-01':{n:'sv. Terezie od Dítěte Ježíše, panna a učitelka církve',a:'sv. Terezii od Dítěte Ježíše',r:'P',c:'bílá',l:'y1'},
+ '10-12':{n:'sv. Carlo Acutis',a:'sv. Carla Acutise',r:'M',c:'bílá',l:'d1'},
+ '11-01':{n:'Slavnost Všech svatých',a:'slavnost Všech svatých',r:'S',c:'bílá'},
+ '11-02':{n:'Vzpomínka na všechny věrné zemřelé',a:'na všechny věrné zemřelé',r:'V',c:'fialová'},
+ '11-13':{n:'sv. Anežka Česká, panna',a:'sv. Anežku Českou',r:'P',c:'bílá',l:'z4'},
+ '12-08':{n:'Slavnost Panny Marie, počaté bez poskvrny prvotního hříchu',a:'slavnost Panny Marie, počaté bez poskvrny prvotního hříchu',r:'S',c:'bílá'},
+ '12-25':{n:'Slavnost Narození Páně',a:'slavnost Narození Páně',r:'S',c:'bílá'}
+};
+const SEASON_SAY={
+ 'Liturgické mezidobí':'Zelená znamená čas růstu. Pojďme kousek vyrůst!',
+ 'Advent':'Advent! Čekáme na Pána. A já čekám na tvou lekci.',
+ 'Doba vánoční':'Vánoce! Bůh se stal člověkem. To je důvod k radosti i k lekci.',
+ 'Doba postní':'Doba postní: méně scrollování, víc modlitby. Jedna lekce se ale počítá!',
+ 'Svatý týden':'Svatý týden, nejdůležitější týden roku. Pojď ho prožít s porozuměním.',
+ 'Doba velikonoční':'Kristus vstal z mrtvých! Aleluja! Padesát dní slavíme Velikonoce.',
+ 'Slavnost Seslání Ducha svatého':'Letnice! Oheň Ducha svatého. Zapal si svíčku věrnosti.'
+};
+const KRY_LINES=[
+ 'Í-á! Já jsem Kryštof. Moje jméno znamená ten, kdo nese Krista.',
+ 'Víš, že oslíci mají na hřbetě kříž? Podle legendy od chvíle, kdy jsme nesli Ježíše.',
+ 'Jsem oslík, ne osel. Rozdíl je hlavně v sebevědomí.',
+ 'Svatý František říkal svému tělu bratr osel. Beru to jako poklonu.',
+ 'Oslí můstky jsou moje specialita. V lekci klepni na žárovku, když budeš tápat.',
+ 'Kdysi jsem nesl Pána do Jeruzaléma. Dneska nesu tebe. Obrazně, samozřejmě.',
+ 'Jedna lekce denně a svíčka věrnosti nezhasne.',
+ 'Z malého hořčičného zrnka vyroste strom. Z jedné lekce denně taky vyroste něco velkého.',
+ 'Každé sklíčko, které rozsvítíš, prosvítí celé okno.',
+ 'Moje oblíbená hra? Emoji Bible. Mám v ní totiž cameo. 🫏',
+ 'Carlo Acutis hrál videohry jen asi hodinu týdně. Já zas sním jen jednu mrkev denně. Skoro.',
+ 'Í-á znamená oslí řečí: pojď si dát lekci. Přibližně.',
+ 'Někdo scrolluje, někdo roste. Ty rosteš.',
+ 'Za střípky mi můžeš koupit brýle. Šatna je v záložce Já. Jen říkám.'
+];
+const KRY_HINT='Klepni na sklíčko a rozsviť ho. Sklíčka se zámkem teprve připravujeme.';
+const OK_LINES=['Pecka!','Trefa!','Přesně tak!','Paráda!','Hustý!','Bravo! Oslík by tleskal, kdyby měl ruce.'];
+const BAD_LINES=['Vedle, ale v klidu.','Skoro! Příště to dáš.','I apoštolové se občas nechytali.','Nevadí, i oslík občas zakopne.','To nic, právě se to učíš.'];
+
+/* =================== LITURGICAL CALENDAR =================== */
+const DAY=864e5;
+const mk=(y,m,d)=>new Date(y,m,d);
+const addD=(dt,n)=>new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+n);
+const diffD=(a,b)=>Math.round((mk(a.getFullYear(),a.getMonth(),a.getDate())-mk(b.getFullYear(),b.getMonth(),b.getDate()))/DAY);
+const same=(a,b)=>diffD(a,b)===0;
+const mmdd=t=>String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return mk(y,mo-1,da)}
+function advent1(y){const x=mk(y,11,25),w=x.getDay();return addD(x,-(w===0?7:w)-21)}
+function baptism(y){const j=mk(y,0,6),w=j.getDay();return addD(j,w===0?7:7-w)}
+function holyFamily(y){for(let d=26;d<=31;d++){const t=mk(y,11,d);if(t.getDay()===0)return t}return mk(y,11,30)}
+const sundayOnOrBefore=d=>addD(d,-d.getDay());
+function liturgy(d){
+  const y=d.getFullYear(),E=easter(y),A=advent1(y),B=baptism(y),ash=addD(E,-46),palm=addD(E,-7),pent=addD(E,49);
+  const t=mk(y,d.getMonth(),d.getDate()),sun=t.getDay()===0;
+  if(t>=A&&t<mk(y,11,25)){const w=Math.floor(diffD(t,A)/7)+1;return{name:'Advent',color:(sun&&w===3)?'růžová':'fialová',week:w,wk:'adventní'}}
+  if(t>=mk(y,11,25)||diffD(t,B)<=0)return{name:'Doba vánoční',color:'bílá'};
+  if(t<ash){const w=Math.floor(diffD(sundayOnOrBefore(t),B)/7)+1;return{name:'Liturgické mezidobí',color:'zelená',week:w,wk:'v mezidobí'}}
+  if(t<palm){const s1=addD(ash,4);if(t<s1)return{name:'Doba postní',color:'fialová',pre:true};const w=Math.floor(diffD(t,s1)/7)+1;return{name:'Doba postní',color:(sun&&w===4)?'růžová':'fialová',week:w,wk:'postní'}}
+  if(t<E)return{name:'Svatý týden',color:'fialová'};
+  if(t<=pent){const p=diffD(t,pent)===0;return{name:p?'Slavnost Seslání Ducha svatého':'Doba velikonoční',color:p?'červená':'bílá',week:Math.floor(diffD(t,E)/7)+1,wk:'velikonoční'}}
+  const ck=addD(A,-7),w=34-Math.floor(diffD(ck,sundayOnOrBefore(t))/7);
+  return{name:'Liturgické mezidobí',color:'zelená',week:w,wk:'v mezidobí'};
+}
+function movable(y){
+  const E=easter(y),A=advent1(y),B=baptism(y);
+  return [
+   {d:B,n:'Svátek Křtu Páně',a:'svátek Křtu Páně',c:'bílá'},
+   {d:addD(E,-46),n:'Popeleční středa',say:'Dnes je Popeleční středa. Začíná doba postní.',c:'fialová'},
+   {d:addD(E,-21),n:'4. neděle postní (Laetare)',say:'Dnes je 4. neděle postní, neděle Laetare: Raduj se!',c:'růžová'},
+   {d:addD(E,-7),n:'Květná neděle',say:'Dnes je Květná neděle. Začíná Svatý týden.',c:'červená'},
+   {d:addD(E,-3),n:'Zelený čtvrtek',say:'Dnes je Zelený čtvrtek. Večerní mší začíná Velikonoční triduum.',c:'bílá'},
+   {d:addD(E,-2),n:'Velký pátek',say:'Dnes je Velký pátek, den utrpení a smrti Páně.',c:'červená'},
+   {d:addD(E,-1),n:'Bílá sobota',say:'Dnes je Bílá sobota. V noci slavíme Velikonoční vigilii.',c:'fialová'},
+   {d:E,n:'Slavnost Zmrtvýchvstání Páně',say:'Kristus vstal z mrtvých! Dnes slavíme slavnost Zmrtvýchvstání Páně.',c:'bílá'},
+   {d:addD(E,7),n:'2. neděle velikonoční',say:'Dnes slavíme 2. neděli velikonoční, neděli Božího milosrdenství.',c:'bílá'},
+   {d:addD(E,39),n:'Slavnost Nanebevstoupení Páně',a:'slavnost Nanebevstoupení Páně',c:'bílá'},
+   {d:addD(E,49),n:'Slavnost Seslání Ducha svatého',a:'slavnost Seslání Ducha svatého',c:'červená'},
+   {d:addD(E,56),n:'Slavnost Nejsvětější Trojice',a:'slavnost Nejsvětější Trojice',c:'bílá'},
+   {d:addD(E,60),n:'Slavnost Těla a Krve Páně',a:'slavnost Těla a Krve Páně',c:'bílá'},
+   {d:addD(E,68),n:'Slavnost Nejsvětějšího Srdce Ježíšova',a:'slavnost Nejsvětějšího Srdce Ježíšova',c:'bílá'},
+   {d:addD(A,-7),n:'Slavnost Ježíše Krista Krále',a:'slavnost Ježíše Krista Krále',c:'bílá'},
+   {d:addD(A,14),n:'3. neděle adventní (Gaudete)',say:'Dnes je 3. neděle adventní, neděle Gaudete: Radujte se!',c:'růžová'},
+   {d:holyFamily(y),n:'Svátek Svaté rodiny Ježíše, Marie a Josefa',a:'svátek Svaté rodiny Ježíše, Marie a Josefa',c:'bílá'}
+  ];
+}
+/* Dny, které mají přednost před slavnostmi a svátky (slavnosti se z nich přesouvají). */
+function privileged(t){
+  const y=t.getFullYear(),E=easter(y),ash=addD(E,-46),palm=addD(E,-7);
+  if(same(t,ash)||same(t,addD(E,39)))return true;
+  if(diffD(t,palm)>=0&&diffD(t,addD(E,7))<=0)return true;
+  if(t.getDay()===0)return ['Advent','Doba postní','Svatý týden','Doba velikonoční','Slavnost Seslání Ducha svatého'].includes(liturgy(t).name);
+  return false;
+}
+function transferredTo(t){
+  const y=t.getFullYear(),E=easter(y),palm=addD(E,-7);
+  const d8=mk(y,11,8);if(d8.getDay()===0&&same(t,addD(d8,1)))return CAL['12-08'];
+  const j=mk(y,2,19);if(privileged(j)){const to=diffD(j,palm)>=0?addD(palm,-1):addD(j,1);if(same(t,to))return CAL['03-19']}
+  const a=mk(y,2,25);if(privileged(a)){const to=diffD(a,palm)>=0?addD(E,8):addD(a,1);if(same(t,to))return CAL['03-25']}
+  return null;
+}
+function celebration(t){
+  const mv=movable(t.getFullYear()).find(m=>same(m.d,t));
+  if(mv)return Object.assign({},mv,{how:mv.say?'say':'slavime',color:mv.c});
+  const tr=transferredTo(t);if(tr)return Object.assign({},tr,{how:'slavime',color:tr.c});
+  const e=CAL[mmdd(t)];if(!e)return null;
+  if(e.r==='M')return Object.assign({},e,{how:'pripominame',color:null});
+  const pv=privileged(t),sun=t.getDay()===0;
+  if(e.r==='S'||e.r==='V'||e.r==='SP')return pv?null:Object.assign({},e,{how:e.r==='V'?'vzpominame':'slavime',color:e.c});
+  if(sun||pv)return null;
+  if(e.r==='P'&&liturgy(t).name==='Doba postní')return Object.assign({},e,{how:'pripominame',color:null});
+  return Object.assign({},e,{how:'slavime',color:e.c});
+}
+function weekLabel(t,lit){
+  const E=easter(t.getFullYear()),dE=diffD(t,E),sun=t.getDay()===0;
+  if(dE===0)return 'Velikonoce';
+  if(dE>0&&dE<7)return 'velikonoční oktáv';
+  if(lit.name==='Slavnost Seslání Ducha svatého')return 'závěr doby velikonoční';
+  if(same(t,addD(E,-46)))return 'začátek doby postní';
+  if(lit.pre)return 'po Popeleční středě';
+  if(lit.week)return `${lit.week}. ${sun?'neděle':'týden'} ${lit.wk}`;
+  if(lit.name==='Svatý týden')return 'Svatý týden';
+  return 'doba vánoční';
+}
+
+/* =================== STATE =================== */
+const KEY='emauzy-v2';
+const today=new Date();
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parseIso=s=>{const[y,m,d]=s.split('-').map(Number);return mk(y,m-1,d)};
+const fresh=()=>({xp:0,done:{},review:[],cards:[],streak:{last:null,count:0,mercyWeek:null},days:[],track:'zaklady',view:'path',chests:{},best:0,sound:true,daily:null,
+  nick:'',ava:0,goal:60,interests:[],onb:false,since:null,shards:0,owned:[],wear:{},wk:{id:null,xp:0},tier:0,lastLeague:null,gb:{},team:{id:null,claimed:false},bestCombo:0,maxStreak:0});
+let S=fresh();
+function load(data){try{const raw=data&&data.xp!==undefined?data:JSON.parse(localStorage.getItem(KEY)||'null');if(raw)S=Object.assign(fresh(),raw);}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function daily(){const t=iso(today);if(!S.daily||S.daily.date!==t)S.daily={date:t,xp:0,lessons:0,comboMax:0,games:0,opened:false};return S.daily}
+function addXp(n){S.xp+=n;daily().xp+=n;week().xp+=n;}
+function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return t.getUTCFullYear()+'-'+Math.ceil(((t-y0)/DAY+1)/7)}
+function missedDays(lastIso){if(!lastIso)return null;const last=parseIso(lastIso);const gap=diffD(today,last);if(gap<=0)return 0;let m=0;for(let i=1;i<gap;i++){if(addD(last,i).getDay()!==0)m++;}return m;}
+function streakNow(){const m=missedDays(S.streak.last);if(m===null)return 0;if(m===0)return S.streak.count;if(m===1&&S.streak.mercyWeek!==isoWeek(today))return S.streak.count;return 0;}
+function bumpStreak(){
+  const t=iso(today);if(S.streak.last===t)return null;
+  const m=missedDays(S.streak.last);const res={from:streakNow(),mercy:false};
+  if(m===null)S.streak.count=1;
+  else if(m===0)S.streak.count+=1;
+  else if(m===1&&S.streak.mercyWeek!==isoWeek(today)){S.streak.count+=1;S.streak.mercyWeek=isoWeek(today);res.mercy=true;}
+  else S.streak.count=1;
+  S.maxStreak=Math.max(S.maxStreak||0,S.streak.count);S.streak.last=t;if(!S.days.includes(t))S.days.push(t);S.days=S.days.slice(-21);res.to=S.streak.count;return res;
+}
+const plural=(n,a,b,c)=>n===1?a:(n>=2&&n<=4?b:c);
+
+/* =================== HELPERS =================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function h(html){const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild;}
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),2600)}
+const fmtDate=d=>new Intl.DateTimeFormat('cs-CZ',{weekday:'long',day:'numeric',month:'long'}).format(d);
+const fmtShort=d=>new Intl.DateTimeFormat('cs-CZ',{day:'numeric',month:'long',year:'numeric'}).format(d);
+function anim(el,cls){if(!el||RM)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
+function getQ(ref){if(L[ref.l])return L[ref.l].qs[ref.i];if(STORIES[ref.l])return STORIES[ref.l].items[ref.i];if(GAMES[ref.l])return GAMES[ref.l].qs[ref.i];return null}
+function titleOf(id){return L[id]?L[id].title:STORIES[id]?STORIES[id].title:GAMES[id]?GAMES[id].title:id==='rych'?'Rychlovka':''}
+
+/* =================== SOUND =================== */
+let AC=null;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}if(AC&&AC.state==='suspended'){AC.resume().catch(()=>{})}return AC}
+function tone(f,start,dur,type='triangle',vol=.15,slide=null){if(!S.sound)return;const a=ac();if(!a)return;try{const t=a.currentTime+start;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.03)}catch(e){}}
+const SFX={
+  tap:()=>tone(620,0,.05,'triangle',.05),
+  ok:()=>{tone(784,0,.11,'triangle',.17);tone(1175,.085,.24,'triangle',.17)},
+  bad:()=>{tone(220,0,.22,'triangle',.16,150);tone(196,.07,.22,'sine',.08,130)},
+  combo:n=>{const b=523*Math.pow(1.059,Math.min(n,12));[1,1.26,1.5,2].forEach((m,i)=>tone(b*m,i*.06,.14,'triangle',.12))},
+  win:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.2,'triangle',.17));tone(1047,.4,.6,'sine',.12);tone(1319,.4,.6,'sine',.08);tone(1568,.4,.6,'sine',.05)},
+  chest:()=>{for(let i=0;i<9;i++)tone(1100+Math.random()*1400,i*.05,.14,'sine',.07)},
+  tick:()=>tone(1000,0,.035,'square',.035),
+  go:()=>{tone(784,0,.12,'square',.06);tone(1568,.1,.25,'triangle',.12)},
+  flame:()=>{tone(392,0,.18,'triangle',.12);tone(587,.12,.2,'triangle',.12);tone(784,.26,.35,'triangle',.14)},
+  bray:()=>{if(!S.sound)return;const a=ac();if(!a)return;try{const t=a.currentTime;const o=a.createOscillator();o.type='sawtooth';const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=1700;const g=a.createGain();
+    o.frequency.setValueAtTime(560,t);o.frequency.linearRampToValueAtTime(720,t+.26);o.frequency.setValueAtTime(250,t+.33);o.frequency.linearRampToValueAtTime(195,t+.74);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.03);g.gain.setValueAtTime(.09,t+.24);g.gain.exponentialRampToValueAtTime(.01,t+.31);g.gain.exponentialRampToValueAtTime(.13,t+.37);g.gain.exponentialRampToValueAtTime(.0001,t+.8);
+    const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=24;lg.gain.value=16;lfo.connect(lg).connect(o.frequency);
+    o.connect(f).connect(g).connect(a.destination);o.start(t);lfo.start(t);o.stop(t+.82);lfo.stop(t+.82)}catch(e){}}
+};
+function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+
+/* =================== GLASS SHARDS =================== */
+function confetti(host){
+  if(RM)return;const c=document.createElement('canvas');c.className='confetti';host.appendChild(c);
+  const dpr=window.devicePixelRatio||1,W=c.width=host.clientWidth*dpr,H=c.height=host.clientHeight*dpr,x=c.getContext('2d');
+  const cols=['#C2334B','#E8A33A','#2F5DB8','#1F7F55','#7C4DB8','#FFE6A8'];
+  const P=Array.from({length:110},()=>{const r=(Math.random()*7+6)*dpr,k=3+Math.floor(Math.random()*2);
+    const pts=Array.from({length:k},(_,j)=>{const a=j/k*Math.PI*2+Math.random()*.9,rr=r*(.6+Math.random()*.5);return[Math.cos(a)*rr,Math.sin(a)*rr]});
+    return{x:W/2+(Math.random()-.5)*W*.3,y:H*.32,vx:(Math.random()-.5)*W*.02,vy:-(Math.random()*H*.02+H*.006),c:pick(cols),a:Math.random()*6,va:(Math.random()-.5)*.25,pts}});
+  const t0=performance.now();(function f(now){if(!c.isConnected)return;x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=H*.0009;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.beginPath();p.pts.forEach((q,j)=>j?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.closePath();x.globalAlpha=.92;x.fillStyle=p.c;x.fill();x.globalAlpha=1;x.lineWidth=1.6*dpr;x.strokeStyle='#07080B';x.stroke();x.restore()});if((now||t0)-t0<2600)requestAnimationFrame(f);else c.remove()})(t0);
+}
+function countUp(el,to,dur=800,fmt=v=>v){const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/dur);el.textContent=fmt(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)})(t0);}
+function floatAt(x,y,txt,host=document.body){const f=document.createElement('div');f.className='float';f.textContent=txt;f.style.left=x+'px';f.style.top=y+'px';host.appendChild(f);setTimeout(()=>f.remove(),1100)}
+
+/* =================== HOME =================== */
+const LIT=liturgy(today);
+const CEL=celebration(today);
+function renderHeader(){
+  const s=streakNow();
+  $('#stStreak').innerHTML=IC.candle(s>0)+'<span>'+s+'</span>';$('#stStreak').classList.toggle('off',s===0);
+  $('#stXp').innerHTML=IC.seed+'<span>'+S.xp+'</span>';
+  $('#stSh').innerHTML=IC.shard+'<span>'+S.shards+'</span>';
+  $('#soundBtn').innerHTML=S.sound?IC.soundOn:IC.soundOff;$('#soundBtn').setAttribute('aria-label',S.sound?'Vypnout zvuk':'Zapnout zvuk');
+  const b=$('#navBadge');if(b){b.hidden=!S.review.length;b.textContent=S.review.length;}
+}
+const isPlay=n=>n.type==='lesson'||n.type==='story';
+function nextOpen(tr){return tr.nodes.find(n=>isPlay(n)&&!S.done[n.id])||null}
+function dayLesson(){return CEL&&CEL.l&&(L[CEL.l]||STORIES[CEL.l])?CEL.l:null}
+function renderToday(){
+  const col=(CEL&&CEL.color)||LIT.color;const g=GL(LITG[col]||'emerald');
+  let say;
+  if(CEL)say=CEL.how==='say'?CEL.say:CEL.how==='vzpominame'?`Dnes vzpomínáme ${CEL.a}.`:CEL.how==='pripominame'?`Dnes si připomínáme ${CEL.a}.`:`Dnes slavíme ${CEL.a}.`;
+  else say=SEASON_SAY[LIT.name]||SEASON_SAY['Liturgické mezidobí'];
+  const dayId=dayLesson();
+  const tr=TRACKS.find(t=>t.id===S.track)||TRACKS[0];
+  const nx=nextOpen(tr)||TRACKS.map(nextOpen).find(Boolean);
+  const target=dayId||(nx&&nx.id)||null;
+  const btn=dayId?(S.done[dayId]?'Zopakovat sklíčko dne':'Rozsvítit sklíčko dne'):'Rozsvítit další sklíčko';
+  $('#today').innerHTML=`<button class="ko" id="todayK" aria-label="Kryštof">${kry('happy',{head:true})}</button>
+   <div><div class="when">${esc(fmtDate(today))} · ${esc(weekLabel(today,LIT))}</div>
+   <div class="say">${esc(say)}</div>
+   ${target?`<div class="sub">${dayId?'Sklíčko dne':'Další sklíčko'}: ${esc(titleOf(target))}</div>`:''}
+   <div class="row2"><span class="pill"><span class="sw" style="background:${g.c}"></span>barva dne: ${esc(col)}</span>
+   ${target?`<button class="gb mini" id="todayGo">${btn}</button>`:''}</div></div>`;
+  $('#todayK').onclick=()=>{SFX.bray();anim($('#todayK'),'hop')};
+  if(target)$('#todayGo').onclick=()=>{SFX.tap();openNode(target)};
+  $('#sunday').hidden=today.getDay()!==0;
+}
+function quests(){return [{k:'xp',t:`Získej ${S.goal} zrnek`,goal:S.goal,ic:IC.bulb},{k:'comboMax',t:'Odpověz 5× správně v řadě',goal:5,ic:IC.target},{k:'games',t:'Zahraj si jednu hru',goal:1,ic:IC.navGames}]}
+function renderQuests(){
+  const d=daily();const Q=quests();const allDone=Q.every(q=>(d[q.k]||0)>=q.goal);
+  $('#quests').innerHTML=`<h3>${chestSvg(d.opened,!allDone&&!d.opened)} Denní úkoly</h3>`+Q.map(q=>{const v=Math.min(d[q.k]||0,q.goal);return `<div class="q"><span class="ic">${q.ic}</span><span class="tx">${q.t}</span><span class="num">${v} / ${q.goal}</span><div class="qbar"><i style="width:${100*v/q.goal}%"></i></div></div>`}).join('')
+   +(allDone&&!d.opened?`<button class="gb wide" id="qChest">Otevřít truhlu</button>`:d.opened?`<p class="note" style="text-align:left">Hotovo! Zítra čekají nové úkoly.</p>`:'');
+  const b=$('#qChest');if(b)b.onclick=()=>{d.opened=true;openReward(30,'Denní úkoly splněné!',15);save();renderQuests();};
+}
+function renderTracks(){
+  const box=$('#tracks');box.innerHTML='';
+  TRACKS.forEach(tr=>{const g=GL(tr.g);const b=h(`<button aria-pressed="${S.track===tr.id}" style="--tc:${g.c};--tci:${g.i};--tg:${g.gl}">${esc(tr.tab)}</button>`);b.onclick=()=>{SFX.tap();S.track=tr.id;save();renderPath();renderToday()};box.append(b)});
+}
+function nodeAvailable(tr,i){return tr.nodes.slice(0,i).every(n=>!isPlay(n)||S.done[n.id])}
+function isLit(n){return isPlay(n)?!!S.done[n.id]:n.type==='chest'?!!S.chests[n.id]:n.type==='speed'?S.best>0:n.type==='game'?S.gb[n.id]!==undefined:false}
+function renderPath(){
+  closePop();
+  const tr=TRACKS.find(t=>t.id===S.track)||TRACKS[0];renderTracks();
+  const items=tr.nodes.filter(n=>n.type!=='locked'),lit=items.filter(isLit).length,total=items.length,frac=total?lit/total:0;
+  $('#whead').innerHTML=`<div class="whead"><h2>Okno ${tr.num} · ${esc(tr.title)}</h2><span class="cnt">${lit} z ${total} ${total===1?'sklíčka':'sklíček'} svítí</span></div><p class="wdesc">${esc(tr.desc)}</p>`;
+  const win=$('#win');win.innerHTML='';win.style.setProperty('--glow',(0.10+0.28*frac).toFixed(2));
+  const dayId=dayLesson(),first=nextOpen(tr);
+  const hasDay=dayId&&tr.nodes.some(n=>n.id===dayId);
+  const hiId=hasDay&&!S.done[dayId]?dayId:(first&&first.id);
+  const nodes=tr.nodes.slice();
+  const story=nodes[0]&&nodes[0].type==='story'?nodes.shift():null;
+  const wedges=Math.round(8*frac);
+  if(story){
+    const done=!!S.done[story.id],cur=hiId===story.id;
+    const pre=dayId===story.id?'Dnes · ':cur?'Začni tady · ':'Příběh · ';
+    const rb=h(`<button class="rose${cur?' cur':''}" aria-label="Příběh ${esc(story.t)}${done?', hotovo':cur?', začni tady':''}">${roseSvg(wedges,done?'lit':cur?'cur':'dark')}<span class="cap">${pre}${esc(story.sh)}</span></button>`);
+    rb.onclick=e=>{e.stopPropagation();SFX.tap();togglePop(rb,story,0,tr)};win.append(rb);
+  }else{
+    const all=frac>=1;
+    win.append(h(`<div class="rose" role="img" aria-label="Rozeta: ${wedges} z 8 dílků svítí">${roseSvg(wedges,all?'lit':'dark',true)}<span class="cap">${all?'Celé okno svítí!':'Rozeta se rozzáří, až rozsvítíš celé okno'}</span></div>`));
+  }
+  const grid=h('<div class="panes"></div>');win.append(grid);
+  nodes.forEach(n=>{
+    const i=tr.nodes.indexOf(n),g=GL(n.g||'amber');
+    let cls='pane',style='',icon=IC[n.ic]||IC.star,label=n.sh||n.t,tag='',state='';
+    const litStyle=gg=>`--g:${gg.c};--gi:${gg.i};--gg:${gg.gl}`;
+    if(n.type==='locked'){cls+=' locked';icon=IC.lock;state='připravujeme'}
+    else if(n.type==='chest'){
+      if(S.chests[n.id]){cls+=' lit';style=litStyle(GLASS.amber);label='Otevřená truhla';state='otevřená'}
+      else if(nodeAvailable(tr,i)){cls+=' ready';state='připravená k otevření'}
+      else state='zamčená';
+    }
+    else if(n.type==='speed'){if(S.best>0){cls+=' lit';style=litStyle(g);state='rekord '+S.best}}
+    else if(n.type==='game'){if(S.gb[n.id]!==undefined){cls+=' lit';style=litStyle(g);state='rekord '+S.gb[n.id]+' z '+GAMES[n.id].n}}
+    else if(S.done[n.id]){cls+=' lit';style=litStyle(g);state='svítí'}
+    else if(n.id===hiId){cls+=' cur';state='další na řadě'}
+    if(dayId&&n.id===dayId)tag='DNES';else if(n.id===hiId&&!S.done[n.id])tag='DALŠÍ';
+    const b=h(`<button class="${cls}" style="${style}" aria-label="${esc(n.t)}${state?', '+esc(state):''}">${tag?`<span class="tag">${tag}</span>`:''}${icon}<span>${esc(label)}</span></button>`);
+    b.onclick=e=>{e.stopPropagation();SFX.tap();togglePop(b,n,i,tr)};
+    grid.append(b);
+  });
+  const rem=nodes.length%3;if(rem)for(let k=0;k<3-rem;k++)grid.append(h(`<div class="pane orn" aria-hidden="true">${ORN}</div>`));
+  renderKry();
+}
+function renderKry(){
+  $('#krow').innerHTML=`<button class="kbtn" id="kryBtn" aria-label="Kryštof. Klepni a něco ti řekne.">${kry('neutral',{cls:'idle'})}</button><div class="bubble left" id="kryBub" aria-live="polite">${esc(kryHint())}</div>`;
+  $('#kryBtn').onclick=e=>{e.stopPropagation();kryTalk()};
+}
+function kryTalk(){
+  const m=$('#kryBtn');if(!m)return;SFX.bray();buzz(30);m.innerHTML=kry('happy');anim(m,'hop');$('#kryBub').textContent=pick(KRY_LINES);
+  clearTimeout(kryTalk._t);kryTalk._t=setTimeout(()=>{if(!m.isConnected)return;m.innerHTML=kry('neutral',{cls:'idle'});const b=$('#kryBub');if(b)b.textContent=kryHint()},6000);
+}
+let openPop=null;
+function closePop(){if(openPop){openPop.remove();openPop=null}}
+document.addEventListener('click',e=>{if(openPop&&!openPop.contains(e.target))closePop()});
+function togglePop(anchor,n,i,tr){
+  if(openPop&&openPop._a===anchor){closePop();return}closePop();
+  let html='';
+  if(n.type==='locked')html=`<h3>${esc(n.t)}</h3><p>Připravujeme: ${esc(n.s)}. Zatím rozsvěcuj ostatní sklíčka.</p>`;
+  else if(n.type==='chest'){
+    if(S.chests[n.id])html=`<h3>Otevřená truhla</h3><p>Tuhle už máš. Další truhla čeká dál v okně.</p>`;
+    else if(nodeAvailable(tr,i))html=`<h3>Truhla je připravená!</h3><p>Rozsvítil(a) jsi všechna sklíčka před ní. Zasloužíš si odměnu.</p><button class="gb" data-go>Otevřít truhlu</button>`;
+    else html=`<h3>Zamčená truhla</h3><p>Rozsviť sklíčka, která jsou v okně před ní, a truhla se otevře.</p>`;
+  }
+  else if(n.type==='game'){const b=S.gb[n.id],gg=GL(n.g);html=`<h3>${esc(n.t)}</h3><p>${esc(n.s)}. ${b!==undefined?`Tvůj rekord: ${b} z ${GAMES[n.id].n}.`:'Hra na minutu, 8 otázek.'}</p><button class="gb" style="--c:${gg.c};--gi:${gg.i}" data-go>Hrát</button>`}
+  else if(n.type==='speed')html=`<h3>Rychlovka</h3><p>${esc(n.s)}. Tvůj rekord: ${S.best} ${plural(S.best,'dvojice','dvojice','dvojic')}.</p><button class="gb amethyst" data-go>Hrát</button>`;
+  else if(n.type==='story')html=`<h3>${esc(n.t)}</h3><p>${esc(n.s)}${S.done[n.id]?' · rozeta svítí':''}</p><button class="gb sapphire" data-go>${S.done[n.id]?'Číst znovu':'Číst příběh'}</button>`;
+  else html=`<h3>${esc(n.t)}</h3><p>${esc(n.s)}${S.done[n.id]?' · sklíčko svítí':''}</p><button class="gb" data-go>${S.done[n.id]?'Zopakovat':'Rozsvítit · +10 zrnek'}</button>`;
+  const pop=h(`<div class="pop">${html}</div>`);
+  pop.style.top=(anchor.offsetTop+anchor.offsetHeight+12)+'px';
+  pop.style.setProperty('--ax',(anchor.offsetLeft+anchor.offsetWidth/2-8)+'px');
+  pop._a=anchor;$('#win').append(pop);openPop=pop;
+  const go=pop.querySelector('[data-go]');
+  if(go)go.onclick=e=>{e.stopPropagation();closePop();
+    if(n.type==='chest'){S.chests[n.id]=true;save();openReward(15,'Truhla v okně!',10);renderPath()}
+    else openNode(n.id)};
+  setTimeout(()=>pop.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}),30);
+}
+function openNode(id){closePop();if(id==='rych')return startSpeed();if(GAMES[id])return startGame(id);if(STORIES[id])return startStory(id);if(L[id])return startLesson(id);}
+function saintCard(s,locked,meta){const g=GL(s.g);return `<div class="saint${locked?' locked':''}" style="--sc:${g.c};--si:${g.i};--sg:${g.gl}"><div class="sgl">${locked?IC.lock.replace('<svg','<svg style="width:34px;height:34px;color:#3A3F55"'):`<span class="ini" style="${s.ini.length>1?'font-size:40px':''}">${esc(s.ini)}</span>`}</div><div class="nm">${esc(s.nm)}</div><div class="meta">${esc(meta)}</div></div>`}
+function renderCards(){
+  $('#cards').innerHTML=Object.entries(SAINTS).map(([k,s])=>{const own=S.cards.includes(k);const src=Object.entries(L).find(([id,l])=>l.card===k)||Object.entries(STORIES).find(([id,l])=>l.card===k);
+    return saintCard(s,!own,own?s.meta:(src?'Získáš za „'+src[1].title+'“':'Získáš v plné verzi'))}).join('');
+}
+const NAV=[['path','Okno',IC.navWin],['games','Hry',IC.navGames],['league','Liga',IC.navLeague],['cards','Obrázky',IC.navCards],['me','Já',IC.navMe]];
+function renderNav(){$('#nav').innerHTML=NAV.map(([v,t,ic])=>`<button data-v="${v}">${ic}${t}${v==='games'?'<span class="badge" id="navBadge" hidden>0</span>':''}</button>`).join('')}
+function showView(v){
+  if(v==='review')v='games';if(!document.getElementById('v-'+v))v='path';
+  S.view=v;save();closePop();
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  const nv=v==='about'?'me':v;
+  document.querySelectorAll('nav.bottom button').forEach(b=>{if(b.dataset.v===nv)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  if(v==='games')renderGames();if(v==='league')renderLeague();if(v==='me')renderMe();if(v==='cards')renderCards();if(v==='path'){renderToday();renderPath();renderQuests();}
+  window.scrollTo(0,0);
+}
+
+/* =================== REWARD MODAL =================== */
+function openReward(amount,title,sh=0){
+  SFX.chest();buzz(40);addXp(amount);if(sh)S.shards+=sh;save();renderHeader();
+  const box=$('#rewardBox');
+  box.innerHTML=`<div class="chestbig shakeit" id="cb">${chestSvg(false)}</div><h2>${esc(title)}</h2><div class="amt">${IC.seed}<span id="ramt">0</span></div>${sh?`<div class="shline">${IC.shard} +${sh} ${plural(sh,'střípek','střípky','střípků')} na Kryštofovu šatnu</div>`:''}<button class="gb wide" id="rOk">Super!</button>`;
+  $('#reward').classList.add('on');
+  setTimeout(()=>{const cb=$('#cb');if(!cb)return;cb.innerHTML=chestSvg(true);cb.classList.remove('shakeit');SFX.win();confetti(box);countUp($('#ramt'),amount,700,v=>'+'+v)},RM?0:900);
+  $('#rOk').onclick=()=>{$('#reward').classList.remove('on');clearShards();renderQuests();renderHeader()};
+  setTimeout(()=>$('#rOk').focus(),50);
+}
+
+/* =================== LESSON ENGINE =================== */
+let R=null;
+function baseRun(o){return Object.assign({pos:0,done:0,firstOk:0,gained:0,combo:0,comboMax:0,mistakes:0,t0:Date.now(),hint:false,stage0:stageOf(S.xp),sh:0},o)}
+function startLesson(id){const les=L[id];R=baseRun({kind:'lesson',id,les,items:les.qs.map((q,i)=>({q,ref:{l:id,i},tries:0})),total:les.qs.length});openOverlay();step()}
+function startStory(id){const st=STORIES[id];R=baseRun({kind:'story',id,les:st,items:st.items.map((it,i)=>it.who?{line:it}:{q:it,ref:{l:id,i},tries:0}),total:st.items.length});openOverlay();
+  $('#lBody').innerHTML=`<div class="story" id="story"><div class="sbanner">${storyArt()}<div class="cap"><h2>${esc(st.title)}</h2><span>Příběh podle L 24,13–35</span></div></div></div>`;step()}
+function startReview(){const items=S.review.slice(0,8).map(r=>({q:getQ(r),ref:r,tries:0})).filter(x=>x.q&&x.q.t);if(!items.length)return;
+  R=baseRun({kind:'review',id:'review',les:{title:'Opakování',verse:{t:'Maria to všechno uchovávala ve svém srdci a rozvažovala o tom.',r:'podle L 2,19'}},items,total:items.length});openOverlay();step()}
+function clearShards(){document.querySelectorAll('canvas.confetti').forEach(x=>x.remove())}
+function openOverlay(){closePop();clearShards();$('#lesson').classList.add('on');document.body.style.overflow='hidden';$('#prog').className='prog';$('#prog').innerHTML='';setCombo(0);setTimeout(()=>$('#lClose').focus(),30)}
+function closeLesson(){if(R&&R.timer)clearInterval(R.timer);clearShards();$('#lesson').classList.remove('on');document.body.style.overflow='';R=null;renderHeader();if(S.view==='path'){renderToday();renderPath();renderQuests()}if(S.view==='games')renderGames();if(S.view==='league')renderLeague();if(S.view==='me')renderMe();if(S.view==='cards')renderCards();}
+let answerFn=null,ready=false,mode='check';
+function setReady(v){ready=v;$('#lMain').disabled=!v}
+function setMain(txt,m){mode=m;$('#lMain').textContent=txt}
+function setBar(){
+  if(!R||R.kind==='speed')return;const p=$('#prog');
+  if(R.kind==='story'||R.total>12){let i=p.querySelector('b i');if(!p.classList.contains('flow')||!i){p.className='prog flow';p.innerHTML='<b><i></i></b>';i=p.querySelector('b i')}
+    i.style.width=(100*Math.min(1,(R.kind==='story'?R.pos:R.done)/R.total))+'%';return}
+  let html='';for(let k=0;k<R.total;k++){const cls=k<R.done?'lit':(k===R.done&&R.pos<R.items.length?'cur':'');html+=`<span class="${cls}"${cls==='lit'?` style="--g:${GL(PROGG[k%PROGG.length]).c}"`:''}></span>`}
+  p.className='prog';p.innerHTML=html;
+}
+function barFull(){const p=$('#prog');const i=p.querySelector('b i');if(i){i.style.width='100%';return}p.querySelectorAll('span').forEach((s,k)=>{s.className='lit';s.style.setProperty('--g',GL(PROGG[k%PROGG.length]).c)})}
+function setTimeBar(frac){const p=$('#prog');let i=p.querySelector('b i');if(!p.classList.contains('time')||!i){p.className='prog flow time';p.innerHTML='<b><i></i></b>';i=p.querySelector('b i')}i.style.width=(100*Math.max(0,frac))+'%'}
+function setCombo(n){const c=$('#combo');c.innerHTML=n>=2?IC.candle(true)+n:''}
+function dynText(q){
+  if(q.dyn==='advent'){let A=advent1(today.getFullYear());if(A<mk(today.getFullYear(),today.getMonth(),today.getDate()))A=advent1(today.getFullYear()+1);return q.ex+` Nejbližší advent začíná ${fmtShort(A)}.`}
+  if(q.dyn==='week'&&LIT.week&&LIT.wk==='v mezidobí')return q.ex+` Dnes je ${LIT.week}. týden v mezidobí.`;
+  return q.ex;
+}
+const KIND={swipe:'Pravda, nebo mýtus?',choice:'Vyber správnou odpověď',multi:'Vyber všechny správné',tf:'Pravda, nebo ne?',match:'Spoj dvojice',order:'Seřaď ve správném pořadí',fill:'Doplň chybějící slova'};
+function step(){
+  const foot=$('#lFoot');foot.className='lfoot';setReady(false);setMain('Zkontrolovat','check');R.hint=false;setBar();
+  if(R.pos>=R.items.length)return finishRun();
+  const it=R.items[R.pos];
+  if(it.line)return renderLine(it.line);
+  renderQuestion(it);
+}
+function renderLine(ln){
+  const st=$('#story');let el;
+  if(ln.who==='n')el=h(`<div class="nar popin">${esc(ln.t)}</div>`);
+  else el=h(`<div class="ln popin"><div class="av av-${ln.who}">${avatar(ln.who)}</div><div><div class="who who-${ln.who}">${esc(NAMES[ln.who])}</div><div class="bubble left">${esc(ln.t)}</div></div></div>`);
+  st.append(el);
+  if(ln.reveal){st.querySelectorAll('.av-c').forEach(a=>{a.innerHTML=avatar('c',true);a.classList.add('halo')});st.querySelectorAll('.who-c').forEach(w=>w.textContent='Ježíš');SFX.flame();
+    setTimeout(()=>st.querySelectorAll('.av-c').forEach(a=>{a.classList.remove('halo');a.classList.add('gone')}),1600);}
+  else SFX.tap();
+  el.scrollIntoView({block:'end',behavior:RM?'auto':'smooth'});
+  setMain('Pokračovat','next');setReady(true);
+}
+function renderQuestion(it){
+  const q=it.q;answerFn=null;
+  let host;
+  if(R.kind==='story'){host=h(`<div class="sq popin"><div class="qq">${esc(q.q)}</div></div>`);$('#story').append(host);}
+  else{const body=$('#lBody');body.innerHTML='';body.scrollTop=0;
+    body.append(h(`<div class="kind">${it.tries?'Ještě jednou · ':''}${q.em&&q.t==='choice'?'Emoji Bible':KIND[q.t]}</div>`));
+    const prompt=q.t==='swipe'?'Swipuj kartu doprava, nebo doleva. Anebo klepni na tlačítko.':q.q;
+    body.append(h(`<div class="ask"><div class="av" id="askK">${kry(it.tries?'think':'neutral',{cool:R.combo>=5})}</div><div class="bubble left" id="lPrompt">${esc(prompt)}</div></div>`));
+    if(q.em&&q.t==='choice')body.append(h(`<div class="emo" role="img" aria-label="Emoji hádanka">${q.em}</div>`));
+    if(q.h){const hb=h(`<button class="hint">${IC.bulb} Oslí můstek</button>`);hb.onclick=()=>{if(R.hint)return;R.hint=true;SFX.tap();hb.replaceWith(h(`<div class="hintbox"><b>Kryštofův oslí můstek:</b> ${esc(q.h)}</div>`));$('#askK').innerHTML=kry('happy');anim($('#askK'),'hop')};body.append(hb)}
+    host=body;}
+  ({choice:qChoice,multi:qMulti,tf:qTF,match:qMatch,order:qOrder,fill:qFill,swipe:qSwipe})[q.t](q,host);
+  if(R.kind==='story')host.scrollIntoView({block:'end',behavior:RM?'auto':'smooth'});
+}
+const LETTERS='ABCDEFGHI';
+function optBtn(text,j,key){const g=GL(KEYG[j%KEYG.length]);return h(`<button class="opt" aria-pressed="false" style="--kc:${g.c};--ki:${g.i}"><span class="k">${key}</span><span>${esc(text)}</span></button>`)}
+function qChoice(q,host){
+  const order=shuffle(q.o.map((_,i)=>i));let sel=null;const box=h('<div class="opts"></div>');
+  const btns=order.map((oi,j)=>{const b=optBtn(q.o[oi],j,LETTERS[j]);b._oi=oi;b.onclick=()=>{SFX.tap();btns.forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');sel=oi;setReady(true)};return b});
+  box.append(...btns);host.append(box);
+  answerFn=()=>{const ok=sel===q.a;box.classList.add('done');btns.forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed','false');if(b._oi===q.a)b.classList.add('right');else if(b._oi===sel){b.classList.add('wrong');anim(b,'shake')}});return{ok,right:q.o[q.a]}};
+}
+function qMulti(q,host){
+  const order=shuffle(q.o.map((_,i)=>i));const sel=new Set();const box=h('<div class="opts"></div>');
+  const btns=order.map((oi,j)=>{const b=optBtn(q.o[oi],j,'');b._oi=oi;b.onclick=()=>{SFX.tap();if(sel.has(oi)){sel.delete(oi);b.setAttribute('aria-pressed','false');b.querySelector('.k').textContent=''}else{sel.add(oi);b.setAttribute('aria-pressed','true');b.querySelector('.k').textContent='✓'}setReady(sel.size>0)};return b});
+  box.append(...btns);host.append(box);
+  answerFn=()=>{const A=new Set(q.a);const ok=sel.size===A.size&&[...sel].every(x=>A.has(x));box.classList.add('done');btns.forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed','false');if(A.has(b._oi))b.classList.add('right');else if(sel.has(b._oi))b.classList.add('wrong')});return{ok,right:q.a.map(i=>q.o[i]).join(', ')}};
+}
+function qTF(q,host){
+  let sel=null;const box=h('<div class="opts tf"></div>');
+  const mk2=(lbl,val)=>{const b=h(`<button class="opt" aria-pressed="false">${lbl}</button>`);b._v=val;b.onclick=()=>{SFX.tap();[t,f].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');sel=val;setReady(true)};return b};
+  const t=mk2('Pravda',true),f=mk2('Nepravda',false);box.append(t,f);host.append(box);
+  answerFn=()=>{const ok=sel===q.a;box.classList.add('done');[t,f].forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed','false');if(b._v===q.a)b.classList.add('right');else if(b._v===sel){b.classList.add('wrong');anim(b,'shake')}});return{ok,right:q.a?'Pravda':'Nepravda'}};
+}
+function qMatch(q,host){
+  const wrap=h('<div class="match"><div class="col"></div><div class="col"></div></div>');const[L1,R1]=wrap.children;
+  let selL=null,mistakes=0,matched=0;
+  const lb=shuffle(q.p.map((_,i)=>i)).map(i=>{const b=h(`<button class="opt">${esc(q.p[i][0])}</button>`);b._i=i;b.onclick=()=>{if(b.disabled)return;SFX.tap();lb.forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selL=b};return b});
+  const rb=shuffle(q.p.map((_,i)=>i)).map(i=>{const b=h(`<button class="opt">${esc(q.p[i][1])}</button>`);b._i=i;b.onclick=()=>{if(b.disabled||!selL)return;
+    if(selL._i===b._i){[selL,b].forEach(x=>{x.classList.remove('sel');x.classList.add('paired');x.disabled=true});selL=null;matched++;tone(660+matched*90,0,.1,'triangle',.13);
+      if(matched===q.p.length)setTimeout(()=>finishAnswer({ok:mistakes===0,right:'',note:mistakes?`Hotovo, ale s ${mistakes} ${plural(mistakes,'chybou','chybami','chybami')}`:null}),250);}
+    else{mistakes++;SFX.bad();[selL,b].forEach(x=>anim(x,'shake'))}};return b});
+  L1.append(...lb);R1.append(...rb);host.append(wrap);
+  if(R.kind!=='story')host.append(h('<p class="note" style="text-align:left;margin-top:12px">Klepni na pojem vlevo a pak na jeho dvojici vpravo.</p>'));
+  setMain('Spoj všechny dvojice','check');
+}
+function qOrder(q,host){
+  const slots=h('<div class="slots" aria-label="Tvoje pořadí"></div>'),bank=h('<div class="bank"></div>');const picked=[];
+  const bankBtns=shuffle(q.i.map((_,i)=>i)).map(i=>{const b=h(`<button class="tok">${esc(q.i[i])}</button>`);b._i=i;b.onclick=()=>{if(b.classList.contains('used'))return;SFX.tap();b.classList.add('used');picked.push(i);draw()};return b});
+  function draw(){slots.innerHTML='';picked.forEach((i,k)=>{const s=h(`<button class="tok popin">${esc(q.i[i])}</button>`);s.onclick=()=>{SFX.tap();picked.splice(k,1);bankBtns.find(x=>x._i===i).classList.remove('used');draw()};slots.append(s)});
+    if(!picked.length)slots.append(h('<span style="color:var(--muted);font-size:14px">Klepej na položky níže v tom pořadí, jak jdou za sebou.</span>'));setReady(picked.length===q.i.length)}
+  bank.append(...bankBtns);host.append(slots,bank);draw();
+  answerFn=()=>{const ok=picked.every((v,k)=>v===k);slots.querySelectorAll('.tok').forEach((s,k)=>{s.disabled=true;s.classList.add(picked[k]===k?'ok':'no')});bankBtns.forEach(b=>b.disabled=true);return{ok,right:q.i.join(' → ')}};
+}
+function qFill(q,host){
+  const fill=Array(q.w.length).fill(null);const words=shuffle(q.w.concat(q.x||[]));
+  const sent=h('<div class="sentence"></div>');const blanks=[];
+  const bankBtns=words.map(w=>{const b=h(`<button class="tok">${esc(w)}</button>`);b._w=w;b.onclick=()=>{if(b.classList.contains('used'))return;const k=fill.indexOf(null);if(k<0)return;SFX.tap();fill[k]=w;b.classList.add('used');draw()};return b});
+  q.parts.forEach(p=>{if(typeof p==='number'){const b=h(`<button class="blank empty" aria-label="mezera ${p+1}">—</button>`);b._k=p;b.onclick=()=>{if(fill[p]!=null){const w=fill[p];fill[p]=null;bankBtns.find(x=>x._w===w&&x.classList.contains('used')).classList.remove('used');draw()}};blanks.push(b);sent.append(b)}else sent.append(document.createTextNode(p))});
+  const bank=h('<div class="bank" style="margin-top:22px"></div>');bank.append(...bankBtns);host.append(sent,bank);
+  function draw(){const nx=fill.indexOf(null);blanks.forEach(b=>{const v=fill[b._k];b.textContent=v??'—';b.classList.toggle('empty',v==null);b.classList.toggle('cur',b._k===nx)});setReady(nx<0)}
+  draw();
+  answerFn=()=>{const ok=fill.every((w,k)=>w===q.w[k]);blanks.forEach(b=>{b.disabled=true;b.style.color=fill[b._k]===q.w[b._k]?'var(--ok)':'var(--bad)'});bankBtns.forEach(b=>b.disabled=true);return{ok,right:q.w.join(', ')}};
+}
+function finishAnswer(res){
+  const it=R.items[R.pos],q=it.q;
+  const foot=$('#lFoot');foot.className='lfoot '+(res.ok?'ok':'bad');
+  let gain='';anim($('#sheet'),res.ok?'flashok':'flashbad');
+  if(res.ok){
+    R.combo++;R.comboMax=Math.max(R.comboMax,R.combo);const d=daily();d.comboMax=Math.max(d.comboMax,R.combo);S.bestCombo=Math.max(S.bestCombo||0,R.combo);
+    const g=R.kind==='review'?5:(it.tries?5:(R.hint?5:10));R.gained+=g;addXp(g);if(!it.tries)R.firstOk++;R.done++;
+    gain=`+${g} ${plural(g,'hořčičné zrnko','hořčičná zrnka','hořčičných zrnek')}`;
+    if(R.kind==='review')S.review=S.review.filter(r=>!(r.l===it.ref.l&&r.i===it.ref.i));
+    $('#fbH').textContent=it.tries?'Teď už svítí!':pick(OK_LINES);
+    if([3,5,8,12].includes(R.combo)){SFX.combo(R.combo);comboToast(R.combo)}else SFX.ok();buzz(20);
+    const bar=$('#prog').getBoundingClientRect(),sh=$('#sheet').getBoundingClientRect();floatAt(bar.right-sh.left-40,bar.top-sh.top+6,'+'+g,$('#sheet'));
+    if($('#askK')){$('#askK').innerHTML=kry('happy',{cool:R.combo>=5});anim($('#askK'),'hop')}
+  }else{
+    R.combo=0;R.mistakes++;SFX.bad();buzz([30,40,30]);
+    if(!S.review.some(r=>r.l===it.ref.l&&r.i===it.ref.i))S.review.push(it.ref);
+    if(R.kind!=='story'&&R.kind!=='game'&&it.tries<1)R.items.push({q,ref:it.ref,tries:it.tries+1});else R.done++;
+    $('#fbH').textContent=res.note||pick(BAD_LINES);
+    if($('#askK'))$('#askK').innerHTML=kry('sad');
+  }
+  setCombo(R.combo);
+  $('#fbI').innerHTML=kry(res.ok?'happy':'sad',{head:true,cool:res.ok&&R.combo>=5});anim($('#fbI'),res.ok?'hop':'shake');
+  let p=(!res.ok&&res.right?'Správně: '+res.right+'. ':'')+dynText(q);
+  if(!res.ok&&R.kind!=='story'&&R.kind!=='game'&&it.tries<1)p+=' Vrátíme se k tomu na konci.';
+  const hb=document.querySelector('#lBody .hint');if(hb)hb.disabled=true;
+  $('#fbP').textContent=p;$('#fbS').textContent=q.s||'';$('#fbS').hidden=!q.s;$('#fbG').textContent=gain;$('#fbG').hidden=!gain;
+  save();renderHeader();setBar();
+  setMain('Pokračovat','next');setReady(true);$('#lMain').focus();
+  if(R.kind==='story'){const sq=$('#story').lastElementChild;if(sq)sq.classList.add('answered')}
+}
+function comboToast(n){document.querySelectorAll('.combotoast').forEach(x=>x.remove());const t=h(`<div class="combotoast popin">${IC.candle(true)} ${n} v řadě!${n===5?' Kryštof nasadil brýle 😎':''}</div>`);$('#sheet').append(t);setTimeout(()=>t.remove(),1500)}
+
+/* =================== END SCREENS =================== */
+let ENDQ=[],ENDI=0;
+function finishRun(){
+  if(R.timer){clearInterval(R.timer);R.timer=null}
+  const first=(R.kind==='lesson'||R.kind==='story')&&!S.done[R.id];let sh=0;
+  if(R.kind==='lesson'||R.kind==='story'){S.done[R.id]=true;const b=first?20:5;addXp(b);R.gained+=b;sh+=first?5:1;}
+  if(R.kind==='game'){R.score=R.firstOk;S.gb[R.id]=Math.max(S.gb[R.id]||0,R.score);addXp(10);R.gained+=10;sh+=Math.ceil(R.score/2);daily().games=(daily().games||0)+1;}
+  if(R.kind==='speed'){sh+=Math.ceil(R.score/4);daily().games=(daily().games||0)+1;}
+  if(R.kind!=='speed'&&R.kind!=='review'&&R.mistakes===0)sh+=3;
+  if(sh){S.shards+=sh;R.sh=sh}
+  let newCard=null;const card=R.les&&R.les.card;if(card&&!S.cards.includes(card)){S.cards.push(card);newCard=card}
+  daily().lessons++;
+  const st=bumpStreak();const stage=stageOf(S.xp);
+  save();renderHeader();
+  ENDQ=['results'];if(st)ENDQ.push(['streak',st]);if(stage>R.stage0)ENDQ.push(['grow',stage]);if(newCard)ENDQ.push(['card',newCard]);
+  ENDQ.push(R.kind==='game'||R.kind==='speed'?'challenge':'verse');
+  ENDI=0;showEnd();
+}
+function nextEnd(){ENDI++;if(ENDI>=ENDQ.length)return closeLesson();showEnd()}
+function showEnd(){
+  const item=ENDQ[ENDI],kind=Array.isArray(item)?item[0]:item,arg=Array.isArray(item)?item[1]:null;
+  const body=$('#lBody');body.innerHTML='';body.scrollTop=0;$('#lFoot').className='lfoot';barFull();setCombo(0);document.querySelectorAll('.combotoast,.float').forEach(x=>x.remove());
+  setMain(ENDI===ENDQ.length-1?'Hotovo':'Pokračovat','end');setReady(true);
+  if(kind==='results')endResults(body);
+  if(kind==='streak')endStreak(body,arg);
+  if(kind==='card')endCard(body,arg);
+  if(kind==='verse')endVerse(body);
+  if(kind==='grow')endGrow(body,arg);
+  if(kind==='challenge')endChallenge(body);
+}
+function tileHtml(label,val,gk,icon){const g=GL(gk);return `<div class="tile" style="--tc:${g.c};--tci:${g.i};--tcl:${g.l}"><div class="tl">${label}</div><div class="tv">${icon||''}<span>${val}</span></div></div>`}
+function endResults(body){
+  const secs=Math.round((Date.now()-R.t0)/1000);const mm=Math.floor(secs/60),ss=String(secs%60).padStart(2,'0');
+  let title,sub;
+  if(R.kind==='speed'){title='Čas vypršel!';sub=R.score>R.prevBest?'Nový rekord! Í-á!':`Rekord: ${S.best} ${plural(S.best,'dvojice','dvojice','dvojic')}`}
+  else if(R.kind==='game'){const n=R.total;title=R.score===n?'Všechno správně!':R.score>=n*0.75?'Pecka skóre!':R.score>=n/2?'Dobrý výkon!':'Příště to dáš!';sub=R.score>R.prevBest&&R.prevBest>0?'Nový rekord! Í-á!':R.score===n?'Kryštof tančí radostí.':`Nejdelší kombo: ${R.comboMax} v řadě`}
+  else{const perfect=R.mistakes===0;title=perfect?'Bez jediné chyby!':(R.kind==='story'?'Příběh dočten!':R.kind==='review'?'Opakování hotové!':'Sklíčko se rozsvítilo!');sub=perfect?'Kryštof tančí radostí.':`Nejdelší kombo: ${R.comboMax} v řadě`}
+  const acc=R.kind==='speed'||R.kind==='game'?null:Math.round(100*R.firstOk/Math.max(1,R.items.filter(i=>i.q&&!i.tries).length));
+  const t2=R.kind==='speed'?tileHtml('Dvojice','<span id="e2">0</span>','amethyst'):R.kind==='game'?tileHtml('Správně',`<span id="e2">0</span>/${R.total}`,'emerald',IC.pct):tileHtml('Přesnost','<span id="e2">0</span>%','emerald',IC.pct);
+  const t3=R.kind==='speed'?tileHtml('Rekord',String(S.best),'sapphire',IC.clock):R.kind==='game'?tileHtml('Rekord',S.gb[R.id]+'/'+R.total,'sapphire',IC.star):tileHtml('Čas',mm+':'+ss,'sapphire',IC.clock);
+  body.innerHTML=`<div class="end"><div class="bigk">${kry('happy',{cls:'dance',cool:R.comboMax>=5})}</div><h2>${title}</h2><div class="sub">${esc(sub)}</div>
+   <div class="tiles">${tileHtml('Zrnka','<span id="e1">0</span>','amber',IC.seed)}${t2}${t3}</div>
+   ${R.sh?`<div class="shline">${IC.shard} +${R.sh} ${plural(R.sh,'střípek','střípky','střípků')} na Kryštofovu šatnu</div>`:''}</div>`;
+  SFX.win();buzz(60);confetti($('#sheet'));
+  countUp($('#e1'),R.gained,900,v=>'+'+v);countUp($('#e2'),R.kind==='speed'||R.kind==='game'?R.score:acc,900);
+}
+function endStreak(body,st){
+  const days=['Po','Út','St','Čt','Pá','So','Ne'];const mon=addD(today,-((today.getDay()+6)%7));
+  const week=days.map((d,i)=>{const dt=addD(mon,i),k=iso(dt);const on=S.days.includes(k);const sun=i===6&&!on;const isT=k===iso(today);
+    return `<div class="wd${on?' on':''}${sun?' sun':''}${isT?' now':''}"><i>${on?IC.check:(sun?IC.churchS:'')}</i><b>${d}</b></div>`}).join('');
+  body.innerHTML=`<div class="end"><svg class="candle" viewBox="0 0 120 160" aria-hidden="true"><defs><radialGradient id="cglow"><stop offset="0" stop-color="#FFD678" stop-opacity=".5"/><stop offset="1" stop-color="#FFD678" stop-opacity="0"/></radialGradient></defs><ellipse cx="60" cy="150" rx="40" ry="7" fill="#1B1E2A"/><circle cx="60" cy="42" r="44" fill="url(#cglow)"/><g class="flame"><path d="M60 8 C72 26 78 36 78 48 A18 18 0 0 1 42 48 C42 36 48 26 60 8Z" fill="#E8A33A" stroke="#07080B" stroke-width="3"/><path d="M60 24 C66 34 69 40 69 47 A9 9 0 0 1 51 47 C51 40 54 34 60 24Z" fill="#FFE6A8"/></g><path d="M60 62v8" stroke="#ECE6D8" stroke-width="3" stroke-linecap="round"/><rect x="38" y="70" width="44" height="78" rx="9" fill="#F3E6C4" stroke="#07080B" stroke-width="4"/><path d="M40 96h40" stroke="#C2334B" stroke-width="7"/><path d="M40 92.5h40M40 99.5h40" stroke="#07080B" stroke-width="2"/><path d="M49 106v32" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/></svg>
+   <div class="snum" id="snum">${st.from}</div><h2>${plural(st.to,'den','dny','dní')} věrnosti</h2>
+   <div class="sub">${st.to===1?'Svíčka věrnosti hoří! Vrať se zítra a nech ji hořet dál.':'Svíčka hoří dál. Jen tak dál!'}</div>
+   ${st.mercy?'<div class="mercy">Včera jsi vynechal(a), ale milosrdenství vynechaný den přikrylo. Jednou týdně se to smí.</div>':''}
+   <div class="week">${week}</div><p class="note">Neděle se počítá sama: ten den patří mši, ne aplikaci.</p></div>`;
+  setTimeout(()=>{const n=$('#snum');if(!n)return;n.textContent=st.to;anim(n,'popin');SFX.flame();buzz(50)},RM?0:600);
+}
+function endCard(body,key){
+  const s=SAINTS[key];
+  body.innerHTML=`<div class="end"><h2>Nový svatý obrázek!</h2><div class="sub">Klepni na kartičku a otoč ji.</div>
+   <div class="flip" id="flip" role="button" tabindex="0" aria-label="Otočit kartičku"><div class="in"><div class="fa">${roseSvg(8,'lit')}</div><div class="ba">${saintCard(s,false,s.meta)}</div></div></div></div>`;
+  const f=$('#flip');const turn=()=>{if(!f.isConnected||f.classList.contains('on'))return;f.classList.add('on');SFX.chest();setTimeout(()=>{SFX.win();confetti($('#sheet'))},500)};f.onclick=turn;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turn()}};setTimeout(turn,RM?0:1400);
+}
+function endVerse(body){
+  body.innerHTML=`<div class="end"><div class="verse"><div class="k">Slovo na cestu</div><blockquote>${esc(R.les.verse.t)}</blockquote><cite>${esc(R.les.verse.r)}</cite><div class="breath" id="br">ticho</div><button class="gb mini ghost" id="brB">Ztišit se na 10 vteřin</button></div>
+   <button class="gb ghost wide" id="shareB">Vytvořit kartičku na Instagram</button><div class="share" id="share"></div></div>`;
+  $('#brB').onclick=e=>{const b=$('#br');b.textContent='nádech';anim(b,'go');e.currentTarget.textContent='Dýchej s kroužkem';setTimeout(()=>{if($('#br'))$('#br').textContent='výdech'},2500);setTimeout(()=>{if($('#br'))$('#br').textContent='ticho'},10000)};
+  $('#shareB').onclick=()=>makeShare($('#share'),$('#shareB'));
+}
+
+/* share card for Instagram (4:5) */
+async function makeShare(box,btn){
+  try{await Promise.all([document.fonts.load('700 64px Fraunces'),document.fonts.load('italic 600 40px Fraunces'),document.fonts.load('800 28px Figtree')])}catch(e){}
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#12141C';x.fillRect(0,0,W,H);
+  const gr=x.createRadialGradient(W/2,360,40,W/2,360,640);gr.addColorStop(0,'rgba(232,163,58,.22)');gr.addColorStop(1,'rgba(232,163,58,0)');x.fillStyle=gr;x.fillRect(0,0,W,H);
+  lancet(x,110,90,860,1170);x.fillStyle='#1B1E2A';x.fill();x.lineWidth=22;x.strokeStyle='#07080B';x.stroke();
+  lancet(x,130,110,820,1130);x.lineWidth=4;x.strokeStyle='#3A3F55';x.stroke();
+  let url=null;
+  try{const rimg=await svgImg(roseSvg(8,'lit'));x.drawImage(rimg,W/2-105,170,210,210)}catch(e){}
+  x.textAlign='center';
+  x.fillStyle='#F2C46B';x.font='700 60px Fraunces, Georgia, serif';x.fillText('Zrnko',W/2,450);
+  x.fillStyle='#A8A496';x.font='800 26px Figtree, sans-serif';x.fillText('DNEŠNÍ SKLÍČKO NA CESTĚ VÍRY',W/2,505);
+  x.fillStyle='#F3E9D2';x.font='700 68px Fraunces, Georgia, serif';let y=wrapText(x,R.les.title,W/2,610,760,78);
+  x.font='italic 600 38px Fraunces, Georgia, serif';x.fillStyle='#ECE6D8';y=wrapText(x,'„'+R.les.verse.t+'“',W/2,y+92,720,54);
+  x.font='800 27px Figtree, sans-serif';x.fillStyle='#A8A496';x.fillText(R.les.verse.r,W/2,y+54);
+  x.fillStyle='#A8A496';x.font='800 25px Figtree, sans-serif';x.fillText('projekt Via Renata',W/2,H-150);
+  try{url=c.toDataURL('image/png')}catch(e){}
+  try{const img=await svgImg(kry('happy'));const ky=Math.max(y+80,H-400);const kh=Math.min(200,H-190-ky);if(kh>110)x.drawImage(img,W/2-kh*.4,ky,kh*.8,kh);url=c.toDataURL('image/png')}catch(e){}
+  if(!url){toast('Kartičku se nepodařilo vytvořit');return}
+  const im=new Image();im.alt='Kartička k sdílení: '+R.les.title;im.src=url;
+  box.innerHTML='';box.append(im,h('<p>Podrž prst na obrázku nebo klikni pravým tlačítkem a ulož si ho. Formát 4:5 sedí na Instagram.</p>'));
+  const cap='Dnešní sklíčko na cestě víry: '+R.les.title+'. #zrnkoviry #viarenata';
+  const cb=h('<button class="gb ghost">Zkopírovat popisek</button>');cb.onclick=async()=>{try{await navigator.clipboard.writeText(cap);toast('Popisek zkopírován')}catch(e){toast('Kopírování tu nejde, popisek je pod obrázkem')}};
+  box.append(cb,h(`<p>${esc(cap)}</p>`));btn.remove();
+}
+function lancet(x,a,b,w,hh){const r=w/2;x.beginPath();x.moveTo(a,b+r);x.arc(a+r,b+r,r,Math.PI,0);x.lineTo(a+w,b+hh-26);x.arcTo(a+w,b+hh,a+w-26,b+hh,26);x.lineTo(a+26,b+hh);x.arcTo(a,b+hh,a,b+hh-26,26);x.closePath()}
+function svgImg(svg){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
+function wrapText(ctx,text,x,y,maxW,lh){const words=text.split(' ');let line='';for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,y);line=w;y+=lh}else line=t}if(line)ctx.fillText(line,x,y);return y}
+function storyArt(){return `<svg viewBox="0 0 400 150" aria-hidden="true" style="display:block;width:100%;height:auto"><g stroke="#07080B" stroke-width="3" stroke-linejoin="round">
+ <path d="M0 0H170L120 66L0 76Z" fill="#2F5DB8"/><path d="M170 0H400V58L300 70L240 50L120 66Z" fill="#E8A33A"/><path d="M0 76L120 66L240 50L300 70L400 58V98L0 106Z" fill="#C2334B"/>
+ <circle cx="302" cy="76" r="20" fill="#FFE6A8"/>
+ <path d="M0 106Q90 84 200 102T400 96V150H0Z" fill="#2E9B6A"/><path d="M0 126Q120 108 230 124T400 120V150H0Z" fill="#1F7F55"/>
+ <path d="M64 150Q150 124 222 114Q262 109 296 107L300 114Q266 116 230 122Q164 134 104 150Z" fill="#E9E1CC"/>
+ <path d="M296 92h22v15h-22z" fill="#F3E6C4"/><path d="M294 92l13-10 13 10z" fill="#C2334B"/><path d="M322 96h18v11h-18z" fill="#F3E6C4"/><path d="M320 96l11-8 11 8z" fill="#9E2338"/>
+ <path d="M140 132L142 112Q147 106 152 112L154 132Z" fill="#C2334B"/><circle cx="147" cy="104" r="5" fill="#E8C9A0"/>
+ <path d="M160 128L162 108Q167 102 172 108L174 128Z" fill="#2F5DB8"/><circle cx="167" cy="100" r="5" fill="#D8A880"/>
+ <path d="M180 125L182 104Q187 97 192 104L194 125Z" fill="#9AA6C2"/><circle cx="187" cy="96" r="5" fill="#3A3F55"/>
+</g><ellipse cx="60" cy="22" rx="42" ry="7" fill="#FFFFFF" opacity=".12" transform="rotate(-10 60 22)"/></svg>`}
+
+/* =================== RYCHLOVKA =================== */
+function pairPool(){const m=new Map();Object.values(L).forEach(l=>l.qs.forEach(q=>{if(q.t==='match')q.p.forEach(p=>m.set(p[0],p))}));EXTRA_PAIRS.forEach(p=>m.set(p[0],p));return [...m.values()]}
+function startSpeed(){
+  R=baseRun({kind:'speed',id:'rych',les:{title:'Rychlovka'},items:[],total:1,score:0,left:60,pen:0,prevBest:S.best});openOverlay();setTimeBar(1);
+  $('#lFoot').className='lfoot';setMain('Hraje se…','none');setReady(false);
+  const body=$('#lBody');body.innerHTML=`<div class="kind">Rychlovka</div><div class="ask"><div class="av">${kry('happy')}</div><div class="bubble left">Spoj co nejvíc dvojic za 60 vteřin! Za chybu se ti odečtou 2 vteřiny.</div></div>
+   <div class="match speedgrid"><div class="col" id="spL"></div><div class="col" id="spR"></div></div><div class="spscore" id="spScore">Spojeno: 0</div>`;
+  const pool=shuffle(pairPool());let used=0;const vis=[];
+  const nextPair=()=>{for(let k=0;k<pool.length;k++){const p=pool[(used+k)%pool.length];if(!vis.some(v=>v&&(v[0]===p[0]||v[1]===p[1]))){used=(used+k+1)%pool.length;return p}}return pool[used++%pool.length]};
+  const Lb=[],Rb=[];let selL=null;
+  for(let i=0;i<5;i++){vis[i]=nextPair();}
+  const rightOrder=shuffle([0,1,2,3,4]);
+  for(let i=0;i<5;i++){const b=h('<button class="opt"></button>');b._slot=i;Lb.push(b);$('#spL').append(b);const r=h('<button class="opt"></button>');Rb.push(r);$('#spR').append(r)}
+  function fillL(i){Lb[i].textContent=vis[i][0];Lb[i]._p=vis[i];Lb[i].className='opt popin';Lb[i].disabled=false}
+  function fillR(j,p){Rb[j].textContent=p[1];Rb[j]._p=p;Rb[j].className='opt popin';Rb[j].disabled=false}
+  for(let i=0;i<5;i++){fillL(i);fillR(rightOrder[i],vis[i])}
+  Lb.forEach(b=>b.onclick=()=>{if(b.disabled||R.left<=0)return;SFX.tap();Lb.forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selL=b});
+  Rb.forEach((b,j)=>b.onclick=()=>{if(b.disabled||!selL||R.left<=0)return;
+    if(selL._p===b._p){const li=selL._slot;[selL,b].forEach(x=>{x.classList.remove('sel');x.classList.add('paired');x.disabled=true});selL=null;R.score++;R.combo++;tone(700+Math.min(R.combo,10)*60,0,.1,'triangle',.14);
+      $('#spScore').textContent='Spojeno: '+R.score;
+      setTimeout(()=>{if(!R||R.kind!=='speed')return;vis[li]=null;const np=nextPair();vis[li]=np;fillL(li);fillR(j,np)},280);}
+    else{R.combo=0;SFX.bad();R.pen+=2;R.left=Math.max(0,R.left-2);[selL,b].forEach(x=>anim(x,'shake'));const br=$('#prog').getBoundingClientRect(),sh=$('#sheet').getBoundingClientRect();floatAt(br.left-sh.left+br.width*R.left/60,br.top-sh.top+4,'−2 s',$('#sheet'))}});
+  const cd=h('<div class="count">3</div>');$('#sheet').append(cd);let n=3;SFX.tick();
+  const run=R;const ci=setInterval(()=>{if(R!==run){clearInterval(ci);cd.remove();return}n--;if(n>0){cd.textContent=n;SFX.tick()}else{clearInterval(ci);cd.remove();SFX.go();go()}},RM?300:700);
+  function go(){const t0=Date.now();let lastTick=0;
+    R.timer=setInterval(()=>{if(R!==run)return;const el=(Date.now()-t0)/1000;R.left=Math.max(0,60-el-R.pen);
+      const rem=R.left;setTimeBar(rem/60);
+      if(rem<=10&&Math.ceil(rem)!==lastTick){lastTick=Math.ceil(rem);SFX.tick()}
+      if(rem<=0){clearInterval(R.timer);R.timer=null;endSpeed()}},100);}
+}
+function endSpeed(){
+  const gained=R.score;addXp(gained);R.gained=gained;if(R.score>S.best)S.best=R.score;
+  R.pos=0;R.items=[];finishRun();
+}
+
+/* =================== V0.5: STROM =================== */
+function stageOf(xp){let s=0;STAGES.forEach((t,i)=>{if(xp>=t.at)s=i});return s}
+function treeSvg(st){
+  const LD='#07080B',GR=['#1F7F55','#2E9B6A','#6AD3A0','#16603F'];
+  const f=v=>(+v).toFixed(1);
+  const leaf=(x,y,ang,len,col)=>`<path d="M0 0 Q${f(len*.5)} ${f(-len*.45)} ${len} 0 Q${f(len*.5)} ${f(len*.45)} 0 0 Z" transform="translate(${x} ${y}) rotate(${ang})" fill="${col}" stroke="${LD}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  const canopy=(cx,cy,r,n)=>{let p='';for(let k=0;k<n;k++){const a0=k/n*Math.PI*2-Math.PI/2,a1=(k+1)/n*Math.PI*2-Math.PI/2;
+      p+=`<path d="M${cx} ${cy} L${f(cx+r*Math.cos(a0))} ${f(cy+r*Math.sin(a0))} A${r} ${r} 0 0 1 ${f(cx+r*Math.cos(a1))} ${f(cy+r*Math.sin(a1))} Z" fill="${GR[k%GR.length]}" stroke="${LD}" stroke-width="3" stroke-linejoin="round"/>`}
+    return p+`<circle cx="${cx}" cy="${cy}" r="${f(r*.32)}" fill="#6AD3A0" stroke="${LD}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${LD}" stroke-width="4"/><ellipse cx="${f(cx-r*.4)}" cy="${f(cy-r*.5)}" rx="${f(r*.28)}" ry="${f(r*.1)}" fill="#FFFFFF" opacity=".25" transform="rotate(-30 ${f(cx-r*.4)} ${f(cy-r*.5)})"/>`};
+  const bird=(x,y,c)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="8" ry="6" fill="${c}" stroke="${LD}" stroke-width="2.2"/><circle cx="6.5" cy="-4.5" r="4.2" fill="${c}" stroke="${LD}" stroke-width="2.2"/><path d="M10.4 -5.4 l5 1.4 l-5 1.8 z" fill="#E8A33A" stroke="${LD}" stroke-width="1.3" stroke-linejoin="round"/><circle cx="7.4" cy="-5.2" r="1" fill="${LD}"/><path d="M-4 -1 q4 -6 8 -1" fill="none" stroke="${LD}" stroke-width="1.8"/></g>`;
+  let s=`<path d="M6 128 Q60 112 114 128 L114 142 L6 142 Z" fill="#4A3426" stroke="${LD}" stroke-width="3" stroke-linejoin="round"/><path d="M22 124 l2 -6 M28 122.5 l-1 -6 M92 122.5 l1 -6 M98 124 l-2 -6" stroke="#2E9B6A" stroke-width="2.4" stroke-linecap="round"/>`;
+  if(st<=0)s+=`<circle cx="60" cy="114" r="18" fill="#FFE6A8" opacity=".16"/><ellipse cx="60" cy="120" rx="8.5" ry="6" fill="#E8A33A" stroke="${LD}" stroke-width="2.6"/><path d="M55.5 118.5 q3 -2.4 6.5 -1.4" stroke="#FFFFFF" stroke-opacity=".65" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  else if(st<=2){const top=st===1?98:74,len=st===1?20:25,mid=(122+top)/2;
+    s+=`<path d="M60 122 Q57 ${mid} 60 ${top}" fill="none" stroke="${LD}" stroke-width="7" stroke-linecap="round"/><path d="M60 122 Q57 ${mid} 60 ${top}" fill="none" stroke="#2E9B6A" stroke-width="3.2" stroke-linecap="round"/>`
+      +(st===2?leaf(59,top+26,-160,20,'#2E9B6A')+leaf(60,top+18,-22,19,'#6AD3A0'):'')+leaf(60,top+1,-150,len,'#6AD3A0')+leaf(60,top+1,-30,len,'#2E9B6A');}
+  else{const c={3:[98,22,6,6],4:[80,30,8,8],5:[62,40,10,10],6:[62,40,10,10]}[Math.min(st,6)];
+    s+=`<path d="M${60-c[2]} 126 L${f(60-c[2]*.55)} ${c[0]} L${f(60+c[2]*.55)} ${c[0]} L${60+c[2]} 126 Z" fill="#9A5B2E" stroke="${LD}" stroke-width="3" stroke-linejoin="round"/>`+canopy(60,c[0],c[1],c[3]);
+    if(st>=5)s+=`<circle cx="42" cy="58" r="4.2" fill="#E8A33A" stroke="${LD}" stroke-width="1.8"/><circle cx="79" cy="74" r="4.2" fill="#C2334B" stroke="${LD}" stroke-width="1.8"/><circle cx="70" cy="40" r="4.2" fill="#E8A33A" stroke="${LD}" stroke-width="1.8"/>`;
+    if(st>=6)s+=bird(36,24,'#2F5DB8')+bird(86,30,'#C2334B');}
+  return `<svg viewBox="0 0 120 145" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s}</svg>`;
+}
+function kryHint(){return (S.nick?S.nick+' je tady! Í-á! ':'')+KRY_HINT}
+
+/* =================== V0.5: LIGA A SPOLČO (simulace) =================== */
+function rng(seed){let a=0;for(const c of String(seed))a=(Math.imul(a,31)+c.charCodeAt(0))|0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
+function rshuffle(arr,r){const b=arr.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function weekProg(){const dow=(today.getDay()+6)%7;return Math.min(1,(dow+(today.getHours()+today.getMinutes()/60)/24)/7)}
+function leagueTable(id,myXp,tier,prog){
+  const r=rng(id+'|'+tier);
+  const bots=rshuffle(BOTS,r).slice(0,11).map(b=>{const T=Math.round((180+tier*80)*(0.35+r()*1.35)),p=0.6+r()*0.9;return{nick:b[0],e:b[1],c:b[2],xp:Math.round(T*Math.pow(prog,p))}});
+  const a=ava(S.ava);const me={nick:S.nick||'Ty',e:a[0],c:a[1],xp:myXp,me:true};
+  return bots.concat([me]).sort((x,y)=>y.xp-x.xp||(x.me?-1:y.me?1:0));
+}
+function leagueResult(id,myXp,tier){const all=leagueTable(id,myXp,tier,1);const rank=all.findIndex(x=>x.me)+1;const change=rank<=3&&tier<TIERS.length-1?1:(rank>all.length-2&&tier>0?-1:0);return{id,rank,change,tier:Math.max(0,Math.min(TIERS.length-1,tier+change)),shown:false}}
+function week(){
+  const id=isoWeek(today);
+  if(!S.wk||S.wk.id!==id){
+    if(S.wk&&S.wk.id&&S.wk.xp>0){const res=leagueResult(S.wk.id,S.wk.xp,S.tier||0);S.lastLeague=res;S.tier=res.tier;if(res.change>0)S.shards+=20;}
+    S.wk={id,xp:0};
+  }
+  return S.wk;
+}
+function teamState(){
+  const r=rng('team|'+S.wk.id),prog=weekProg();
+  const mates=TEAM.map(m=>{const T=Math.round(150+r()*200),p=0.6+r()*0.8;return{nick:m[0],e:m[1],c:m[2],xp:Math.round(T*Math.pow(prog,p))}});
+  const a=ava(S.ava);const me={nick:S.nick||'Ty',e:a[0],c:a[1],xp:S.wk.xp,me:true};
+  return{mates,me,total:mates.reduce((t,m)=>t+m.xp,0)+me.xp,goal:1000};
+}
+function renderLeague(){
+  week();const tier=S.tier||0;const all=leagueTable(S.wk.id,S.wk.xp,tier,weekProg());
+  const n=all.length,up=tier<TIERS.length-1?3:0,down=tier>0?2:0,left=7-((today.getDay()+6)%7);
+  const tierName=k=>TIERS[k].replace('Liga ','');
+  let banner='';const LL=S.lastLeague;
+  if(LL&&!LL.shown){banner=`<div class="lbanner ${LL.change>0?'up':LL.change<0?'down':''}">${LL.change>0?`🎉 Postup! Minulý týden jsi skončil(a) na ${LL.rank}. místě. Teď hraješ v lize ${esc(tierName(tier))}. Bonus +20 střípků.`:LL.change<0?`Minulý týden to bylo ${LL.rank}. místo. Nevadí, tenhle týden se vrátíš nahoru!`:`Minulý týden: ${LL.rank}. místo. Zůstáváš v lize ${esc(tierName(tier))}.`}</div>`;LL.shown=true;save();}
+  let rows='';
+  all.forEach((p,i)=>{const rk=i+1;
+    if(down&&rk===n-down+1)rows+='<div class="zone down">↓ Sestupová zóna</div>';
+    rows+=`<div class="lrow${p.me?' me':''}${down&&rk>n-down?' down':''}"><span class="rk">${rk<=3?['🥇','🥈','🥉'][rk-1]:rk}</span><span class="av2" style="--ac:${GL(p.c).c}">${p.e}</span><span class="nm">${esc(p.nick)}${p.me?' <small>· ty</small>':''}</span><span class="xp">${IC.seed}${p.xp}</span></div>`;
+    if(up&&rk===up)rows+='<div class="zone up">↑ První tři postupují</div>';});
+  const T=teamState(),done=T.total>=T.goal,claimed=S.team&&S.team.id===S.wk.id&&S.team.claimed;
+  $('#league').innerHTML=`${banner}<div class="lhero"><div class="medal" style="--mc:${TIERC[tier]}">${treeSvg(tier+1)}</div><div><h2>${TIERS[tier]}</h2><p>${left<=1?'Týden končí dnes o půlnoci.':`Do konce týdne ${plural(left,'zbývá','zbývají','zbývá')} ${left} ${plural(left,'den','dny','dní')}.`} Sbírej zrnka v lekcích a hrách.</p><div class="tiers" aria-label="Stupeň ligy ${tier+1} z ${TIERS.length}">${TIERS.map((_,k)=>`<i class="${k<=tier?'on':''}"></i>`).join('')}</div></div></div>
+   <div class="ltable">${rows}</div>
+   <div class="sec team"><h3>${IC.users} Spolčo výzva</h3><p class="muted">Ty a tvoje parta: nasbírejte spolu ${T.goal} zrnek do neděle. Tady se nesoupeří, tady se táhne za jeden provaz.</p>
+    <div class="members">${[T.me].concat(T.mates).map(m=>`<span class="av2" style="--ac:${GL(m.c).c}" title="${esc(m.nick)}">${m.e}<b>${m.xp}</b></span>`).join('')}</div>
+    <div class="tbar"><i style="width:${Math.min(100,100*T.total/T.goal).toFixed(1)}%"></i></div>
+    <p class="note" style="text-align:left">${Math.min(T.total,T.goal)} / ${T.goal} zrnek${done?' · splněno!':''}</p>
+    ${done&&!claimed?`<button class="gb wide" id="teamClaim">Vyzvednout odměnu: +25 střípků</button>`:claimed?'<p class="note" style="text-align:left">Odměna vyzvednutá. Díky, že táhneš partu!</p>':''}
+    <button class="gb wide ghost" id="inviteB">${IC.share} Pozvat kamaráda</button></div>
+   <p class="note">Ukázka: soupeři v lize a členové spolča jsou zatím vymyšlení. V plné verzi by tu byli kamarádi a lidé z tvé farnosti.</p>`;
+  const tc=$('#teamClaim');if(tc)tc.onclick=()=>{S.team={id:S.wk.id,claimed:true};S.shards+=25;SFX.chest();buzz(40);toast('+25 střípků pro tebe. Díky za partu!');save();renderHeader();renderLeague()};
+  $('#inviteB').onclick=()=>{SFX.tap();invite()};
+}
+async function invite(){
+  const txt='Pojď se mnou do Zrnka! Učíme se víru po malých kouscích: hry, mladí svatí a oslík Kryštof. 🌱 https://renatakosikova.github.io/zrnko/ #zrnkoviry';
+  try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt);toast('Pozvánka je zkopírovaná. Pošli ji kamarádovi!')}catch(e){toast(txt)}
+}
+
+/* =================== V0.5: HRY =================== */
+function renderGames(){
+  const n=S.review.length;
+  const card=(id,g,art,t,p,best,dis)=>`<button class="game" data-g="${id}" style="--gc:${GL(g).c};--gi:${GL(g).i}"${dis?' disabled':''}><span class="art">${art}</span><span><h3>${t}</h3><p>${p}</p>${best?`<span class="best">${best}</span>`:''}</span></button>`;
+  const gb=id=>S.gb[id]!==undefined?`Rekord: ${S.gb[id]} z ${GAMES[id].n}`:'Ještě nehráno';
+  $('#games').innerHTML=
+    card('emoji','sapphire','<span class="em">🔎</span>','Emoji Bible','Poznej biblický příběh podle emoji. 8 otázek.',gb('emoji'))+
+    card('myth','ruby','<span class="em">🤔</span>','Pravda, nebo mýtus?','Swipuj doprava, nebo doleva. Vyvrať mýty o Bibli a víře.',gb('myth'))+
+    card('rych','amethyst',IC.bolt,'Rychlovka','Spoj co nejvíc dvojic za 60 vteřin.',S.best?`Rekord: ${S.best} ${plural(S.best,'dvojice','dvojice','dvojic')}`:'Ještě nehráno')+
+    card('review','emerald',IC.navRev,'Opakování',n?`Čeká ${n} ${plural(n,'otázka','otázky','otázek')}, ve kterých ses spletl(a).`:'Zatím nic. Na co se spleteš, vrátí se sem.','',!n)+
+    `<div class="sec"><h3>Vyzvi kamaráda</h3><p class="muted">Udělej si kartičku do Instagram stories se svými rekordy. Kdo dá víc?</p><button class="gb wide" id="chalB">${IC.share} Vytvořit výzvu</button><div class="share" id="chalBox"></div></div>`;
+  document.querySelectorAll('#games .game').forEach(b=>b.onclick=()=>{SFX.tap();const g=b.dataset.g;if(g==='rych')startSpeed();else if(g==='review')startReview();else startGame(g)});
+  $('#chalB').onclick=()=>makeChallenge($('#chalBox'),$('#chalB'),recordsLine());
+}
+function recordsLine(){const p=[];if(S.gb.emoji!==undefined)p.push(`Emoji Bible ${S.gb.emoji}/${GAMES.emoji.n}`);if(S.gb.myth!==undefined)p.push(`Mýty ${S.gb.myth}/${GAMES.myth.n}`);if(S.best)p.push(`Rychlovka ${S.best} ${plural(S.best,'dvojice','dvojice','dvojic')}`);return p.length?p.join(' · '):`${S.xp} hořčičných zrnek`}
+function startGame(id){const g=GAMES[id];const idx=shuffle(g.qs.map((_,i)=>i)).slice(0,g.n);
+  R=baseRun({kind:'game',id,les:g,items:idx.map(i=>({q:g.qs[i],ref:{l:id,i},tries:0})),total:idx.length,prevBest:S.gb[id]||0});openOverlay();step()}
+function qSwipe(q,host){
+  const zone=h(`<div class="swipezone"><div class="swipe back" aria-hidden="true"></div><div class="swipe" id="swc"><span class="lab l">Mýtus</span><span class="lab r">Pravda</span>${q.em?`<div class="em" aria-hidden="true">${q.em}</div>`:''}<div class="st">${esc(q.q)}</div></div></div>`);
+  const btns=h(`<div class="swbtns"><button class="gb" id="swM" style="--c:var(--ruby);--gi:#fff">👈 Mýtus</button><button class="gb" id="swP" style="--c:var(--emerald);--gi:#fff">Pravda 👉</button></div>`);
+  host.append(zone,btns);
+  const card=zone.querySelector('#swc'),lL=card.querySelector('.lab.l'),lR=card.querySelector('.lab.r'),bM=btns.children[0],bP=btns.children[1];
+  let done=false,drag=false,sx=0,dx=0;
+  const decide=v=>{if(done)return;done=true;drag=false;card.classList.remove('drag');card.style.transform=`translateX(${v?26:-26}px) rotate(${v?4:-4}deg)`;lR.style.opacity=v?1:0;lL.style.opacity=v?0:1;bM.disabled=bP.disabled=true;
+    const ok=v===q.a;setTimeout(()=>{lL.style.opacity=lR.style.opacity=0;card.classList.add(ok?'right':'wrong');card.insertAdjacentHTML('beforeend',`<div class="stamp ${q.a?'t':'f'}">${q.a?'Pravda':'Mýtus'}</div>`);finishAnswer({ok,right:q.a?'Pravda':'Mýtus'})},200)};
+  card.addEventListener('pointerdown',e=>{if(done)return;drag=true;sx=e.clientX;dx=0;card.classList.add('drag');try{card.setPointerCapture(e.pointerId)}catch(_){}});
+  card.addEventListener('pointermove',e=>{if(!drag)return;dx=e.clientX-sx;card.style.transform=`translateX(${dx}px) rotate(${dx/16}deg)`;const k=Math.min(1,Math.abs(dx)/90);lL.style.opacity=dx<0?k:0;lR.style.opacity=dx>0?k:0});
+  const end=()=>{if(!drag)return;drag=false;card.classList.remove('drag');if(Math.abs(dx)>80)decide(dx>0);else{card.style.transform='';lL.style.opacity=lR.style.opacity=0}};
+  card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end);
+  bM.onclick=()=>{SFX.tap();decide(false)};bP.onclick=()=>{SFX.tap();decide(true)};
+  setMain('Rozhodni se','check');
+}
+
+/* =================== V0.5: PROFIL A ŠATNA =================== */
+function renderMe(){
+  const a=ava(S.ava),st=stageOf(S.xp),cur=STAGES[st],nx=STAGES[st+1];
+  const pct=nx?Math.round(100*(S.xp-cur.at)/(nx.at-cur.at)):100;
+  const lessons=Object.keys(S.done).length,sk=streakNow();
+  const since=fmtShort(S.since?parseIso(S.since):today);
+  const st4=(ic,v,l)=>`<div class="st4">${ic}<b>${v}</b><span>${l}</span></div>`;
+  const gold=svg=>svg.replace('<svg','<svg style="color:var(--gold)"');
+  const items=SHOP.map(it=>{const own=S.owned.includes(it.id);const on=own&&(it.slot==='scarf'?S.wear.scarf===it.v:S.wear[it.slot]===it.id);
+    return `<button class="item${own?' own':''}${on?' on':''}${!own&&S.shards<it.p?' poor':''}" data-i="${it.id}" aria-pressed="${on}" aria-label="${esc(it.nm)}${own?(on?', nosí ho':', máš ho'):', cena '+it.p+' střípků'}"><span class="ie" aria-hidden="true">${it.ic}</span><span>${esc(it.nm)}</span><span class="pr">${own?(on?'Nosí ✓':'Obléct'):IC.shard+it.p}</span></button>`}).join('');
+  const badges=BADGES.map(b=>{const ok=b.ok();return `<div class="bdg${ok?' on':''}" style="--bc:${GL(b.c).c};--bg2:${GL(b.c).gl}"><i aria-hidden="true">${b.e}</i>${esc(b.nm)}${ok?'':' <span class="sr">(zatím ne)</span>'}</div>`}).join('');
+  $('#me').innerHTML=`<div class="mehead"><div class="ava big" style="--ac:${GL(a[1]).c}" aria-hidden="true">${a[0]}</div><div><h2>${esc(S.nick||'Poutník')}</h2><p>V Zrnku od ${esc(since)}</p></div><button class="gb mini ghost" id="meEdit">Upravit</button></div>
+   <div class="stats4">${st4(IC.candle(sk>0),sk,plural(sk,'den v řadě','dny v řadě','dní v řadě'))}${st4(IC.seed,S.xp,plural(S.xp,'zrnko celkem','zrnka celkem','zrnek celkem'))}${st4(gold(IC.star),lessons,plural(lessons,'hotové sklíčko','hotová sklíčka','hotových sklíček'))}${st4(gold(IC.navCards),S.cards.length,plural(S.cards.length,'svatý obrázek','svaté obrázky','svatých obrázků'))}</div>
+   <div class="sec"><h3>Tvůj strom</h3><div class="treebox"><div>${treeSvg(st)}</div><div><div class="tstage">${cur.nm}</div><p class="tnext">${nx?`Do stupně ${nx.nm} ${plural(nx.at-S.xp,'chybí','chybí','chybí')} ${nx.at-S.xp} ${plural(nx.at-S.xp,'zrnko','zrnka','zrnek')}.`:'Strom je v plné síle a ptáci v něm hnízdí!'}</p><div class="tbar g"><i style="width:${pct}%"></i></div></div></div><p class="muted" style="margin-top:6px">Podle podobenství o hořčičném zrnu (Mt 13,31–32): z nejmenšího semínka vyroste strom. Každá lekce ho zalije.</p></div>
+   <div class="sec" id="wardrobe"><h3>Kryštofova šatna <span class="stat">${IC.shard}<span>${S.shards}</span></span></h3><div class="wardrobe"><div class="kprev" id="kprev">${kry('happy')}</div><p class="muted">Střípky dostaneš za lekce, hry, truhly a spolčo. Klepni na věc: koupíš ji a Kryštof si ji hned oblékne. Dalším klepnutím ji svlékne.</p></div><div class="items">${items}</div></div>
+   <div class="sec"><h3>Odznaky</h3><div class="badges">${badges}</div></div>
+   <div class="links"><button class="gb wide ghost" id="meAbout">${IC.info} O projektu, zdrojích a bezpečí</button></div>`;
+  $('#meEdit').onclick=()=>{SFX.tap();showOnb(1,true)};
+  $('#meAbout').onclick=()=>{SFX.tap();showView('about')};
+  document.querySelectorAll('#me .item').forEach(b=>b.onclick=()=>buyOrWear(SHOP.find(x=>x.id===b.dataset.i)));
+}
+function buyOrWear(it){
+  if(!it)return;const own=S.owned.includes(it.id);
+  if(!own){if(S.shards<it.p){SFX.bad();const m=it.p-S.shards;toast(`Chybí ti ${m} ${plural(m,'střípek','střípky','střípků')}. Zahraj si hru nebo lekci.`);return}
+    S.shards-=it.p;S.owned.push(it.id);SFX.chest();buzz(30);toast(`${it.nm}: je tvoje!`);}
+  const val=it.slot==='scarf'?it.v:it.id;
+  if(own&&S.wear[it.slot]===val){delete S.wear[it.slot];SFX.tap()}else{S.wear[it.slot]=val;if(own)SFX.ok()}
+  save();renderHeader();const y=window.scrollY;renderMe();window.scrollTo(0,y);anim($('#kprev'),'hop');
+}
+
+/* =================== V0.5: ÚVOD S KRYŠTOFEM =================== */
+let OB=null;
+function showOnb(step=0,edit=false){OB={step,edit,nick:S.nick||'',ava:S.ava||0,goal:S.goal||60,ints:(S.interests||[]).slice()};$('#onb').classList.add('on');document.body.style.overflow='hidden';renderOnb()}
+function closeOnb(){$('#onb').classList.remove('on');document.body.style.overflow='';document.querySelectorAll('#onb canvas.confetti').forEach(x=>x.remove())}
+function renderOnb(){
+  const st=OB.step,box=$('#onbIn'),steps=OB.edit?[1,2]:[0,1,2,3,4,5],k=steps.indexOf(st);
+  const dots=`<div class="dots" aria-hidden="true">${steps.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>`;
+  const skip=OB.edit?'<button class="skip" id="obSkip">Zavřít</button>':st<5?'<button class="skip" id="obSkip">Přeskočit</button>':'';
+  let html='';
+  if(st===0)html=`<div class="stage"><button class="bigk" id="obK" aria-label="Kryštof">${kry('happy',{cls:'dance'})}</button><h2>Í-á! Já jsem Kryštof.</h2><p class="lead">Oslík, který tě provede vírou. Můj prapra…prastrejda nesl Ježíše do Jeruzaléma. Já ponesu tebe. Obrazně, samozřejmě.</p></div><div class="foot"><button class="gb wide" id="obNext">Ahoj, Kryštofe!</button></div>`;
+  if(st===1)html=`<div class="stage"><div class="bigk sm">${kry('think',{head:true})}</div><h2>Jak ti mám říkat?</h2><input id="obNick" maxlength="16" autocomplete="off" placeholder="tvoje přezdívka" value="${esc(OB.nick)}" aria-label="Přezdívka"><div class="chips">${NICKS.map(n=>`<button class="chip" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div><p class="tip">🔒 Stačí přezdívka. Celé jméno, školu ani věk sem nepiš. To platí na internetu všude.</p></div><div class="foot"><button class="gb wide" id="obNext"${OB.nick.trim().length<2?' disabled':''}>Dál</button></div>`;
+  if(st===2)html=`<div class="stage"><h2>Vyber si obrázek</h2><p class="lead">Uvidí ho kamarádi v lize a ve spolču.</p><div class="avas">${AVAS.map((a,i)=>`<button class="ava" style="--ac:${GL(a[1]).c}" aria-pressed="${OB.ava===i}" data-a="${i}" aria-label="Obrázek ${i+1}">${a[0]}</button>`).join('')}</div></div><div class="foot"><button class="gb wide" id="obNext">${OB.edit?'Uložit':'Dál'}</button></div>`;
+  if(st===3)html=`<div class="stage"><h2>Kolik času denně dáš?</h2><p class="lead">Podle toho nastavím denní úkol. Změnit to jde kdykoli.</p><div class="goals">${GOALS.map(g=>`<button class="goal" aria-pressed="${OB.goal===g.v}" data-g="${g.v}"><span class="gi" aria-hidden="true">${g.e}</span><span><b>${g.t}</b><br><span>${g.s}</span></span><span class="pr">${g.v}${IC.seed}</span></button>`).join('')}</div></div><div class="foot"><button class="gb wide" id="obNext">Dál</button></div>`;
+  if(st===4)html=`<div class="stage"><h2>Co tě zajímá?</h2><p class="lead">Vyber, kolik chceš. Podle toho ti ukážu, kde začít.</p><div class="chips">${INTERESTS.map(([key,t])=>`<button class="chip" aria-pressed="${OB.ints.includes(key)}" data-k="${key}">${t}</button>`).join('')}</div></div><div class="foot"><button class="gb wide" id="obNext">Dál</button></div>`;
+  if(st===5)html=`<div class="stage"><div class="bigtree" id="obTree">${treeSvg(0)}</div><h2>Zasaď svoje zrnko</h2><p class="lead">Z hořčičného zrnka vyroste strom (Mt 13,31–32). Každá lekce tvoje zrnko zalije. A tady máš 10 střípků na Kryštofovu šatnu.</p></div><div class="foot"><button class="gb wide" id="obNext">🌱 Zasadit a začít</button></div>`;
+  box.innerHTML=skip+dots+html;box.scrollTop=0;
+  const next=$('#obNext');
+  if(st===0)$('#obK').onclick=()=>{SFX.bray();anim($('#obK'),'hop')};
+  if(st===1){const inp=$('#obNick');const upd=()=>{OB.nick=inp.value.replace(/[<>]/g,'').slice(0,16);next.disabled=OB.nick.trim().length<2};
+    inp.oninput=upd;inp.onkeydown=e=>{if(e.key==='Enter'&&!next.disabled)next.click()};
+    box.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{SFX.tap();inp.value=c.dataset.n;upd()});setTimeout(()=>inp.focus(),60);}
+  if(st===2)box.querySelectorAll('.ava').forEach(b=>b.onclick=()=>{SFX.tap();OB.ava=+b.dataset.a;box.querySelectorAll('.ava').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));anim(b,'hop')});
+  if(st===3)box.querySelectorAll('.goal').forEach(b=>b.onclick=()=>{SFX.tap();OB.goal=+b.dataset.g;box.querySelectorAll('.goal').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+  if(st===4)box.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{SFX.tap();const key=b.dataset.k;OB.ints=OB.ints.includes(key)?OB.ints.filter(x=>x!==key):OB.ints.concat(key);b.setAttribute('aria-pressed',String(OB.ints.includes(key)))});
+  next.onclick=()=>{SFX.tap();if(st===0)SFX.bray();
+    if(OB.edit&&st===2)return finishOnb();
+    if(st===5){const t=$('#obTree');t.innerHTML=treeSvg(1);anim(t,'grow');SFX.win();buzz(50);confetti($('#onbIn'));next.disabled=true;setTimeout(finishOnb,RM?0:1400);return}
+    OB.step=steps[k+1];renderOnb()};
+  const sk=$('#obSkip');if(sk)sk.onclick=()=>{SFX.tap();if(OB.edit){closeOnb();OB=null;return}if(OB.nick.trim().length<2)OB.nick='Poutník';finishOnb()};
+}
+function finishOnb(){
+  if(!OB)return;const o=OB;OB=null;
+  S.nick=(o.nick||'').trim()||'Poutník';S.ava=o.ava;
+  if(!o.edit){S.goal=o.goal;S.interests=o.ints;
+    if(!S.onb){S.onb=true;S.since=S.since||iso(today);S.shards+=10;
+      const pri=[['mladi','mladi'],['birm','svatosti'],['digi','digi'],['bible','zaklady'],['mse','zaklady']];const m=pri.find(([key])=>o.ints.includes(key));if(m)S.track=m[1];}}
+  save();closeOnb();renderHeader();
+  if(o.edit){showView('me');toast('Uloženo')}else{showView('path');toast('Vítej v Zrnku! Í-á!')}
+}
+
+/* =================== V0.5: KONEC KOLA: RŮST A VÝZVA =================== */
+function endGrow(body,stage){
+  body.innerHTML=`<div class="end"><h2>Tvoje zrnko roste!</h2><div class="sub">Nový stupeň: ${esc(STAGES[stage].nm)}</div><div class="bigtree grow">${treeSvg(stage)}</div><p class="note">Z nejmenšího semínka vyroste strom (podle Mt 13,31–32).</p></div>`;
+  SFX.flame();buzz(50);setTimeout(()=>{if(!R)return;SFX.win();confetti($('#sheet'))},RM?0:500);
+}
+function endChallenge(body){
+  const line=R.kind==='speed'?`Rychlovka: ${R.score} ${plural(R.score,'dvojice','dvojice','dvojic')} za minutu`:`${R.les.title}: ${R.score} z ${R.total}`;
+  body.innerHTML=`<div class="end"><div class="bigk">${kry('happy',{cls:'dance',cool:true})}</div><h2>Vyzvi kamaráda!</h2><div class="sub">${esc(line)}. Dá to někdo líp?</div><button class="gb wide" id="chB">${IC.share} Vytvořit výzvu do stories</button><div class="share" id="share"></div></div>`;
+  $('#chB').onclick=()=>makeChallenge($('#share'),$('#chB'),line);
+}
+async function makeChallenge(box,btn,line){
+  try{await Promise.all([document.fonts.load('700 64px Fraunces'),document.fonts.load('italic 600 40px Fraunces'),document.fonts.load('800 28px Figtree')])}catch(e){}
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#12141C';x.fillRect(0,0,W,H);
+  const gr=x.createRadialGradient(W/2,760,60,W/2,760,900);gr.addColorStop(0,'rgba(124,77,184,.32)');gr.addColorStop(1,'rgba(124,77,184,0)');x.fillStyle=gr;x.fillRect(0,0,W,H);
+  lancet(x,90,150,900,1620);x.fillStyle='#1B1E2A';x.fill();x.lineWidth=24;x.strokeStyle='#07080B';x.stroke();
+  lancet(x,112,172,856,1576);x.lineWidth=4;x.strokeStyle='#3A3F55';x.stroke();
+  x.textAlign='center';
+  x.fillStyle='#F2C46B';x.font='700 66px Fraunces, Georgia, serif';x.fillText('Zrnko',W/2,340);
+  x.fillStyle='#A8A496';x.font='800 30px Figtree, sans-serif';x.fillText('V Ý Z V A',W/2,400);
+  x.font='130px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.fillText(ava(S.ava)[0],W/2,575);
+  x.fillStyle='#F3E9D2';x.font='700 76px Fraunces, Georgia, serif';let y=wrapText(x,`${S.nick||'Poutník'} tě vyzývá!`,W/2,720,780,88);
+  x.fillStyle='#FFE6A8';x.font='800 46px Figtree, sans-serif';y=wrapText(x,line,W/2,y+110,760,60);
+  x.fillStyle='#ECE6D8';x.font='italic 600 54px Fraunces, Georgia, serif';x.fillText('Překonáš mě?',W/2,y+112);
+  x.fillStyle='#A8A496';x.font='800 32px Figtree, sans-serif';x.fillText('#zrnkoviry · projekt Via Renata',W/2,H-210);
+  let url=null;try{url=c.toDataURL('image/png')}catch(e){}
+  try{const img=await svgImg(kry('happy',{cool:true}));const kh=430,ky=Math.min(y+190,H-700);x.drawImage(img,W/2-kh*.4,ky,kh*.8,kh);url=c.toDataURL('image/png')}catch(e){}
+  if(!url){toast('Kartičku se nepodařilo vytvořit');return}
+  const im=new Image();im.alt='Výzva pro kamaráda: '+line;im.src=url;
+  box.innerHTML='';box.append(im,h('<p>Podrž prst na obrázku nebo klikni pravým tlačítkem a ulož si ho. Formát 9:16 sedí do stories.</p>'));
+  const cap=`Vyzývám tě v Zrnku! ${line}. Překonáš mě? #zrnkoviry #viarenata`;
+  const cb=h('<button class="gb ghost">Zkopírovat popisek</button>');cb.onclick=async()=>{try{await navigator.clipboard.writeText(cap);toast('Popisek zkopírován')}catch(e){toast('Kopírování tu nejde, popisek je pod obrázkem')}};
+  box.append(cb,h(`<p>${esc(cap)}</p>`));if(btn)btn.remove();
+}
+
+/* =================== BOOT =================== */
+$('#lMain').addEventListener('click',()=>{
+  if(!R)return;
+  if(mode==='check'){if(!ready||!answerFn)return;finishAnswer(answerFn())}
+  else if(mode==='next'){R.pos++;step()}
+  else if(mode==='end'){nextEnd()}
+});
+document.addEventListener('keydown',e=>{
+  if($('#onb').classList.contains('on'))return;
+  if($('#reward').classList.contains('on')&&e.key==='Escape'){$('#rOk').click();return}
+  if(!R){if(e.key==='Escape')closePop();return}
+  if(e.key==='Escape'){closeLesson();return}
+  if(mode==='check'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){const b=$(e.key==='ArrowLeft'?'#swM':'#swP');if(b&&!b.disabled){b.click();e.preventDefault();return}}
+  if(mode==='check'){const m=/^[1-9]$/.test(e.key)?+e.key-1:(/^[a-i]$/i.test(e.key)?e.key.toLowerCase().charCodeAt(0)-97:-1);
+    if(m>=0){const b=[...document.querySelectorAll('#lBody .opts .opt:not(:disabled)')][m];if(b){b.click();e.preventDefault()}}}
+  if(e.key==='Enter'&&!$('#lMain').disabled&&document.activeElement.tagName!=='BUTTON')$('#lMain').click();
+});
+function start(data){
+  load(data);daily();week();
+  renderNav();$('#lClose').innerHTML=IC.close;
+  renderHeader();
+  document.querySelectorAll('nav.bottom button').forEach(b=>b.addEventListener('click',()=>{SFX.tap();showView(b.dataset.v)}));
+  $('#lClose').addEventListener('click',()=>{SFX.tap();closeLesson()});
+  $('#soundBtn').onclick=()=>{S.sound=!S.sound;save();renderHeader();if(S.sound)SFX.ok()};
+  $('#stSh').onclick=()=>{SFX.tap();showView('me');setTimeout(()=>{const w=$('#wardrobe');if(w)w.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})},60)};
+  $('#aboutBack').onclick=()=>{SFX.tap();showView('me')};
+  let confirmReset=false;
+  $('#resetBtn').onclick=e=>{if(!confirmReset){confirmReset=true;e.currentTarget.textContent='Opravdu smazat? Klepni znovu';return}const snd=S.sound;S=fresh();S.sound=snd;save();confirmReset=false;e.currentTarget.textContent='Smazat můj pokrok';renderHeader();toast('Pokrok smazán');showOnb(0)};
+  showView(S.view||'path');
+  if(!S.onb)showOnb(0);
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
